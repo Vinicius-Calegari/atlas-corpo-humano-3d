@@ -94,3 +94,7 @@ Para atualizar uma imagem existente pelo conector Railway, execute `tools/prepar
 Ao errar, o teste mostra o campo anatômico da alternativa marcada e o mesmo campo da resposta correta. Os termos diferentes são destacados, e uma dica de comparação orienta a leitura conforme o campo: origem, inserção, inervação, trajeto, função e os demais dados da ficha. Há links para consultar ambas as estruturas no atlas. Ao acertar, a ficha correta continua sendo explicada.
 
 As alternativas precisam ter informações utilizáveis no campo perguntado. Descrições equivalentes por acentos, maiúsculas e pontuação não são usadas como pistas exclusivas. As explicações comparam o conteúdo cadastrado, sem criar afirmações anatômicas adicionais. `tools/test-study.mjs` verifica acertos, erros, contagem, revisão, diferenças destacadas, links das duas bases, escape de HTML e descrições equivalentes.
+
+Exemplo do feedback no teste publicado:
+
+![Comparação entre a alternativa marcada e a resposta correta](docs/quiz-feedback.jpg)
