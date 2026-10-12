@@ -1,0 +1,297 @@
+ATLAS DO CORPO HUMANO 3D — adaptação em português
+
+Geometria: Z-Anatomy / BodyParts3D, exportações de nqwrc/3d-anatomy e regiões corporais de Anatria-3D. Tradução dos nomes: Z-Anatomy, Ana Teresa Bigio. Correções de 57 nomes e resumos didáticos preparados nesta adaptação. Duas estruturas não identificadas na fonte permanecem sem identidade anatômica atribuída.
+
+
+LICENSE(S)
+
+
+The content of this file is a derivative of the model from 'BodyParts3D' made by 'Z-Anatomy' in a modified version of 'Blender'
+
+Please be sure attribute any content copied or derived from the content of this file as follows:
+
+-"BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan"
+
+-"Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0"
+
+
+With regard to this content, you are licensed to:
+
+    freely access part or whole of this database, and acquire data;
+    freely redistribute part or whole of the data from this database; and
+    freely create and distribute database and other derivative works based on part or whole of the data from this database,
+
+under the license, as long as you comply with the following conditions:
+
+    You must attribute this database in the manner specified by the author or licensor when distributing part or whole of this database or any derivative work.
+    You must distribute any derivative work based on part or whole of the data from this database under the same license.
+
+A good practice is to inform the authors when derivated works are produced.
+
+
+Other models have been included and adapted:
+
+"Brainder" and "White matter" from the University of Washington
+"Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0"
+"Anatomy of the Inner Ear - by University of Dundee School of Medicine - CC-BY-NC-SA 4.0"
+"Kidney - by lissiecowley - CC-BY-NC 4.0"
+
+
+The license of 'Blender' is included inside 'Anatomy Blender'
+
+The definitions of the anatomical structures come mainly from Wikipedia with very few modifications.
+Its license is 'CC-BY-SA 3.0' and 'GFDL'; see this page for more information: https://en.wikipedia.org/wiki/Wikipedia:Copyrights
+
+
+3d-anatomy - required attributions
+==================================
+
+This file collects the attribution strings the upstream licences require. Keep
+it with any copy or derivative of this work, together with LICENSE and with the
+upstream notice shipped at public/models/License.txt.
+
+The work as distributed is non-commercial (CC BY-NC-SA 4.0). See LICENSE for
+which components impose that restriction.
+
+
+1. REQUIRED VERBATIM ATTRIBUTIONS
+---------------------------------
+
+public/models/License.txt asks that content copied or derived from the models
+be attributed as follows. Lines 9 and 11 of that file, quoted exactly:
+
+    -"BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan"
+
+    -"Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0"
+
+Both strings must appear wherever the models, or renderings derived from them,
+are redistributed.
+
+
+2. ADDITIONAL EMBEDDED MODELS
+-----------------------------
+
+The upstream notice (public/models/License.txt, lines 30 to 33) lists these
+models as included and adapted. Their attribution strings, as written there:
+
+    "Brainder" and "White matter" from the University of Washington
+
+    "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0"
+
+    "Anatomy of the Inner Ear - by University of Dundee School of Medicine - CC-BY-NC-SA 4.0"
+
+    "Kidney - by lissiecowley - CC-BY-NC 4.0"
+
+No licence is stated upstream for "Brainder" and "White matter"; none is
+asserted here on their behalf.
+
+
+3. TEXT OF THE STRUCTURE DEFINITIONS
+------------------------------------
+
+    Definitions of the anatomical structures: Wikipedia contributors,
+    CC BY-SA 3.0 and GFDL - https://en.wikipedia.org/wiki/Wikipedia:Copyrights
+
+The definitions come mainly from Wikipedia with very few modifications.
+
+
+4. SOFTWARE USED
+----------------
+
+    three.js - MIT Licence - https://threejs.org/
+    Draco decoder (bundled with three.js, in public/draco/) - Apache Licence 2.0
+    Vite - MIT Licence - https://vite.dev/
+    vite-plugin-glsl - MIT Licence
+
+The models were exported from the Z-Anatomy Blender file. Blender's own licence
+is included in the upstream 'Anatomy Blender' distribution.
+
+
+5. LINKS TO THE SOURCES
+-----------------------
+
+    BodyParts3D  https://lifesciencedb.jp/bp3d/
+    Z-Anatomy    https://www.z-anatomy.com/
+    Wikipedia    https://en.wikipedia.org/wiki/Wikipedia:Copyrights
+
+
+3d-anatomy - licence of the work as distributed
+================================================
+
+SUMMARY
+-------
+
+This work is a mix of components carrying different upstream licences. When they
+are combined and distributed together, the most restrictive terms propagate to
+the whole. The effective terms of this distribution are therefore:
+
+  Attribution-NonCommercial-ShareAlike 4.0 International
+  (CC BY-NC-SA 4.0) - https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+In practice:
+
+  * NON-COMMERCIAL. This deployment, and any redistribution of it as a whole,
+    must not be primarily intended for or directed toward commercial advantage
+    or monetary compensation.
+  * ATTRIBUTION. Every source listed below must be credited. The required
+    attribution strings are collected verbatim in the NOTICE file next to this
+    one, and the upstream notice is shipped unmodified as
+    public/models/License.txt.
+  * SHARE-ALIKE. Derivative works must be distributed under the same terms.
+
+Where the non-commercial clause comes from is stated explicitly in the
+"Non-commercial clause" section below, because it comes from two components
+only.
+
+
+COMPONENTS AND THEIR UPSTREAM LICENCES
+--------------------------------------
+
+1. Anatomical meshes, base dataset
+   Source: BodyParts3D, The Database Center for Life Science
+   Licence: CC BY-SA 2.1 Japan
+   Covers: the anatomical geometry underlying all files in public/models/.
+
+2. Anatomical meshes, derivative and organisation
+   Source: Z-Anatomy - the open source atlas of anatomy
+   Licence: CC BY-SA 4.0
+   Covers: the reworked, named and grouped version of the BodyParts3D meshes
+   from which every .glb in public/models/ was exported.
+
+3. Cranial nerves and foramina
+   Source: University of Dundee, CAHID
+   Licence: CC BY 4.0
+   Covers: the cranial nerve and foramina meshes embedded in the Z-Anatomy
+   dataset and exported with it. They are not isolated in a single file; the
+   nerve geometry is part of public/models/nervous.glb.
+
+4. Anatomy of the Inner Ear
+   Source: University of Dundee, School of Medicine
+   Licence: CC BY-NC-SA 4.0
+   Covers: the cochlea and vestibule meshes in public/models/nervous.glb.
+   ---> This component is one of the two reasons the distribution is
+        non-commercial.
+
+5. Kidney
+   Source: lissiecowley
+   Licence: CC BY-NC 4.0
+   Covers: the kidney mesh in public/models/visceral.glb.
+   ---> This component is the other reason the distribution is non-commercial.
+
+6. Definitions of the anatomical structures
+   Source: Wikipedia, with very few modifications
+   Licence: CC BY-SA 3.0 and GFDL
+   Covers: the descriptive text shown in the information panel.
+   See https://en.wikipedia.org/wiki/Wikipedia:Copyrights
+
+7. "Brainder" and "White matter", University of Washington
+   The upstream notice (public/models/License.txt, line 30) lists these two
+   datasets as included and adapted, but states no licence for them. No licence
+   is asserted here on their behalf; anyone reusing the brain meshes should
+   check with the upstream authors.
+
+8. Application source code (index.html, src/, public/styles/, tools/,
+   build configuration)
+   Written for this project and released under the same terms as the
+   distribution, CC BY-NC-SA 4.0, so that the repository carries one coherent
+   set of conditions. Note that Creative Commons does not recommend its
+   licences for software; the choice here is about keeping the bundle
+   consistent, not about software-specific concerns such as patent or source
+   availability clauses.
+
+Blender was used to produce the exported models. Its own licence is included in
+the upstream 'Anatomy Blender' distribution and is not reproduced here.
+
+
+NON-COMMERCIAL CLAUSE
+---------------------
+
+Only two components carry a NonCommercial restriction:
+
+  * "Anatomy of the Inner Ear" (cochlea and vestibule, nervous.glb) - CC BY-NC-SA 4.0
+  * "Kidney" by lissiecowley (visceral.glb) - CC BY-NC 4.0
+
+Everything else in public/models/ is share-alike but commercially usable
+(CC BY-SA 2.1 Japan, CC BY-SA 4.0, CC BY 4.0). The owner of this project has
+decided to keep every structure, including those two, and therefore to publish
+the whole work as non-commercial.
+
+If those two components were removed, the remainder could be redistributed
+under CC BY-SA 4.0 with attribution unchanged. That statement describes the
+intent of the licence stack, not legal advice: check the upstream terms
+yourself before any commercial use, and re-verify the contents of the .glb
+files, since the affected meshes are embedded inside larger files rather than
+shipped separately.
+
+
+NO WARRANTY
+-----------
+
+This work is provided as is, without warranty of any kind. It is an educational
+and reference tool. It is not a medical device and must not be used for
+diagnosis, treatment or any other clinical purpose.
+
+
+three
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+three-mesh-bvh
+MIT License
+
+Copyright (c) 2018 Garrett Johnson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Draco: Google Draco contributors — Apache License 2.0. https://github.com/google/draco/blob/main/LICENSE
+
+Nomes e traduções: https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Z-Anatomy%20PC/Assets/Resources/Translations0.txt
+Modelo regional: https://github.com/Nurkan1/Anatria-3D (somente ativos anatômicos sob sua licença Creative Commons; código da aplicação Anatria não utilizado).
+
+
+Atualização 2: fichas organizadas por tipo anatômico, descrição regional das fixações dos músculos profundos e ampliação de dados de ossos, órgãos, nervos, vasos e ligamentos. Resumos autorais, sem certificação de revisão anatômica. Referências de consulta estão vinculadas às fichas.
+
+
+Atualização 2: fichas organizadas por tipo anatômico, descrição regional das fixações dos músculos profundos e ampliação de dados de ossos, órgãos, nervos, vasos e ligamentos. Resumos autorais, sem certificação de revisão anatômica. Referências de consulta estão vinculadas às fichas.
+
+Atualização 4: recuperação dos dados da etapa 3, integração de base feminina NIH HRA em arquivo separado, módulo de reparação óssea e inventário verificável.
+Atualização 4: recuperação dos dados da etapa 3, integração de base feminina NIH HRA em arquivo separado, módulo de reparação óssea e inventário verificável.
+Atualização 4: recuperação dos dados da etapa 3, integração de base feminina NIH HRA em arquivo separado, módulo de reparação óssea e inventário verificável.
+Atualização 4: recuperação dos dados da etapa 3, integração de base feminina NIH HRA em arquivo separado, módulo de reparação óssea e inventário verificável.

@@ -1,0 +1,1434 @@
+{
+  "Ovary": {
+    "location": "Parede lateral da pelve, na região da fossa ovárica.",
+    "components": "Córtex com folículos e medula vascular.",
+    "relations": "Relaciona-se à tuba uterina, mesovário, ligamento próprio e ligamento suspensor.",
+    "function": "Produz oócitos e hormônios, incluindo estrógenos e progesterona.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Vagina": {
+    "location": "Canal fibromuscular entre o colo uterino e o vestíbulo.",
+    "components": "Mucosa, camada muscular e adventícia; fórnices ao redor do colo.",
+    "relations": "Anterior à parede retal; posterior à bexiga e uretra.",
+    "function": "Permite saída do fluxo menstrual e participa da relação sexual e do canal de parto.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Body of uterus": {
+    "location": "Parte principal do útero acima do istmo, na pelve.",
+    "components": "Parede composta por endométrio, miométrio e revestimento externo.",
+    "relations": "Entre a bexiga e o reto; continuidade com fundo e colo.",
+    "function": "Abriga a cavidade onde ocorre implantação e desenvolvimento gestacional.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Fundus of uterus": {
+    "location": "Parte superior do útero acima das entradas das tubas.",
+    "components": "Parede uterina com miométrio e endométrio.",
+    "relations": "Entre os cornos uterinos, superior ao corpo.",
+    "function": "Integra a parede muscular uterina e participa das contrações.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Cervix of uterus": {
+    "location": "Porção inferior do útero, parcialmente projetada na vagina.",
+    "components": "Canal cervical, porção supravaginal e porção vaginal.",
+    "relations": "Entre corpo uterino e vagina; circundado pelos fórnices vaginais.",
+    "function": "Comunica cavidade uterina e vagina; secreta muco e dilata durante o parto.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Isthmus of uterus": {
+    "location": "Transição estreita entre corpo uterino e colo.",
+    "components": "Parede uterina de transição.",
+    "relations": "Superior ao colo e inferior ao corpo.",
+    "function": "Participa da formação do segmento uterino inferior na gestação.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Internal os of uterus": {
+    "location": "Limite superior do canal cervical.",
+    "components": "Orifício de comunicação com a cavidade uterina.",
+    "relations": "Entre istmo e canal cervical.",
+    "function": "Permite comunicação entre cavidade uterina e colo.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "External os of uterus": {
+    "location": "Abertura do canal cervical na porção vaginal do colo.",
+    "components": "Orifício cujo formato varia com história obstétrica.",
+    "relations": "Abre-se na vagina.",
+    "function": "Permite passagem de muco, fluxo menstrual e espermatozoides.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Anterior surface of uterus": {
+    "location": "Face uterina voltada à bexiga.",
+    "components": "Parede anterior do corpo uterino.",
+    "relations": "O peritônio reflete-se para a bexiga formando a escavação vesicouterina.",
+    "function": "Integra a parede do útero e suas relações anteriores.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Posterior surface of uterus": {
+    "location": "Face uterina voltada ao reto.",
+    "components": "Parede posterior do corpo uterino.",
+    "relations": "Relaciona-se à escavação retouterina e alças intestinais.",
+    "function": "Integra a parede do útero e suas relações posteriores.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Abdominal ostium of uterine tube": {
+    "location": "Extremidade aberta do infundíbulo da tuba.",
+    "components": "Abertura circundada por fímbrias.",
+    "relations": "Comunica o lúmen tubário com a cavidade peritoneal.",
+    "function": "Permite entrada do oócito na tuba após sua captação pelas fímbrias.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Ampulla of uterine tube": {
+    "location": "Porção longa e dilatada da tuba, entre istmo e infundíbulo.",
+    "components": "Mucosa pregueada, musculatura lisa e serosa.",
+    "relations": "Sustentada pelo mesossalpinge; próxima ao ovário.",
+    "function": "Local mais frequente de fecundação; participa do transporte do oócito e embrião inicial.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Fimbriae of uterine tube": {
+    "location": "Projeções da margem do infundíbulo.",
+    "components": "Franjas móveis da extremidade tubária.",
+    "relations": "Próximas ao ovário; uma fímbria pode se ligar a ele.",
+    "function": "Auxiliam a captação do oócito para o óstio abdominal.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Infundibulum of uterine tube": {
+    "location": "Extremidade lateral em funil da tuba.",
+    "components": "Óstio abdominal e fímbrias.",
+    "relations": "Abre-se na cavidade peritoneal próximo ao ovário.",
+    "function": "Recebe o oócito e o conduz à ampola.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Isthmus of uterine tube": {
+    "location": "Porção estreita entre ampola e parede uterina.",
+    "components": "Lúmen estreito e parede muscular relativamente espessa.",
+    "relations": "Continua medialmente com a parte uterina da tuba.",
+    "function": "Participa do transporte tubário por atividade ciliar e muscular.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Vesico-uterine pouch": {
+    "location": "Reflexão peritoneal entre bexiga e útero.",
+    "components": "Recesso da cavidade peritoneal.",
+    "relations": "Anterior ao útero e posterior à bexiga.",
+    "function": "Permite deslizamento entre órgãos; é uma referência topográfica peritoneal.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Areola": {
+    "location": "Área pigmentada em torno do mamilo.",
+    "components": "Pele com glândulas areolares.",
+    "relations": "Circunda a base do mamilo.",
+    "function": "Participa da proteção e lubrificação da região durante a lactação.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Areolar tubercles": {
+    "location": "Pequenas elevações na aréola.",
+    "components": "Glândulas areolares e suas aberturas.",
+    "relations": "Na pele areolar ao redor do mamilo.",
+    "function": "Secreções contribuem para lubrificação e proteção local.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Body of breast": {
+    "location": "Tecido mamário na parede torácica anterior.",
+    "components": "Parênquima glandular, gordura e estroma conjuntivo.",
+    "relations": "Relaciona-se ao plano peitoral e à pele.",
+    "function": "Abriga tecido que produz e conduz leite.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Lobes of mammary gland": {
+    "location": "Unidades glandulares distribuídas na mama.",
+    "components": "Lóbulos e alvéolos conectados a ductos.",
+    "relations": "Separados por tecido conjuntivo e adiposo.",
+    "function": "Produzem leite após diferenciação secretora apropriada.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Lactiferous ducts": {
+    "location": "Vias entre lobos glandulares e mamilo.",
+    "components": "Sistema de ductos ramificados.",
+    "relations": "Abrem-se no mamilo.",
+    "function": "Conduzem leite para a superfície do mamilo.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Lactiferous sinuses": {
+    "location": "Regiões subareolares identificadas como dilatações ductais na nomenclatura da fonte.",
+    "components": "Segmentos do sistema ductal; a extensão e existência de grandes reservatórios constantes são discutidas.",
+    "relations": "Associados aos ductos próximos ao mamilo.",
+    "function": "Integram a via de condução de leite; não são tratados aqui como reservatórios obrigatórios.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Nipple": {
+    "location": "Projeção central da mama.",
+    "components": "Pele, músculo liso e aberturas ductais.",
+    "relations": "No centro da aréola.",
+    "function": "Permite saída do leite e participa do reflexo neuroendócrino da lactação.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente",
+    "references": [
+      {
+        "title": "OpenStax — anatomia reprodutiva",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+      }
+    ]
+  },
+  "Broad ligament of uterus": {
+    "attachments": "Duplicatura peritoneal entre as laterais uterinas e a parede pélvica.",
+    "location": "Duplicatura peritoneal entre as laterais uterinas e a parede pélvica.",
+    "components": "Mesométrio, mesossalpinge e mesovário.",
+    "function": "Sustenta relações peritoneais dos órgãos; o suporte mecânico principal do útero depende também do assoalho pélvico e condensações fasciais.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Cardinal ligament": {
+    "attachments": "Condensação fascial entre colo uterino/vagina superior e parede lateral da pelve.",
+    "location": "Condensação fascial entre colo uterino/vagina superior e parede lateral da pelve.",
+    "components": "Tecido conjuntivo associado aos vasos uterinos.",
+    "function": "Contribui para o suporte do colo e da vagina superior.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Mesosalpinx": {
+    "attachments": "Porção superior do ligamento largo associada à tuba.",
+    "location": "Porção superior do ligamento largo associada à tuba.",
+    "components": "Duplicatura peritoneal.",
+    "function": "Relaciona e sustenta a tuba uterina.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Mesovarium": {
+    "attachments": "Prega peritoneal curta entre o ovário e o ligamento largo.",
+    "location": "Prega peritoneal curta entre o ovário e o ligamento largo.",
+    "components": "Duplicatura peritoneal relacionada ao hilo ovárico.",
+    "function": "Conecta o ovário ao ligamento largo e acompanha sua entrada vascular.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Proper ovarian ligament": {
+    "attachments": "Entre polo uterino do ovário e corno uterino.",
+    "location": "Entre polo uterino do ovário e corno uterino.",
+    "components": "Faixa fibromuscular.",
+    "function": "Mantém a conexão do ovário com o útero.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Round ligament of uterus": {
+    "attachments": "Do corno uterino ao canal inguinal e tecidos do lábio maior.",
+    "location": "Do corno uterino ao canal inguinal e tecidos do lábio maior.",
+    "components": "Cordão fibromuscular.",
+    "function": "Auxilia a manutenção da anteversão uterina.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Suspensory ligament of ovary": {
+    "attachments": "Da região lateral da pelve ao ovário.",
+    "location": "Da região lateral da pelve ao ovário.",
+    "components": "Prega peritoneal contendo vasos, linfáticos e nervos ováricos.",
+    "function": "Conduz o pedículo neurovascular e conecta o ovário à parede pélvica.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Uterosacral ligament": {
+    "attachments": "Do colo uterino e vagina superior em direção ao sacro.",
+    "location": "Do colo uterino e vagina superior em direção ao sacro.",
+    "components": "Condensação fascial fibromuscular.",
+    "function": "Participa do suporte posterior do colo e vagina.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Suspensory ligaments of breast": {
+    "attachments": "Entre estroma mamário, derme e planos fasciais profundos.",
+    "location": "Entre estroma mamário, derme e planos fasciais profundos.",
+    "components": "Septos de tecido conjuntivo, chamados ligamentos de Cooper.",
+    "function": "Contribuem para a sustentação e organização do tecido mamário.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Fibrous capsule of kidney": {
+    "location": "Revestimento conjuntivo imediatamente externo ao parênquima renal.",
+    "components": "Cápsula fibrosa.",
+    "relations": "Profunda à gordura perirrenal.",
+    "function": "Protege e mantém a integridade superficial do rim.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Hilum of kidney": {
+    "location": "Fenda medial do rim que comunica com o seio renal.",
+    "components": "Passagem de vasos, nervos, linfáticos e pelve renal.",
+    "relations": "Em geral, veia anterior, artéria intermediária e pelve posterior.",
+    "function": "Permite comunicação entre o rim e seu pedículo.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Renal cortex": {
+    "location": "Camada externa do parênquima renal.",
+    "components": "Corpúsculos renais, túbulos e vasos; estende-se pelas colunas renais.",
+    "relations": "Entre cápsula e medula.",
+    "function": "Participa da filtração e do processamento tubular do filtrado.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Renal columns": {
+    "location": "Extensões do córtex entre pirâmides medulares.",
+    "components": "Tecido cortical e trajetos vasculares.",
+    "relations": "Separam pirâmides adjacentes.",
+    "function": "Organizam o parênquima e acomodam vasos interlobares.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Fundus of bladder, base": {
+    "location": "Base posterior da bexiga, conforme o segmento identificado na fonte.",
+    "components": "Parede vesical.",
+    "relations": "Na mulher, relaciona-se à vagina e ao colo uterino.",
+    "function": "Integra o reservatório urinário.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Fundus of bladder, dome": {
+    "location": "Cúpula superior da bexiga, embora a fonte a agrupe sob fundus.",
+    "components": "Parede muscular vesical com revestimento peritoneal superior.",
+    "relations": "A posição varia com o enchimento; pode relacionar-se a alças intestinais.",
+    "function": "Expande-se durante armazenamento urinário.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Neck of bladder": {
+    "location": "Parte inferior da bexiga em continuidade com a uretra.",
+    "components": "Parede vesical e região de transição uretral.",
+    "relations": "Relaciona-se ao assoalho pélvico; nesta base não existe relação com próstata.",
+    "function": "Participa da saída e continência da urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Trigone of bladder": {
+    "location": "Área triangular na face interna da base vesical.",
+    "components": "Mucosa relativamente lisa entre dois óstios ureterais e o óstio uretral interno.",
+    "relations": "No fundo da bexiga.",
+    "function": "Orienta as entradas ureterais e a saída uretral.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Ureteric orifice": {
+    "location": "Abertura de cada ureter no trígono.",
+    "components": "Óstio associado ao trajeto intramural oblíquo.",
+    "relations": "Na base da bexiga.",
+    "function": "Permite entrada de urina; a arquitetura intramural ajuda a limitar refluxo.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico — sem revisão independente"
+  },
+  "Renal papilla, 1": {
+    "location": "Ápice de uma pirâmide renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Projeta-se em um cálice menor.",
+    "function": "Entrega urina dos ductos papilares ao cálice menor.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal pyramid, 1": {
+    "location": "Unidade cônica da medula renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Base voltada ao córtex e ápice formando a papila.",
+    "function": "Abriga túbulos retos e ductos coletores que conduzem e modificam a urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal papilla, 2": {
+    "location": "Ápice de uma pirâmide renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Projeta-se em um cálice menor.",
+    "function": "Entrega urina dos ductos papilares ao cálice menor.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal pyramid, 2": {
+    "location": "Unidade cônica da medula renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Base voltada ao córtex e ápice formando a papila.",
+    "function": "Abriga túbulos retos e ductos coletores que conduzem e modificam a urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal papilla, 3": {
+    "location": "Ápice de uma pirâmide renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Projeta-se em um cálice menor.",
+    "function": "Entrega urina dos ductos papilares ao cálice menor.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal pyramid, 3": {
+    "location": "Unidade cônica da medula renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Base voltada ao córtex e ápice formando a papila.",
+    "function": "Abriga túbulos retos e ductos coletores que conduzem e modificam a urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal papilla, 4": {
+    "location": "Ápice de uma pirâmide renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Projeta-se em um cálice menor.",
+    "function": "Entrega urina dos ductos papilares ao cálice menor.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal pyramid, 4": {
+    "location": "Unidade cônica da medula renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Base voltada ao córtex e ápice formando a papila.",
+    "function": "Abriga túbulos retos e ductos coletores que conduzem e modificam a urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal papilla, 5": {
+    "location": "Ápice de uma pirâmide renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Projeta-se em um cálice menor.",
+    "function": "Entrega urina dos ductos papilares ao cálice menor.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal pyramid, 5": {
+    "location": "Unidade cônica da medula renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Base voltada ao córtex e ápice formando a papila.",
+    "function": "Abriga túbulos retos e ductos coletores que conduzem e modificam a urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal papilla, 6": {
+    "location": "Ápice de uma pirâmide renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Projeta-se em um cálice menor.",
+    "function": "Entrega urina dos ductos papilares ao cálice menor.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal pyramid, 6": {
+    "location": "Unidade cônica da medula renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Base voltada ao córtex e ápice formando a papila.",
+    "function": "Abriga túbulos retos e ductos coletores que conduzem e modificam a urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal papilla, 7": {
+    "location": "Ápice de uma pirâmide renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Projeta-se em um cálice menor.",
+    "function": "Entrega urina dos ductos papilares ao cálice menor.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal pyramid, 7": {
+    "location": "Unidade cônica da medula renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Base voltada ao córtex e ápice formando a papila.",
+    "function": "Abriga túbulos retos e ductos coletores que conduzem e modificam a urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal papilla, 8": {
+    "location": "Ápice de uma pirâmide renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Projeta-se em um cálice menor.",
+    "function": "Entrega urina dos ductos papilares ao cálice menor.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal pyramid, 8": {
+    "location": "Unidade cônica da medula renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Base voltada ao córtex e ápice formando a papila.",
+    "function": "Abriga túbulos retos e ductos coletores que conduzem e modificam a urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal papilla, 9": {
+    "location": "Ápice de uma pirâmide renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Projeta-se em um cálice menor.",
+    "function": "Entrega urina dos ductos papilares ao cálice menor.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal pyramid, 9": {
+    "location": "Unidade cônica da medula renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Base voltada ao córtex e ápice formando a papila.",
+    "function": "Abriga túbulos retos e ductos coletores que conduzem e modificam a urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal papilla, 10": {
+    "location": "Ápice de uma pirâmide renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Projeta-se em um cálice menor.",
+    "function": "Entrega urina dos ductos papilares ao cálice menor.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal pyramid, 10": {
+    "location": "Unidade cônica da medula renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Base voltada ao córtex e ápice formando a papila.",
+    "function": "Abriga túbulos retos e ductos coletores que conduzem e modificam a urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal papilla, 11": {
+    "location": "Ápice de uma pirâmide renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Projeta-se em um cálice menor.",
+    "function": "Entrega urina dos ductos papilares ao cálice menor.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Renal pyramid, 11": {
+    "location": "Unidade cônica da medula renal.",
+    "components": "Estrutura do parênquima renal; o número é um identificador da segmentação, não uma posição anatômica universal.",
+    "relations": "Base voltada ao córtex e ápice formando a papila.",
+    "function": "Abriga túbulos retos e ductos coletores que conduzem e modificam a urina.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da unidade renal; numeração da fonte"
+  },
+  "Caecum": {
+    "location": "Primeira porção do intestino grosso na região ileocecal.",
+    "components": "Bolsa cecal, óstio ileal e implantação do apêndice.",
+    "relations": "Geralmente na fossa ilíaca direita; posição variável.",
+    "function": "Recebe conteúdo ileal e participa do processamento do conteúdo colônico.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Ileum": {
+    "location": "Porção distal do intestino delgado.",
+    "components": "Alças com parede intestinal, vilosidades e agregados linfoides.",
+    "relations": "Ligado ao mesentério e contínuo com o ceco.",
+    "function": "Absorve nutrientes, especialmente sais biliares e vitamina B12 no segmento terminal.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Terminal ileum": {
+    "location": "Segmento final do íleo próximo à junção ileocecal.",
+    "components": "Parede ileal e região da abertura no ceco.",
+    "relations": "Na região ileocecal, próximo ao mesoapêndice/ceco.",
+    "function": "Participa da absorção de sais biliares e vitamina B12 e entrega conteúdo ao ceco.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Ileal papilla": {
+    "location": "Projeção da junção ileocecal na cavidade do ceco.",
+    "components": "Lábios da abertura ileal e tecidos associados.",
+    "relations": "Entre íleo terminal e ceco.",
+    "function": "Integra a passagem do conteúdo ileal e ajuda a limitar retorno colônico.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Rectum": {
+    "location": "Intestino grosso pélvico entre cólon sigmoide e canal anal.",
+    "components": "Parede retal, ampola e flexuras.",
+    "relations": "Posterior à vagina e útero nesta base.",
+    "function": "Armazena temporariamente fezes e participa da defecação.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Left colic flexure": {
+    "location": "Transição entre cólon transverso e descendente.",
+    "components": "Curvatura do cólon, também chamada flexura esplênica.",
+    "relations": "Próxima ao baço e ao diafragma esquerdo.",
+    "function": "Conduz conteúdo entre segmentos colônicos.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Right colic flexure": {
+    "location": "Transição entre cólon ascendente e transverso.",
+    "components": "Curvatura do cólon, também chamada flexura hepática.",
+    "relations": "Inferior ao fígado direito.",
+    "function": "Conduz conteúdo entre segmentos colônicos.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Superior part of duodenum": {
+    "location": "Primeira porção duodenal após o piloro.",
+    "components": "Parede duodenal; porção proximal inclui o bulbo.",
+    "relations": "Próxima à cabeça pancreática e ligamento hepatoduodenal.",
+    "function": "Recebe conteúdo gástrico e inicia seu processamento duodenal.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Descending part of duodenum": {
+    "location": "Segunda porção duodenal à direita da cabeça pancreática.",
+    "components": "Parede duodenal com papilas em sua face medial.",
+    "relations": "Relaciona-se às entradas biliar e pancreática.",
+    "function": "Recebe bile e secreções pancreáticas para digestão.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Horizontal part of duodenum": {
+    "location": "Terceira porção duodenal cruzando a linha média.",
+    "components": "Parede duodenal.",
+    "relations": "Anterior à aorta/cava e posterior aos vasos mesentéricos superiores.",
+    "function": "Conduz e processa conteúdo intestinal.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Ascending part of duodenum": {
+    "location": "Quarta porção duodenal à esquerda da linha média.",
+    "components": "Parede duodenal e transição duodenojejunal.",
+    "relations": "Termina na flexura duodenojejunal.",
+    "function": "Conduz conteúdo ao jejuno.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Head of pancreas": {
+    "location": "Porção pancreática na curvatura duodenal.",
+    "components": "Parênquima exócrino e endócrino e ductos.",
+    "relations": "Circundada pelo duodeno, próxima a vias biliares.",
+    "function": "Produz enzimas digestivas e hormônios no conjunto pancreático.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Neck of pancreas": {
+    "location": "Ponte entre cabeça e corpo pancreáticos.",
+    "components": "Parênquima e ductos.",
+    "relations": "Anterior à confluência que forma a veia porta.",
+    "function": "Conecta porções pancreáticas e participa de secreções pancreáticas.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Body of pancreas": {
+    "location": "Porção pancreática transversal posterior ao estômago.",
+    "components": "Parênquima, ductos e vasos.",
+    "relations": "Cruza a região posterior abdominal em direção ao baço.",
+    "function": "Participa da produção de secreções digestivas e hormônios.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Tail of pancreas": {
+    "location": "Extremidade pancreática esquerda.",
+    "components": "Parênquima e ductos.",
+    "relations": "Próxima ao hilo esplênico, no ligamento esplenorrenal.",
+    "function": "Participa das funções endócrinas e exócrinas pancreáticas.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Uncinate process of pancreas": {
+    "location": "Projeção inferior da cabeça pancreática.",
+    "components": "Parênquima pancreático.",
+    "relations": "Passa posteriormente aos vasos mesentéricos superiores.",
+    "function": "Integra o tecido secretor pancreático.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Hepatopancreatic ampulla": {
+    "location": "União terminal do ducto colédoco com ducto pancreático principal, quando presente.",
+    "components": "Canal comum de extensão variável.",
+    "relations": "Abre-se na papila duodenal maior; configuração pode variar.",
+    "function": "Conduz bile e secreção pancreática ao duodeno.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Sphincter of ampulla": {
+    "location": "Ao redor da via hepatopancreática terminal.",
+    "components": "Músculo liso do complexo esfincteriano de Oddi.",
+    "relations": "Relaciona-se à ampola e vias ductais terminais.",
+    "function": "Regula a passagem de secreções ao duodeno.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Common hepatic duct": {
+    "location": "Via biliar formada pela união dos ductos hepáticos direito e esquerdo.",
+    "components": "Parede ductal e lúmen.",
+    "relations": "Une-se ao ducto cístico para formar o colédoco.",
+    "function": "Conduz bile hepática para a via biliar extra-hepática.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Right hepatic duct": {
+    "location": "Drenagem biliar de segmentos hepáticos direitos.",
+    "components": "Via biliar intra/extra-hepática proximal.",
+    "relations": "Converge com o ducto esquerdo, com variações.",
+    "function": "Conduz bile de grande parte do fígado direito.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Left hepatic duct": {
+    "location": "Drenagem biliar de segmentos hepáticos esquerdos.",
+    "components": "Via biliar intra/extra-hepática proximal.",
+    "relations": "Converge com o ducto direito, com variações.",
+    "function": "Conduz bile de grande parte do fígado esquerdo.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Cystic duct": {
+    "location": "Entre colo da vesícula e via hepática comum.",
+    "components": "Canal biliar com pregas mucosas.",
+    "relations": "Participa da formação do colédoco.",
+    "function": "Permite enchimento e esvaziamento da vesícula.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Caudate lobe": {
+    "location": "Face posterior/visceral do fígado.",
+    "components": "Lobo anatômico que corresponde principalmente ao segmento I.",
+    "relations": "Entre sulco da cava e fissura do ligamento venoso.",
+    "function": "Participa das funções hepáticas e possui organização vascular própria.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Quadrate lobe": {
+    "location": "Face visceral inferior do fígado.",
+    "components": "Lobo anatômico associado em grande parte ao segmento IV.",
+    "relations": "Entre fossa da vesícula e fissura do ligamento redondo, anterior à porta.",
+    "function": "Participa das funções hepáticas; limites externos diferem dos funcionais.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Porta hepatis": {
+    "location": "Hilo transversal na face visceral hepática.",
+    "components": "Passagem de ramos portais/arteriais, vias biliares, linfáticos e nervos.",
+    "relations": "Entre lobos quadrado e caudado.",
+    "function": "Permite entrada e saída dos elementos do pedículo hepático.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Bare area of liver": {
+    "location": "Área posterior do fígado sem revestimento peritoneal.",
+    "components": "Superfície hepática e tecido conjuntivo de ligação.",
+    "relations": "Em contato com diafragma, delimitada por reflexões do ligamento coronário.",
+    "function": "Define uma relação direta hepato-diafragmática.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Diaphragmatic surface of liver": {
+    "location": "Face superior/anterior convexa do fígado.",
+    "components": "Superfície revestida em grande parte por peritônio.",
+    "relations": "Relacionada ao diafragma.",
+    "function": "Integra a forma externa e as relações do fígado.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Diaphragmatic surface of spleen": {
+    "location": "Face convexa superolateral do baço.",
+    "components": "Superfície esplênica peritoneal.",
+    "relations": "Relacionada ao diafragma e costelas esquerdas.",
+    "function": "Define a relação do baço com a parede torácica esquerda.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Hilum of spleen": {
+    "location": "Face visceral medial do baço.",
+    "components": "Passagem de vasos, nervos e linfáticos.",
+    "relations": "Relacionado a ligamentos gastroesplênico/esplenorrenal e cauda pancreática.",
+    "function": "Permite comunicação neurovascular do baço.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Fibrous capsule of liver": {
+    "location": "Revestimento conjuntivo superficial do fígado.",
+    "components": "Cápsula fibrosa com continuidade aos planos portais.",
+    "relations": "Profunda ao revestimento peritoneal onde presente.",
+    "function": "Protege e organiza o parênquima hepático.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Colic impression of liver": {
+    "location": "Face visceral do fígado.",
+    "components": "Depressão/relevo da superfície do órgão.",
+    "relations": "Relacionada ao flexura cólica direita.",
+    "function": "Referência topográfica da relação entre os órgãos; a impressão não é um órgão separado.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Duodenal impression of liver": {
+    "location": "Face visceral do fígado.",
+    "components": "Depressão/relevo da superfície do órgão.",
+    "relations": "Relacionada ao duodeno.",
+    "function": "Referência topográfica da relação entre os órgãos; a impressão não é um órgão separado.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Gastric impression of liver": {
+    "location": "Face visceral do fígado.",
+    "components": "Depressão/relevo da superfície do órgão.",
+    "relations": "Relacionada ao estômago.",
+    "function": "Referência topográfica da relação entre os órgãos; a impressão não é um órgão separado.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Oesophageal impression of liver": {
+    "location": "Face visceral do fígado.",
+    "components": "Depressão/relevo da superfície do órgão.",
+    "relations": "Relacionada ao esôfago abdominal.",
+    "function": "Referência topográfica da relação entre os órgãos; a impressão não é um órgão separado.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Renal impression of liver": {
+    "location": "Face visceral do fígado.",
+    "components": "Depressão/relevo da superfície do órgão.",
+    "relations": "Relacionada ao rim direito.",
+    "function": "Referência topográfica da relação entre os órgãos; a impressão não é um órgão separado.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Suprarenal impression of liver": {
+    "location": "Face visceral do fígado.",
+    "components": "Depressão/relevo da superfície do órgão.",
+    "relations": "Relacionada ao glândula suprarrenal direita.",
+    "function": "Referência topográfica da relação entre os órgãos; a impressão não é um órgão separado.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Colic impression of spleen": {
+    "location": "Face visceral do baço.",
+    "components": "Depressão/relevo da superfície do órgão.",
+    "relations": "Relacionada ao flexura cólica esquerda.",
+    "function": "Referência topográfica da relação entre os órgãos; a impressão não é um órgão separado.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Gastric impression of spleen": {
+    "location": "Face visceral do baço.",
+    "components": "Depressão/relevo da superfície do órgão.",
+    "relations": "Relacionada ao estômago.",
+    "function": "Referência topográfica da relação entre os órgãos; a impressão não é um órgão separado.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Renal impression of spleen": {
+    "location": "Face visceral do baço.",
+    "components": "Depressão/relevo da superfície do órgão.",
+    "relations": "Relacionada ao rim esquerdo.",
+    "function": "Referência topográfica da relação entre os órgãos; a impressão não é um órgão separado.",
+    "kind": "organ",
+    "profileLevel": "structure",
+    "status": "Resumo específico da estrutura feminina — sem revisão independente"
+  },
+  "Falciform ligament": {
+    "location": "Da parede abdominal anterior/diafragma à superfície hepática; margem livre contém o ligamento redondo.",
+    "attachments": "Da parede abdominal anterior/diafragma à superfície hepática; margem livre contém o ligamento redondo.",
+    "components": "Duplicatura peritoneal.",
+    "function": "Relaciona o fígado à parede anterior e separa externamente áreas direita e esquerda.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Coronary ligament": {
+    "location": "Reflexões peritoneais entre fígado e diafragma, delimitando a área nua.",
+    "attachments": "Reflexões peritoneais entre fígado e diafragma, delimitando a área nua.",
+    "components": "Duplicatura peritoneal.",
+    "function": "Mantém relações hepato-diafragmáticas.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Left triangular ligament": {
+    "location": "Encontro esquerdo das lâminas do ligamento coronário.",
+    "attachments": "Encontro esquerdo das lâminas do ligamento coronário.",
+    "components": "Duplicatura peritoneal.",
+    "function": "Conecta a região hepática esquerda ao diafragma.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Round ligament of liver": {
+    "location": "Da região umbilical à fissura do ligamento redondo, dentro da margem livre do falciforme.",
+    "attachments": "Da região umbilical à fissura do ligamento redondo, dentro da margem livre do falciforme.",
+    "components": "Cordão fibroso remanescente fetal.",
+    "function": "Remanescente fibroso da veia umbilical fetal; referência anatômica.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Ligamentum venosum": {
+    "location": "Fissura entre regiões caudada e esquerda do fígado.",
+    "attachments": "Fissura entre regiões caudada e esquerda do fígado.",
+    "components": "Cordão fibroso remanescente fetal.",
+    "function": "Remanescente do ducto venoso fetal.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Hepatoduodenal ligament": {
+    "location": "Entre porta hepática e porção superior do duodeno.",
+    "attachments": "Entre porta hepática e porção superior do duodeno.",
+    "components": "Duplicatura peritoneal.",
+    "function": "Contém a tríade portal e conecta fígado/duodeno como parte do omento menor.",
+    "kind": "ligament",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Cystic artery": {
+    "vesselOrigin": "Geralmente artéria hepática direita, com variações.",
+    "course": "Segue ao colo/parede da vesícula na região hepatocística.",
+    "territory": "Vesícula biliar.",
+    "function": "Conduz sangue arterial ao território indicado.",
+    "kind": "artery",
+    "profileLevel": "structure",
+    "status": "Resumo específico; origem e ramificação podem variar"
+  },
+  "Right hepatic artery": {
+    "vesselOrigin": "Geralmente artéria hepática própria, com variantes de origem.",
+    "course": "Segue no pedículo hepático para territórios direitos.",
+    "territory": "Grande parte do fígado direito e geralmente vesícula por ramo cístico.",
+    "function": "Conduz sangue arterial ao território indicado.",
+    "kind": "artery",
+    "profileLevel": "structure",
+    "status": "Resumo específico; origem e ramificação podem variar"
+  },
+  "Left hepatic artery": {
+    "vesselOrigin": "Geralmente artéria hepática própria, com variantes.",
+    "course": "Segue ao território hepático esquerdo.",
+    "territory": "Parênquima hepático esquerdo e territórios segmentares associados.",
+    "function": "Conduz sangue arterial ao território indicado.",
+    "kind": "artery",
+    "profileLevel": "structure",
+    "status": "Resumo específico; origem e ramificação podem variar"
+  },
+  "Intermediate branch of left hepatic artery": {
+    "vesselOrigin": "Sistema arterial hepático esquerdo, conforme a organização da fonte.",
+    "course": "Segue ao território intermediário/medial hepático.",
+    "territory": "Território segmentar medial associado; ramificação variável, sem equivalência universal de nome.",
+    "function": "Conduz sangue arterial ao território indicado.",
+    "kind": "artery",
+    "profileLevel": "structure",
+    "status": "Resumo específico; origem e ramificação podem variar"
+  },
+  "Uterine artery": {
+    "vesselOrigin": "Geralmente divisão anterior da ilíaca interna.",
+    "course": "Segue na base do ligamento largo; cruza superiormente ao ureter próximo ao colo e ascende junto ao útero.",
+    "territory": "Útero e ramos para colo, vagina superior e conexões tubárias/ováricas.",
+    "function": "Conduz sangue arterial ao território indicado.",
+    "kind": "artery",
+    "profileLevel": "structure",
+    "status": "Resumo específico; origem e ramificação podem variar"
+  },
+  "Descending aorta, upper": {
+    "vesselOrigin": "Continuação do arco aórtico.",
+    "course": "Segmento superior da aorta descendente torácica.",
+    "territory": "Parede e vísceras torácicas por ramos; continua para segmentos inferiores.",
+    "function": "Conduz sangue arterial ao território indicado.",
+    "kind": "artery",
+    "profileLevel": "structure",
+    "status": "Resumo específico; origem e ramificação podem variar"
+  },
+  "Descending aorta, lower": {
+    "vesselOrigin": "Continuação da aorta descendente superior.",
+    "course": "Segmento inferior da montagem, incluindo região abdominal conforme a peça.",
+    "territory": "Órgãos e parede abdominal e membros inferiores por seus ramos/continuações.",
+    "function": "Conduz sangue arterial ao território indicado.",
+    "kind": "artery",
+    "profileLevel": "structure",
+    "status": "Resumo específico; origem e ramificação podem variar"
+  },
+  "Ileocolic vein": {
+    "territory": "Região ileocecal, apêndice e cólon ascendente proximal.",
+    "course": "Acompanha o território ileocólico.",
+    "drainage": "Veia mesentérica superior.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Left colic vein": {
+    "territory": "Cólon descendente e região cólica esquerda.",
+    "course": "Segue no mesocólon para o sistema mesentérico inferior.",
+    "drainage": "Veia mesentérica inferior.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Superior anorectal vein": {
+    "territory": "Reto superior e vias retais portais.",
+    "course": "Ascende no mesorreto.",
+    "drainage": "Veia mesentérica inferior.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Middle anorectal veins": {
+    "territory": "Região retal média, com anastomoses.",
+    "course": "Seguem pelas paredes pélvicas laterais.",
+    "drainage": "Sistema ilíaco interno.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Inferior anorectal veins": {
+    "territory": "Canal anal inferior e região perianal.",
+    "course": "Acompanham ramos retais inferiores.",
+    "drainage": "Veias pudendas internas e sistema ilíaco interno.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Median sacral vein": {
+    "territory": "Região sacrococcígea anterior.",
+    "course": "Ascende próxima à linha média anterior ao sacro.",
+    "drainage": "Geralmente veia ilíaca comum esquerda ou confluência ilíaca, com variação.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Cystic veins": {
+    "territory": "Vesícula biliar.",
+    "course": "Pequenas vias da parede/colo da vesícula.",
+    "drainage": "Sistema porta e/ou sinusoides hepáticos próximos.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Left hepatic vein": {
+    "territory": "Territórios hepáticos esquerdos.",
+    "course": "Segue no fígado para a região da cava.",
+    "drainage": "Veia cava inferior, muitas vezes por tronco comum com veia hepática média.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Right hepatic vein": {
+    "territory": "Territórios hepáticos direitos.",
+    "course": "Segue para a cava posterior ao fígado.",
+    "drainage": "Veia cava inferior.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Intermediate hepatic vein": {
+    "territory": "Territórios hepáticos centrais, associado à veia hepática média na nomenclatura da fonte.",
+    "course": "Segue pelo plano de divisão funcional hepática.",
+    "drainage": "Veia cava inferior, frequentemente com tronco comum com a esquerda.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Left branch of hepatic portal vein": {
+    "territory": "Recebe sangue do tronco portal para distribuição no fígado esquerdo.",
+    "course": "Segue transversalmente e depois à região umbilical, com ramos segmentares.",
+    "drainage": "Ramos portais e sinusoides hepáticos; é uma veia de distribuição, não saída hepática.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Right branch of hepatic portal vein": {
+    "territory": "Recebe sangue do tronco portal para distribuição no fígado direito.",
+    "course": "Divide-se em ramos direitos segmentares.",
+    "drainage": "Sinusoides hepáticos através de ramos portais.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Inferior vena cava, upper": {
+    "territory": "Territórios inferiores ao diafragma e tributárias hepáticas/renais conforme o segmento.",
+    "course": "Parte superior da cava na montagem.",
+    "drainage": "Átrio direito.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Inferior vena cava, lower": {
+    "territory": "Membros inferiores e pelve por veias ilíacas, além de tributárias abdominais inferiores.",
+    "course": "Parte inferior da cava, ascendente à direita da aorta.",
+    "drainage": "Continuação superior da cava e átrio direito.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Uterine veins": {
+    "territory": "Útero por plexos venosos uterinos.",
+    "course": "Seguem lateralmente no tecido parametrial.",
+    "drainage": "Veias ilíacas internas; comunicação com plexos vaginais/ováricos.",
+    "function": "Conduz sangue venoso pela via indicada.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo anatômico específico"
+  },
+  "Sigmoid arteries, 1": {
+    "vesselOrigin": "Artéria mesentérica inferior.",
+    "course": "Segue no mesocólon sigmoide formando arcadas; o número identifica a segmentação da fonte.",
+    "territory": "Cólon sigmoide.",
+    "function": "Irriga o cólon sigmoide.",
+    "kind": "artery",
+    "profileLevel": "structure",
+    "status": "Resumo do ramo sigmoideo; numeração não universal"
+  },
+  "Sigmoid veins, 1": {
+    "territory": "Cólon sigmoide.",
+    "course": "Acompanha vias do mesocólon sigmoide; o número identifica a segmentação da fonte.",
+    "drainage": "Veia mesentérica inferior.",
+    "function": "Drena sangue do cólon sigmoide ao sistema porta.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo do ramo sigmoideo; numeração não universal"
+  },
+  "Sigmoid arteries, 2": {
+    "vesselOrigin": "Artéria mesentérica inferior.",
+    "course": "Segue no mesocólon sigmoide formando arcadas; o número identifica a segmentação da fonte.",
+    "territory": "Cólon sigmoide.",
+    "function": "Irriga o cólon sigmoide.",
+    "kind": "artery",
+    "profileLevel": "structure",
+    "status": "Resumo do ramo sigmoideo; numeração não universal"
+  },
+  "Sigmoid veins, 2": {
+    "territory": "Cólon sigmoide.",
+    "course": "Acompanha vias do mesocólon sigmoide; o número identifica a segmentação da fonte.",
+    "drainage": "Veia mesentérica inferior.",
+    "function": "Drena sangue do cólon sigmoide ao sistema porta.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo do ramo sigmoideo; numeração não universal"
+  },
+  "Sigmoid arteries, 3": {
+    "vesselOrigin": "Artéria mesentérica inferior.",
+    "course": "Segue no mesocólon sigmoide formando arcadas; o número identifica a segmentação da fonte.",
+    "territory": "Cólon sigmoide.",
+    "function": "Irriga o cólon sigmoide.",
+    "kind": "artery",
+    "profileLevel": "structure",
+    "status": "Resumo do ramo sigmoideo; numeração não universal"
+  },
+  "Sigmoid veins, 3": {
+    "territory": "Cólon sigmoide.",
+    "course": "Acompanha vias do mesocólon sigmoide; o número identifica a segmentação da fonte.",
+    "drainage": "Veia mesentérica inferior.",
+    "function": "Drena sangue do cólon sigmoide ao sistema porta.",
+    "kind": "vein",
+    "profileLevel": "structure",
+    "status": "Resumo do ramo sigmoideo; numeração não universal"
+  },
+  "Ilium, compact bone": {
+    "location": "Porção superior do osso do quadril. A peça selecionada mostra a camada cortical compacta.",
+    "landmarks": "Crista ilíaca, espinhas ilíacas, fossa ilíaca e face auricular. Esses acidentes pertencem ao osso completo.",
+    "articulations": "Participa do acetábulo e da articulação sacroilíaca.",
+    "attachments": "Fixações de glúteos, ilíaco, músculos abdominais e ligamentos pélvicos.",
+    "function": "Integra a estrutura pélvica para suporte e transferência de carga.",
+    "kind": "bone",
+    "profileLevel": "structure",
+    "status": "Resumo da camada óssea; acidentes descritos para o osso completo"
+  },
+  "Ilium, spongy bone": {
+    "location": "Porção superior do osso do quadril. A peça selecionada mostra a compartimento trabecular esponjoso.",
+    "landmarks": "Crista ilíaca, espinhas ilíacas, fossa ilíaca e face auricular. Esses acidentes pertencem ao osso completo.",
+    "articulations": "Participa do acetábulo e da articulação sacroilíaca.",
+    "attachments": "Fixações de glúteos, ilíaco, músculos abdominais e ligamentos pélvicos.",
+    "function": "Integra a estrutura pélvica para suporte e transferência de carga.",
+    "kind": "bone",
+    "profileLevel": "structure",
+    "status": "Resumo da camada óssea; acidentes descritos para o osso completo"
+  },
+  "Ischium, compact bone": {
+    "location": "Porção posteroinferior do osso do quadril. A peça selecionada mostra a camada cortical compacta.",
+    "landmarks": "Tuberosidade isquiática, espinha isquiática e incisura isquiática menor. Esses acidentes pertencem ao osso completo.",
+    "articulations": "Participa do acetábulo e da união com ílio/púbis.",
+    "attachments": "Isquiotibiais na tuberosidade e ligamentos sacrotuberal/sacroespinal.",
+    "function": "Integra a estrutura pélvica para suporte e transferência de carga.",
+    "kind": "bone",
+    "profileLevel": "structure",
+    "status": "Resumo da camada óssea; acidentes descritos para o osso completo"
+  },
+  "Ischium, spongy bone": {
+    "location": "Porção posteroinferior do osso do quadril. A peça selecionada mostra a compartimento trabecular esponjoso.",
+    "landmarks": "Tuberosidade isquiática, espinha isquiática e incisura isquiática menor. Esses acidentes pertencem ao osso completo.",
+    "articulations": "Participa do acetábulo e da união com ílio/púbis.",
+    "attachments": "Isquiotibiais na tuberosidade e ligamentos sacrotuberal/sacroespinal.",
+    "function": "Integra a estrutura pélvica para suporte e transferência de carga.",
+    "kind": "bone",
+    "profileLevel": "structure",
+    "status": "Resumo da camada óssea; acidentes descritos para o osso completo"
+  },
+  "Pubis, compact bone": {
+    "location": "Porção anteroinferior do osso do quadril. A peça selecionada mostra a camada cortical compacta.",
+    "landmarks": "Corpo, ramos superior/inferior, crista, tubérculo e pecten. Esses acidentes pertencem ao osso completo.",
+    "articulations": "Sínfise púbica e participação no acetábulo.",
+    "attachments": "Músculos adutores, reto abdominal e ligamentos pélvicos/inguinal, conforme o ponto.",
+    "function": "Integra a estrutura pélvica para suporte e transferência de carga.",
+    "kind": "bone",
+    "profileLevel": "structure",
+    "status": "Resumo da camada óssea; acidentes descritos para o osso completo"
+  },
+  "Pubis, spongy bone": {
+    "location": "Porção anteroinferior do osso do quadril. A peça selecionada mostra a compartimento trabecular esponjoso.",
+    "landmarks": "Corpo, ramos superior/inferior, crista, tubérculo e pecten. Esses acidentes pertencem ao osso completo.",
+    "articulations": "Sínfise púbica e participação no acetábulo.",
+    "attachments": "Músculos adutores, reto abdominal e ligamentos pélvicos/inguinal, conforme o ponto.",
+    "function": "Integra a estrutura pélvica para suporte e transferência de carga.",
+    "kind": "bone",
+    "profileLevel": "structure",
+    "status": "Resumo da camada óssea; acidentes descritos para o osso completo"
+  },
+  "Lumbar vertebra, L6": {
+    "location": "Sexta vértebra classificada como lombar na fonte; variante numérica/transicional.",
+    "landmarks": "Corpo, arco, processos espinhoso, transversos e articulares.",
+    "articulations": "Vértebras adjacentes e transição sacral, conforme a classificação da fonte.",
+    "attachments": "Músculos e ligamentos vertebrais; pontos dependem da morfologia transicional.",
+    "function": "Participa de suporte e proteção na coluna inferior.",
+    "kind": "bone",
+    "profileLevel": "structure",
+    "status": "Variante da montagem; não implica seis vértebras lombares em todas as pessoas"
+  }
+}

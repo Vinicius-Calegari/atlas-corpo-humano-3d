@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {JSDOM} from 'jsdom';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const html=await fs.readFile(path.join(root,'dist/study.html'),'utf8');const js=await fs.readFile(path.join(root,'src/study.js'),'utf8');
+const dom=new JSDOM(html,{runScripts:'outside-only',url:'https://atlas.example/study.html'});
+dom.window.fetch=async url=>({ok:true,json:async()=>JSON.parse(await fs.readFile(path.join(root,'dist',url),'utf8'))});
+dom.window.eval(js);const $=id=>dom.window.document.getElementById(id);await new Promise(r=>setTimeout(r,50));
+assert.equal(dom.window.document.querySelectorAll('[data-system]').length,13);
+$('none').click();assert($('flash').disabled);$('all').click();assert(!$('flash').disabled);
+$('flash').click();assert($('back').hidden);$('flip').click();assert(!$('back').hidden);$('again').click();
+for(let i=1;i<10;i++){$('flip').click();$('known').click();}assert($('review'));$('review').click();assert($('flip'));
+$('quiz').click();for(let i=0;i<10;i++){const choices=dom.window.document.querySelectorAll('[data-answer]');assert.equal(choices.length,4);assert.equal(new Set([...choices].map(c=>c.textContent.slice(4))).size,4);choices[0].click();assert.equal(dom.window.document.querySelectorAll('.correct').length,1);assert([...choices].every(c=>c.disabled));$('next').click();}assert($('workspace').textContent.includes('Resultado do teste'));
+$('base').value='female';$('base').dispatchEvent(new dom.window.Event('change'));await new Promise(r=>setTimeout(r,50));assert.equal(dom.window.document.querySelectorAll('[data-system]').length,7);$('flash').click();$('flip').click();assert(!$('back').hidden);
+console.log('Seleção de sistemas, virada, revisão, alternativas, resultado e base feminina verificados.');dom.window.close();

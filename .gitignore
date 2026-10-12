@@ -1,0 +1,5 @@
+node_modules
+.openai/
+__pycache__/
+*.zip
+*.tar.gz
