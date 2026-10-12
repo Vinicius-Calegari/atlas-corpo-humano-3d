@@ -1,9 +1,35 @@
 #!/bin/sh
 set -eu
 
-# A rebuilt image already contains the brand files. The optional variables let
-# the Railway connector apply this small visual update to an existing image.
+# Rebuilt images contain all files. Optional connector variables deliver a
+# verified static-file update to an older image without changing its server.
 atlas_root="${1:-/srv}"
+if [ ! -f "$atlas_root/.atlas-built-release" ] && [ -n "${ATLAS_STATIC_PATCH_RELEASE:-}" ]; then
+  atlas_applied=$(cat "$atlas_root/.atlas-runtime-release" 2>/dev/null || true)
+  if [ "$atlas_applied" != "$ATLAS_STATIC_PATCH_RELEASE" ]; then
+    case "${ATLAS_STATIC_PATCH_COUNT:-}" in ''|*[!0-9]*) echo 'Invalid static patch count' >&2; exit 1;; esac
+    [ "$ATLAS_STATIC_PATCH_COUNT" -ge 1 ] && [ "$ATLAS_STATIC_PATCH_COUNT" -le 64 ]
+    atlas_update_dir=$(mktemp -d)
+    trap 'rm -rf "$atlas_update_dir"' EXIT
+    atlas_index=0
+    while [ "$atlas_index" -lt "$ATLAS_STATIC_PATCH_COUNT" ]; do
+      atlas_key=$(printf 'ATLAS_STATIC_PATCH_%02d' "$atlas_index")
+      printenv "$atlas_key" >> "$atlas_update_dir/update.b64"
+      atlas_index=$((atlas_index + 1))
+    done
+    base64 -d "$atlas_update_dir/update.b64" > "$atlas_update_dir/update.tar.gz"
+    printf '%s  %s\n' "$ATLAS_STATIC_PATCH_SHA256" "$atlas_update_dir/update.tar.gz" | sha256sum -c - >/dev/null
+    tar -tzf "$atlas_update_dir/update.tar.gz" > "$atlas_update_dir/files"
+    if grep -Ev '^(index.html|female.html|viewer.js)$' "$atlas_update_dir/files"; then
+      echo 'Unexpected file in static patch' >&2; exit 1
+    fi
+    [ "$(wc -l < "$atlas_update_dir/files")" -eq 3 ]
+    tar -xzf "$atlas_update_dir/update.tar.gz" -C "$atlas_root"
+    printf '%s\n' "$ATLAS_STATIC_PATCH_RELEASE" > "$atlas_root/.atlas-runtime-release"
+    rm -rf "$atlas_update_dir"
+    trap - EXIT
+  fi
+fi
 mkdir -p "$atlas_root/assets"
 if [ ! -f "$atlas_root/assets/atlas-icon.svg" ] && [ -n "${ATLAS_ICON_SVG_B64:-}" ]; then
   printf '%s' "$ATLAS_ICON_SVG_B64" | base64 -d > "$atlas_root/assets/atlas-icon.svg"

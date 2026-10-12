@@ -3,6 +3,8 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader.js';
 import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
+import {createAnatomySearch} from './anatomy-search.js';
+import {createSearchSuggestions} from './search-suggestions.js';
 
 window.__atlasBootStarted=true;clearTimeout(window.__atlasStartupTimer);
 const A=JSON.parse(document.getElementById('payload').textContent);
@@ -12,8 +14,7 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const C={skeletal:['Esquelético','#e7dec7'],muscular:['Muscular','#ce776b'],joints:['Articular','#82c5c0'],cardiovascular:['Cardiovascular','#d86d73'],lymphatic:['Linfático / imune','#98b982'],nervous:['Nervoso','#e2c97f'],sensory:['Órgãos dos sentidos','#96b4de'],digestive:['Digestório','#bf9174'],respiratory:['Respiratório','#a6b7d0'],urinary:['Urinário','#c2999e'],endocrine:['Endócrino','#bb97c5'],reproductive:['Reprodutor masculino','#c99cab'],integumentary:['Tegumentar / regiões','#d5aa89']};
 const byId=new Map(A.parts.map(p=>[p.id,p]));
 if(female){C.reproductive[0]='Reprodutor feminino';C.integumentary[0]='Superfície corporal / mamas';for(const sys of Object.keys(C))if(!A.counts.systems[sys])delete C[sys];document.querySelector('header p').textContent='Português • corpo feminino NIH HRA • órgãos e vistas de detalhe';$('sample').textContent='Explorar o útero';}
-A.parts.forEach(p=>p.search=norm(p.name+' '+p.latin+' '+p.id));
-const sorted=[...A.parts].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+const searchParts=createAnatomySearch(A.parts);
 let active=new Set(female?['integumentary']:['muscular']), selected=null, isolated=null, hidden=new Set(), selectedOpacity=1, ghost=false;
 let atlasSpace='body',bodyOpacity=1;
 const spaceOf=p=>p.atlasSpace||'body';
@@ -216,11 +217,12 @@ async function selectPart(id){
  const p=byId.get(id);if(!p||!ready)return;const ticket=++selectionTicket;try{await loadSource(p.sourceSystem);}catch{return;}if(ticket!==selectionTicket)return;
  setSpace(spaceOf(p));if(female&&atlasSpace==='body'&&p.system!=='integumentary')setBodyOpacity(.12);selected=id;isolated=null;selectedOpacity=1;active.add(p.system);hidden.delete(id);descendants(id).forEach(k=>hidden.delete(k));syncChecks();updateVisibility();buildInspector(p);fitBox(boxOf(descendants(id)),new THREE.Vector3(0,0,1));renderIndex();$('callout').textContent=p.name;$('callout').hidden=false;
 }
-function renderIndex(){const q=norm($('search').value.trim()),filter=$('filter').value;const items=sorted.filter(p=>(filter==='all'||p.system===filter)&&(!q||q.split(/\s+/).every(w=>p.search.includes(w))));$('resultCount').textContent=items.length.toLocaleString('pt-BR')+' resultados • exibindo '+Math.min(limit,items.length);$('results').innerHTML=items.slice(0,limit).map(p=>'<button class="result '+(p.id===selected?'selected':'')+'" data-id="'+esc(p.id)+'">'+esc(p.name)+'<small>'+esc(categoryText(p))+'</small></button>').join('')||'<p class="small">Nenhuma estrutura encontrada.</p>';document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>selectPart(b.dataset.id));$('more').hidden=limit>=items.length;}
+const searchSuggestions=createSearchSuggestions({input:$('search'),listbox:$('searchSuggestions'),onQueryChange:()=>{limit=45;renderIndex();},onSelect:selectPart,categoryText});
+function renderIndex(){const q=$('search').value.trim(),matches=searchParts(q,$('filter').value),items=matches.map(m=>m.part);$('resultCount').textContent=items.length.toLocaleString('pt-BR')+' resultados'+(q?' por proximidade':'')+' • exibindo '+Math.min(limit,items.length);$('results').innerHTML=items.slice(0,limit).map(p=>'<button class="result '+(p.id===selected?'selected':'')+'" data-id="'+esc(p.id)+'">'+esc(p.name)+'<small>'+esc(categoryText(p))+'</small></button>').join('')||'<p class="small">Nenhuma estrutura encontrada. Tente um nome mais curto ou escolha outro sistema.</p>';document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{searchSuggestions.close();selectPart(b.dataset.id);});$('more').hidden=limit>=items.length;searchSuggestions.update(matches);}
 for(const [id,[name,color]]of Object.entries(C)){$('systems').insertAdjacentHTML('beforeend','<div class="systemrow"><label><input type="checkbox" data-system="'+id+'" '+(active.has(id)?'checked':'')+'><span class="dot" style="background:'+color+'"></span><span>'+name+' <span class="count">'+A.counts.systems[id]+'</span></span></label><button class="only" data-only="'+id+'" aria-label="Mostrar somente '+name+'">Só</button></div>');$('filter').insertAdjacentHTML('beforeend','<option value="'+id+'">'+name+'</option>');}
 $('systems').querySelectorAll('[data-system]').forEach(input=>input.onchange=async()=>{setSpace('body');const sys=input.dataset.system;isolated=null;selected=null;ghost=false;$('callout').hidden=true;emptyInspector();if(input.checked){active.add(sys);if(female&&sys!=='integumentary')setBodyOpacity(.12);for(const src of new Set(A.parts.filter(p=>spaceOf(p)==='body'&&p.system===sys).map(p=>p.sourceSystem)))try{await loadSource(src);}catch{active.delete(sys);input.checked=false;}}else active.delete(sys);updateVisibility();full();renderIndex();});
 $('systems').querySelectorAll('[data-only]').forEach(b=>b.onclick=()=>switchSet([b.dataset.only]).catch(()=>{}));
-let debounce;$('search').oninput=()=>{clearTimeout(debounce);debounce=setTimeout(()=>{limit=45;renderIndex();},150);};$('filter').onchange=()=>{limit=45;renderIndex();};$('more').onclick=()=>{limit+=60;renderIndex();};
+$('filter').onchange=()=>{limit=45;renderIndex();};$('more').onclick=()=>{limit+=60;renderIndex();};
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const preset=b.dataset.preset;if(preset==='vulva'||preset==='clitoris'){selectPart(preset==='vulva'?'EDU_F_vulva':'EDU_F_clitoris');return;}const lists={bones:['skeletal'],muscles:['muscular'],organs:['digestive','respiratory','urinary','endocrine','reproductive'],skin:['integumentary'],reproductive:['reproductive']};const options=preset==='reproductive'?{context:female,focusSystems:['reproductive'],hideSupport:female}:preset==='organs'&&female?{context:true,focusSystems:lists.organs}:{};switchSet(lists[preset],options).catch(()=>{});});
 if(female)$('bodyOpacity').oninput=e=>{setBodyOpacity(Number(e.target.value)/100);updateVisibility();};
 $('aboutBtn').onclick=()=>$('about').showModal();$('closeAbout').onclick=()=>$('about').close();$('about').onclick=e=>{if(e.target===$('about'))$('about').close();};

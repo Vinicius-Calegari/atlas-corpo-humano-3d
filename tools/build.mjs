@@ -28,4 +28,5 @@ await fs.copyFile(path.join(root,'src/study.js'),path.join(root,'dist/study.js')
 await fs.cp(path.join(root,'src/assets'),path.join(root,'dist/assets'),{recursive:true});
 await fs.copyFile(path.join(root,'src/start-atlas.sh'),path.join(root,'dist/start-atlas.sh'));
 await fs.copyFile(path.join(root,'src/assets/favicon.ico'),path.join(root,'dist/favicon.ico'));
+await fs.writeFile(path.join(root,'dist/.atlas-built-release'),JSON.parse(await fs.readFile(path.join(root,'package.json'),'utf8')).version+'\n');
 console.log('Atlas e dados de estudo gerados em dist/.');
