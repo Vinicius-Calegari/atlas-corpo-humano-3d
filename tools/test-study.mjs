@@ -44,4 +44,27 @@ const hostile=dom.window.document.createElement('div');hostile.innerHTML=vm.runI
 const duplicateProfiles=['Movimentação do braço.','MOVIMENTACAO DO BRACO!','Movimentação do braço','Movimentacao  do braco.'].map((description,i)=>({id:'test-'+i,factKey:'test-'+i,name:'Estrutura '+i,system:'reproductive',fact:{function:description}}));
 vm.runInContext('profiles='+JSON.stringify(duplicateProfiles),context);$('quiz').click();
 assert($('error').textContent.includes('descrições suficientemente distintas'));assert.equal(vm.runInContext('cards.length',context),0);
-console.log('Flashcards, acertos, erros, comparação das duas fichas, destaque, links, revisão e ambas as bases verificados.');dom.window.close();
+$('base').value='genetics';$('base').dispatchEvent(new dom.window.Event('change'));await new Promise(r=>setTimeout(r,50));
+assert.equal(dom.window.document.querySelectorAll('[data-system]').length,8);assert.equal($('categoryLegend').textContent,'Temas de genética');assert($('pool').textContent.includes('48 flashcards e 32 questões'));
+$('none').click();assert($('flash').disabled&&$('quiz').disabled);$('all').click();$('flash').click();assert($('back').hidden);$('flip').click();assert(!$('back').hidden);assert($('workspace').querySelector('a').getAttribute('href').startsWith('./genetics.html?topic='));
+$('quiz').click();for(let i=0;i<10;i++){
+ const card=current(),choices=dom.window.document.querySelectorAll('[data-answer]');assert.equal(choices.length,4);
+ const choiceIndex=card.options.findIndex(c=>c.correct===(i%2===0)),choice=card.options[choiceIndex];choices[choiceIndex].click();
+ assert([...choices].every(c=>c.disabled));const correct=card.options.find(c=>c.correct);
+ assert($('feedback').querySelector('.explanation-correct').textContent.includes(correct.explanation));
+ if(!choice.correct)assert($('feedback').querySelector('.explanation-wrong').textContent.includes(choice.explanation));
+ assert($('feedback').querySelector('a').getAttribute('href')==='./genetics.html?topic='+card.system);
+ assert($('feedback').querySelector('details a').href.startsWith('https://'));choices[choiceIndex].click();$('next').click();
+}assert($('workspace').textContent.includes('5 / 10'));$('review').click();assert($('back').hidden);const reviewCard=current();assert.equal($('workspace').querySelector('h2').textContent,reviewCard.prompt);$('flip').click();assert($('back').textContent.includes(reviewCard.choices.find(c=>c.correct).text));
+$('base').value='male';$('base').dispatchEvent(new dom.window.Event('change'));await new Promise(r=>setTimeout(r,50));assert.equal(dom.window.document.querySelectorAll('[data-system]').length,13);assert.equal($('categoryLegend').textContent,'Sistemas para estudar');dom.window.close();
+
+// Topic links select only that genetics topic, start the requested mode and keep project-relative URLs.
+for(const topic of ['inheritance','duchenne']){
+ const linked=new JSDOM(html,{runScripts:'outside-only',url:'https://example.com/project/study.html?base=genetics&topic='+topic+'&mode=quiz'});const requests=[];
+ linked.window.fetch=async url=>{requests.push(url);return {ok:true,json:async()=>JSON.parse(await fs.readFile(path.join(root,'dist/data/genetics.json'),'utf8'))};};
+ const ctx=linked.getInternalVMContext();new vm.Script(js).runInContext(ctx);await new Promise(r=>setTimeout(r,50));
+ assert.equal(requests[0],'https://example.com/project/data/genetics.json');assert.equal(linked.window.document.querySelectorAll('[data-system]:checked').length,1);assert.equal(linked.window.document.querySelector('[data-system]:checked').dataset.system,topic);assert.equal(vm.runInContext('cards.length',ctx),4);
+ for(let i=0;i<4;i++){const card=vm.runInContext('cards[index]',ctx),wrong=card.options.findIndex(c=>!c.correct);linked.window.document.querySelectorAll('[data-answer]')[wrong].click();linked.window.document.getElementById('next').click();}
+ assert(linked.window.document.getElementById('workspace').textContent.includes('0 / 4'));assert.equal(JSON.parse(linked.window.localStorage.getItem('atlas-study-last')).base,'genetics');linked.window.document.getElementById('review').click();assert.equal(vm.runInContext('cards.length',ctx),4);linked.window.document.getElementById('flip').click();assert(linked.window.document.getElementById('back').textContent.length>30);linked.window.close();
+}
+console.log('Estudo nas três bases: filtros, flashcards, acertos, erros, explicações, revisão, links 3D, segurança e temas de genética verificados.');

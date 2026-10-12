@@ -15,7 +15,8 @@ import tarfile
 root = Path(__file__).resolve().parent.parent
 payload = io.BytesIO()
 with tarfile.open(fileobj=payload, mode="w", format=tarfile.USTAR_FORMAT) as archive:
-    for name in ["index.html", "female.html", "viewer.js", "study.html", "study.js"]:
+    for name in ["index.html", "female.html", "viewer.js", "study.html", "study.js",
+                 "bone-repair.html", "genetics.html", "genetics.js", "data/genetics.json"]:
         data = (root / "dist" / name).read_bytes()
         entry = tarfile.TarInfo(name)
         entry.size, entry.mode, entry.mtime = len(data), 0o644, 0

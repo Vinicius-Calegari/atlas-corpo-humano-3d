@@ -1,0 +1,1717 @@
+{
+  "kind": "genetics",
+  "version": "4.4.0",
+  "topics": [
+    {
+      "id": "dna",
+      "title": "DNA e genes",
+      "group": "Bases da genética",
+      "subtitle": "Da informação à hereditariedade",
+      "intro": "A genética estuda a hereditariedade e a variação. Explore a dupla hélice e selecione um par de bases: a sequência do DNA armazena informação, e a complementaridade permite copiá-la.",
+      "points": [
+        "DNA: duas fitas antiparalelas, com esqueleto de açúcar e fosfato. A pareia com T; G, com C.",
+        "Gene: região de DNA que contribui para um produto funcional, como RNA ou proteína. Nem todo DNA é um gene e nem todo gene codifica proteína.",
+        "Alelos são versões de uma sequência em um locus. Genótipo descreve a constituição genética; fenótipo resulta também do ambiente."
+      ],
+      "clinic": "Relacionar variantes, proteínas e manifestações ajuda a compreender condições que afetam o movimento. Uma característica clínica isolada não determina um diagnóstico genético.",
+      "exam": "Diferencie DNA, gene, alelo, genótipo e fenótipo. Dominante não significa mais comum, melhor ou mais forte.",
+      "steps": [
+        "Dupla hélice",
+        "Trecho de um gene"
+      ],
+      "sources": [
+        "dna",
+        "gene",
+        "allele",
+        "genotype",
+        "phenotype"
+      ],
+      "components": {
+        "backbone": [
+          "Esqueleto açúcar–fosfato",
+          "Liga os nucleotídeos de cada fita. As duas fitas têm orientações opostas: 5′→3′ e 3′→5′."
+        ],
+        "base": [
+          "Par de bases",
+          "Adenina (A) com timina (T); guanina (G) com citosina (C). As cores identificam as bases, não átomos."
+        ],
+        "gene": [
+          "Trecho destacado",
+          "Representa uma região de DNA estudada como gene; é um recorte didático, sem sequência de um gene humano real."
+        ]
+      }
+    },
+    {
+      "id": "chromatin",
+      "title": "DNA → cromossomo",
+      "group": "Genoma humano",
+      "subtitle": "Organização e compactação",
+      "intro": "Passe pelas etapas de organização. O DNA se associa a histonas, formando nucleossomos e cromatina. Durante a divisão, os cromossomos ficam mais condensados.",
+      "points": [
+        "Genoma é o conjunto de DNA, incluindo regiões codificadoras e não codificadoras. Há DNA nuclear e mitocondrial.",
+        "Um nucleossomo reúne DNA enrolado em um núcleo de histonas. A cromatina é uma organização dinâmica, não uma corda rígida em etapas fixas.",
+        "O X mostrado é um cromossomo duplicado: duas cromátides-irmãs ligadas na região do centrômero. Não são dois cromossomos homólogos."
+      ],
+      "clinic": "O cariótipo examina cromossomos; testes de sequência examinam mudanças menores no DNA. São escalas diferentes de investigação.",
+      "exam": "Conte cromossomos pelo centrômero. Após a replicação, uma célula diploide humana típica tem 46 cromossomos e 92 cromátides, antes de separá-las.",
+      "steps": [
+        "DNA",
+        "Nucleossomos",
+        "Cromossomo duplicado"
+      ],
+      "sources": [
+        "genome",
+        "chromosome",
+        "nucleosome"
+      ],
+      "components": {
+        "histone": [
+          "Histonas",
+          "Proteínas em torno das quais o DNA se enrola para formar nucleossomos."
+        ],
+        "chromatid": [
+          "Cromátide-irmã",
+          "Uma das duas cópias de DNA de um cromossomo duplicado. Homólogos e cromátides-irmãs são conceitos diferentes."
+        ],
+        "centromere": [
+          "Centrômero",
+          "Região que delimita os braços p e q e organiza a ligação necessária à segregação cromossômica."
+        ],
+        "dna": [
+          "DNA na cromatina",
+          "O modelo aproxima escalas diferentes para estudo. Não representa a proporção física entre DNA e cromossomo."
+        ]
+      }
+    },
+    {
+      "id": "replication",
+      "title": "Replicação do DNA",
+      "group": "Genoma humano",
+      "subtitle": "Uma fita antiga + uma fita nova",
+      "intro": "Avance do DNA original às duas moléculas resultantes. Cada fita parental serve de molde para uma nova fita complementar: por isso, a replicação é semiconservativa.",
+      "points": [
+        "A replicação duplica o DNA antes da divisão celular; não produz proteína nem RNA mensageiro.",
+        "A síntese de DNA ocorre no sentido 5′→3′. As fitas são copiadas com mecanismos de síntese contínua e descontínua.",
+        "Cada dupla hélice resultante reúne uma fita parental e uma recém-sintetizada. O desenho omite enzimas e fragmentos de Okazaki."
+      ],
+      "clinic": "Erros que escapam da correção e do reparo podem originar variantes. Uma mudança somática não é necessariamente transmitida aos descendentes.",
+      "exam": "Não confunda replicação (DNA→DNA), transcrição (DNA→RNA) e tradução (RNA→cadeia de aminoácidos).",
+      "steps": [
+        "Molécula original",
+        "Separação das fitas",
+        "Síntese complementar",
+        "Duas moléculas"
+      ],
+      "sources": [
+        "replication",
+        "semiconservative",
+        "variants"
+      ],
+      "components": {
+        "old": [
+          "Fita parental",
+          "É preservada e usada como molde. Cada molécula resultante recebe uma das fitas antigas."
+        ],
+        "new": [
+          "Fita recém-sintetizada",
+          "É produzida por complementaridade ao molde, com síntese de DNA no sentido 5′→3′."
+        ]
+      }
+    },
+    {
+      "id": "expression",
+      "title": "DNA → RNA → proteína",
+      "group": "Genoma humano",
+      "subtitle": "Transcrição, códons e tradução",
+      "intro": "Acompanhe um fragmento didático de gene codificador. A transcrição forma RNA; depois, o ribossomo lê códons do RNA mensageiro e organiza a cadeia de aminoácidos.",
+      "points": [
+        "Fita codificadora: 5′–ATG GAA CTG TAA–3′. Molde antiparalelo: 3′–TAC CTT GAC ATT–5′.",
+        "RNA mensageiro: 5′–AUG GAA CUG UAA–3′. Tem U em vez de T; sua sequência corresponde à fita codificadora, nesse fragmento.",
+        "No código padrão: AUG=Met, GAA=Glu, CUG=Leu, UAA=parada. Parada não é um aminoácido. O modelo omite processamento do RNA."
+      ],
+      "clinic": "Uma variante pode modificar a produção ou função de uma proteína e, assim, repercutir no tecido. Nem toda mudança altera um aminoácido.",
+      "exam": "A RNA polimerase participa da transcrição; o ribossomo, da tradução. O RNA transportador entrega aminoácidos.",
+      "steps": [
+        "DNA do fragmento",
+        "Transcrição",
+        "RNA mensageiro",
+        "Tradução"
+      ],
+      "sources": [
+        "expression",
+        "transcription",
+        "translation",
+        "code"
+      ],
+      "components": {
+        "dna": [
+          "DNA do fragmento",
+          "Sequência inventada para demonstrar o código genético; não é um gene humano completo."
+        ],
+        "rna": [
+          "RNA mensageiro",
+          "Contém os códons AUG, GAA, CUG e UAA no sentido 5′→3′."
+        ],
+        "polymerase": [
+          "RNA polimerase",
+          "Sintetiza RNA usando a fita-molde de DNA. A forma mostrada é esquemática."
+        ],
+        "ribosome": [
+          "Ribossomo",
+          "Lê os códons do RNA mensageiro e participa da síntese da cadeia de aminoácidos."
+        ],
+        "protein": [
+          "Cadeia de aminoácidos",
+          "Met–Glu–Leu. O códon UAA encerra a tradução e não adiciona aminoácido."
+        ]
+      }
+    },
+    {
+      "id": "mutations",
+      "title": "Mutações e variantes",
+      "group": "Alterações genéticas",
+      "subtitle": "Uma base pode mudar a leitura",
+      "intro": "Compare o fragmento original com alterações de sequência. Troque o tipo de variante e observe as bases, os códons e os aminoácidos calculados pelo código genético padrão.",
+      "points": [
+        "Sinônima: o códon muda sem trocar o aminoácido. Missense: troca um aminoácido. Nonsense: introduz parada prematura.",
+        "Inserções ou deleções numa região codificadora podem deslocar o quadro de leitura quando a quantidade de bases não é múltipla de três.",
+        "Deleção, duplicação, inversão e translocação também podem alterar segmentos cromossômicos. O efeito depende do contexto; variante não é sinônimo de doença."
+      ],
+      "clinic": "O impacto funcional depende do gene, da posição e de evidências clínicas e laboratoriais. O simulador ensina mecanismos; não classifica variantes de pacientes.",
+      "exam": "Uma substituição não desloca por si só o quadro. Uma deleção de três bases preserva o quadro, embora possa ter efeito funcional.",
+      "steps": [
+        "Compare as sequências"
+      ],
+      "sources": [
+        "variants",
+        "structural",
+        "code"
+      ],
+      "components": {
+        "original": [
+          "Sequência original",
+          "Fragmento didático ATG GAA CTG TAA, com tradução Met–Glu–Leu e parada."
+        ],
+        "variant": [
+          "Sequência alterada",
+          "A trinca destacada permite comparar o tipo de mudança. Consequências clínicas não são calculadas por este modelo."
+        ]
+      }
+    },
+    {
+      "id": "karyotype",
+      "title": "Cariótipos e trissomias",
+      "group": "Alterações genéticas",
+      "subtitle": "Down, Edwards e Patau",
+      "intro": "O cariótipo organiza os cromossomos por pares. Compare um arranjo diploide típico com trissomias completas e selecione o grupo que recebeu uma cópia extra.",
+      "points": [
+        "Arranjo típico: 22 pares autossômicos e um par de cromossomos sexuais. Os exemplos XX e XY não abrangem toda a diversidade cromossômica.",
+        "Trissomia 21: síndrome de Down. Trissomia 18: síndrome de Edwards. Trissomia 13: síndrome de Patau.",
+        "As vistas mostram trissomias completas, com 47 cromossomos. Há formas em mosaico e por rearranjos; a aparência esquemática não substitui um exame."
+      ],
+      "clinic": "Alterações do desenvolvimento e do tônus podem repercutir na função motora. Em Down, hipotonia é frequente; Edwards e Patau podem envolver múltiplos sistemas. A avaliação funcional é individual.",
+      "exam": "Associe síndrome e cromossomo: Down 21, Edwards 18, Patau 13. Trissomia é alteração numérica; translocação é estrutural.",
+      "steps": [
+        "Observe e compare"
+      ],
+      "sources": [
+        "chromosome",
+        "down",
+        "edwards",
+        "patau",
+        "structural"
+      ],
+      "components": {
+        "chromosome": [
+          "Grupo cromossômico",
+          "Cada peça representa um cromossomo duplicado. Tamanho, bandas e disposição são simplificados; os pares se referem a homólogos."
+        ],
+        "extra": [
+          "Cópia adicional",
+          "A peça dourada assinala o cromossomo extra da trissomia completa escolhida."
+        ]
+      }
+    },
+    {
+      "id": "inheritance",
+      "title": "Padrões de herança",
+      "group": "Hereditariedade",
+      "subtitle": "Dominante, recessiva e ligada ao X",
+      "intro": "Escolha o padrão e os genótipos parentais. Cada célula do quadro combina um gameta de cada genitor e representa uma possibilidade, não uma sequência obrigatória de filhos.",
+      "points": [
+        "Autossômica dominante: uma cópia do alelo associado pode bastar. O exemplo Aa×aa gera 50% Aa, sob as hipóteses do modelo.",
+        "Autossômica recessiva: são necessárias duas cópias associadas. Aa×Aa gera 25% AA, 50% Aa e 25% aa.",
+        "Ligada ao X recessiva: no exemplo XᴰXᵈ×XᴰY, 50% dos descendentes XY recebem Xᵈ; 50% dos XX são heterozigotos. O X paterno vai aos descendentes XX."
+      ],
+      "clinic": "Probabilidade de transmissão e manifestação clínica são diferentes. Penetrância, expressividade, novas variantes e características da condição podem modificar a interpretação de uma família.",
+      "exam": "Cada gestação é independente. O quadro autossômico supõe um locus, segregação equiprovável e penetrância completa; não estima o risco de uma família real.",
+      "steps": [
+        "Combine os gametas"
+      ],
+      "sources": [
+        "inheritance",
+        "risk",
+        "dominant",
+        "recessive",
+        "penetrance"
+      ],
+      "components": {
+        "gamete": [
+          "Gameta",
+          "Traz uma das alternativas do locus. Na combinação, um alelo ou cromossomo sexual vem de cada genitor."
+        ],
+        "offspring": [
+          "Possibilidade de descendente",
+          "Uma célula do quadro tem 25% sob as hipóteses do modelo. Resultados iguais em duas células somam suas probabilidades."
+        ]
+      }
+    },
+    {
+      "id": "duchenne",
+      "title": "Duchenne e músculo",
+      "group": "Aplicação à Fisioterapia",
+      "subtitle": "Do gene DMD à estabilidade da fibra",
+      "intro": "Explore um recorte da fibra muscular. Compare a ligação preservada com a falta de distrofina funcional, relacionando a informação genética à resistência mecânica da célula.",
+      "points": [
+        "Variantes no gene DMD, localizado no cromossomo X, podem comprometer a distrofina. Duchenne e Becker têm relação com o mesmo gene e diferenças de efeito funcional.",
+        "A distrofina liga o citoesqueleto de actina a um complexo de proteínas da membrana, conectado à matriz extracelular. Não é a proteína que encurta o músculo.",
+        "Sua ausência ou redução importante torna a fibra mais vulnerável ao dano. Fraqueza progressiva e comprometimento cardíaco e respiratório podem acompanhar a condição."
+      ],
+      "clinic": "A Fisioterapia acompanha função, mobilidade e aspectos respiratórios junto à equipe. Objetivos e condutas dependem da avaliação e do estágio; este modelo não prescreve exercícios.",
+      "exam": "DMD é o gene; distrofina, a proteína. Herança é ligada ao X; pessoas heterozigotas também podem ter manifestações. Não confunda Duchenne com trissomia.",
+      "steps": [
+        "Ligação preservada",
+        "Distrofina comprometida"
+      ],
+      "sources": [
+        "dmd",
+        "dystrophin",
+        "inheritance"
+      ],
+      "components": {
+        "actin": [
+          "Citoesqueleto de actina",
+          "Estrutura intracelular ligada à distrofina. A cadeia mostra somente um recorte esquemático."
+        ],
+        "dystrophin": [
+          "Distrofina",
+          "Proteína que ajuda a estabilizar a fibra, conectando actina a um complexo de proteínas no sarcolema."
+        ],
+        "membrane": [
+          "Sarcolema",
+          "Membrana da fibra muscular. O complexo atravessa a membrana e participa da ligação à matriz."
+        ],
+        "complex": [
+          "Complexo de proteínas da membrana",
+          "Intermedeia a ligação da distrofina à matriz extracelular; não é uma única proteína."
+        ],
+        "matrix": [
+          "Matriz extracelular",
+          "Ambiente externo à fibra, conectado ao complexo da membrana. O desenho destaca a continuidade mecânica."
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "dna-card-1",
+      "topic": "dna",
+      "prompt": "Com quais bases A e G pareiam no DNA?",
+      "answer": "A pareia com T; G pareia com C. A sequência de uma fita permite inferir a complementar."
+    },
+    {
+      "id": "dna-card-2",
+      "topic": "dna",
+      "prompt": "O que torna as fitas de DNA antiparalelas?",
+      "answer": "Uma se orienta de 5′ para 3′ e a outra, de 3′ para 5′."
+    },
+    {
+      "id": "dna-card-3",
+      "topic": "dna",
+      "prompt": "Qual é a diferença entre DNA e gene?",
+      "answer": "DNA é a molécula. Gene é uma região de DNA associada à produção de um produto funcional."
+    },
+    {
+      "id": "dna-card-4",
+      "topic": "dna",
+      "prompt": "O que é um alelo?",
+      "answer": "Uma versão de uma sequência em determinado locus. Em um locus autossômico diploide, há uma cópia herdada de cada genitor."
+    },
+    {
+      "id": "dna-card-5",
+      "topic": "dna",
+      "prompt": "Genótipo e fenótipo são a mesma coisa?",
+      "answer": "Não. Genótipo descreve a constituição genética; fenótipo corresponde a características resultantes da genética e do ambiente."
+    },
+    {
+      "id": "dna-card-6",
+      "topic": "dna",
+      "prompt": "Todo gene produz uma proteína?",
+      "answer": "Não. Alguns genes geram RNAs funcionais que não são traduzidos em proteína."
+    },
+    {
+      "id": "chromatin-card-1",
+      "topic": "chromatin",
+      "prompt": "O que compõe um nucleossomo?",
+      "answer": "DNA enrolado em um núcleo de proteínas histonas."
+    },
+    {
+      "id": "chromatin-card-2",
+      "topic": "chromatin",
+      "prompt": "O que é o genoma?",
+      "answer": "O conjunto de DNA de um organismo, incluindo regiões codificadoras e não codificadoras."
+    },
+    {
+      "id": "chromatin-card-3",
+      "topic": "chromatin",
+      "prompt": "O X de um cromossomo duplicado representa o quê?",
+      "answer": "Duas cromátides-irmãs de um único cromossomo, ligadas na região do centrômero."
+    },
+    {
+      "id": "chromatin-card-4",
+      "topic": "chromatin",
+      "prompt": "Quantos cromossomos há numa célula somática humana nucleada diploide típica?",
+      "answer": "46 cromossomos, organizados em 23 pares. Gametas têm 23; há células e situações com outras contagens."
+    },
+    {
+      "id": "chromatin-card-5",
+      "topic": "chromatin",
+      "prompt": "Qual é a diferença entre homólogos e cromátides-irmãs?",
+      "answer": "Homólogos são os cromossomos de um par, de origens parentais diferentes; irmãs são cópias produzidas pela replicação."
+    },
+    {
+      "id": "chromatin-card-6",
+      "topic": "chromatin",
+      "prompt": "O cariótipo detecta qualquer variante genética?",
+      "answer": "Não. Avalia número e alterações estruturais visíveis de cromossomos; variantes pequenas podem exigir outros exames."
+    },
+    {
+      "id": "replication-card-1",
+      "topic": "replication",
+      "prompt": "O que significa replicação semiconservativa?",
+      "answer": "Cada DNA resultante contém uma fita parental e uma nova fita complementar."
+    },
+    {
+      "id": "replication-card-2",
+      "topic": "replication",
+      "prompt": "Qual é o produto da replicação?",
+      "answer": "Duas moléculas de DNA a partir de uma, no modelo de uma rodada de replicação."
+    },
+    {
+      "id": "replication-card-3",
+      "topic": "replication",
+      "prompt": "Em que sentido uma nova fita de DNA é sintetizada?",
+      "answer": "5′→3′. As fitas-molde são lidas na orientação complementar."
+    },
+    {
+      "id": "replication-card-4",
+      "topic": "replication",
+      "prompt": "Qual fita serve de molde?",
+      "answer": "Cada uma das duas fitas parentais serve de molde para uma nova fita."
+    },
+    {
+      "id": "replication-card-5",
+      "topic": "replication",
+      "prompt": "Replicação e transcrição são iguais?",
+      "answer": "Não. Replicação copia DNA em DNA; transcrição produz RNA a partir de um molde de DNA."
+    },
+    {
+      "id": "replication-card-6",
+      "topic": "replication",
+      "prompt": "Toda variante somática é herdada pelos filhos?",
+      "answer": "Não. Alterações somáticas ficam nas linhagens de células do corpo; transmissão requer envolvimento da linhagem germinativa."
+    },
+    {
+      "id": "expression-card-1",
+      "topic": "expression",
+      "prompt": "Qual processo produz RNA a partir de DNA?",
+      "answer": "Transcrição, realizada por RNA polimerase."
+    },
+    {
+      "id": "expression-card-2",
+      "topic": "expression",
+      "prompt": "Qual processo usa o RNA mensageiro para formar uma cadeia de aminoácidos?",
+      "answer": "Tradução, nos ribossomos, com participação de RNAs transportadores."
+    },
+    {
+      "id": "expression-card-3",
+      "topic": "expression",
+      "prompt": "O que é um códon?",
+      "answer": "Uma trinca de bases no RNA mensageiro que especifica um aminoácido ou um sinal de parada."
+    },
+    {
+      "id": "expression-card-4",
+      "topic": "expression",
+      "prompt": "Qual base do RNA substitui a timina do DNA?",
+      "answer": "Uracila, indicada por U."
+    },
+    {
+      "id": "expression-card-5",
+      "topic": "expression",
+      "prompt": "O que significa UAA no código genético padrão?",
+      "answer": "Um sinal de parada da tradução. Não codifica um aminoácido."
+    },
+    {
+      "id": "expression-card-6",
+      "topic": "expression",
+      "prompt": "Como traduzir AUG GAA CUG UAA no código padrão?",
+      "answer": "Metionina–glutamato–leucina, seguida de parada. No modelo, o fragmento começa em AUG."
+    },
+    {
+      "id": "mutations-card-1",
+      "topic": "mutations",
+      "prompt": "O que é uma variante sinônima?",
+      "answer": "Uma alteração de códon que preserva o aminoácido. Isso não garante ausência de outros efeitos, como sobre processamento do RNA."
+    },
+    {
+      "id": "mutations-card-2",
+      "topic": "mutations",
+      "prompt": "Qual a diferença entre missense e nonsense?",
+      "answer": "Missense troca um aminoácido; nonsense introduz um códon de parada prematuro."
+    },
+    {
+      "id": "mutations-card-3",
+      "topic": "mutations",
+      "prompt": "Quando uma inserção ou deleção pode causar frameshift?",
+      "answer": "Numa região codificadora, quando o número de bases acrescentadas ou removidas não é múltiplo de três."
+    },
+    {
+      "id": "mutations-card-4",
+      "topic": "mutations",
+      "prompt": "Uma deleção de três bases obrigatoriamente causa frameshift?",
+      "answer": "Não. Preserva o quadro de leitura, mas pode remover um aminoácido e afetar a proteína."
+    },
+    {
+      "id": "mutations-card-5",
+      "topic": "mutations",
+      "prompt": "O que é uma translocação cromossômica?",
+      "answer": "Um segmento de cromossomo se desloca para outro. Pode ser balanceada, sem ganho ou perda de material, ou desbalanceada."
+    },
+    {
+      "id": "mutations-card-6",
+      "topic": "mutations",
+      "prompt": "Toda variante é patogênica?",
+      "answer": "Não. Variantes podem ser benignas, patogênicas ou de significado incerto; a interpretação exige evidências."
+    },
+    {
+      "id": "karyotype-card-1",
+      "topic": "karyotype",
+      "prompt": "Qual trissomia está associada à síndrome de Down?",
+      "answer": "Trissomia 21. Existem formas completas, em mosaico e por translocação."
+    },
+    {
+      "id": "karyotype-card-2",
+      "topic": "karyotype",
+      "prompt": "Qual trissomia está associada à síndrome de Edwards?",
+      "answer": "Trissomia 18."
+    },
+    {
+      "id": "karyotype-card-3",
+      "topic": "karyotype",
+      "prompt": "Qual trissomia está associada à síndrome de Patau?",
+      "answer": "Trissomia 13."
+    },
+    {
+      "id": "karyotype-card-4",
+      "topic": "karyotype",
+      "prompt": "Qual a contagem numa trissomia completa autossômica do modelo?",
+      "answer": "47 cromossomos: o arranjo diploide típico de 46 mais uma cópia adicional."
+    },
+    {
+      "id": "karyotype-card-5",
+      "topic": "karyotype",
+      "prompt": "O que é mosaicismo cromossômico?",
+      "answer": "Presença de linhagens de células com constituições cromossômicas diferentes numa mesma pessoa."
+    },
+    {
+      "id": "karyotype-card-6",
+      "topic": "karyotype",
+      "prompt": "Qual manifestação de Down pode ser relevante à avaliação motora?",
+      "answer": "Hipotonia e diferenças no desenvolvimento motor podem repercutir na função; a avaliação deve considerar a pessoa e suas necessidades."
+    },
+    {
+      "id": "inheritance-card-1",
+      "topic": "inheritance",
+      "prompt": "No modelo dominante Aa×aa, qual a chance de transmitir A?",
+      "answer": "50% a cada gestação. A designa o alelo associado à condição dominante neste modelo."
+    },
+    {
+      "id": "inheritance-card-2",
+      "topic": "inheritance",
+      "prompt": "No modelo recessivo Aa×Aa, qual a chance de aa?",
+      "answer": "25% a cada gestação; 50% de Aa e 25% de AA."
+    },
+    {
+      "id": "inheritance-card-3",
+      "topic": "inheritance",
+      "prompt": "No modelo recessivo, Aa significa o quê?",
+      "answer": "Heterozigoto, portador de uma cópia do alelo associado. O modelo supõe ausência de manifestação em Aa."
+    },
+    {
+      "id": "inheritance-card-4",
+      "topic": "inheritance",
+      "prompt": "Um pai transmite seu cromossomo X a um filho XY?",
+      "answer": "Não no padrão XX/XY estudado: transmite o Y ao descendente XY e o X ao descendente XX."
+    },
+    {
+      "id": "inheritance-card-5",
+      "topic": "inheritance",
+      "prompt": "XᴰXᵈ×XᴰY: qual a chance de XᵈY entre descendentes XY?",
+      "answer": "50% entre os XY; 25% entre todas as possibilidades, supondo probabilidades iguais de XX e XY."
+    },
+    {
+      "id": "inheritance-card-6",
+      "topic": "inheritance",
+      "prompt": "Depois de um filho afetado, o risco do quadro muda obrigatoriamente?",
+      "answer": "Não. As probabilidades são independentes a cada gestação, sob as mesmas hipóteses parentais."
+    },
+    {
+      "id": "duchenne-card-1",
+      "topic": "duchenne",
+      "prompt": "Qual gene está relacionado à Duchenne e à Becker?",
+      "answer": "DMD, no cromossomo X, que contém instruções para a distrofina."
+    },
+    {
+      "id": "duchenne-card-2",
+      "topic": "duchenne",
+      "prompt": "Qual é a função da distrofina no modelo?",
+      "answer": "Ajudar a estabilizar a fibra, conectando actina ao complexo de proteínas da membrana e, indiretamente, à matriz extracelular."
+    },
+    {
+      "id": "duchenne-card-3",
+      "topic": "duchenne",
+      "prompt": "Por que a falta de distrofina funcional prejudica a fibra?",
+      "answer": "A fibra fica mais vulnerável ao dano durante a atividade muscular, contribuindo para fraqueza progressiva."
+    },
+    {
+      "id": "duchenne-card-4",
+      "topic": "duchenne",
+      "prompt": "Duchenne é causada por uma trissomia?",
+      "answer": "Não. Está relacionada a variantes no gene DMD e à falta de distrofina funcional."
+    },
+    {
+      "id": "duchenne-card-5",
+      "topic": "duchenne",
+      "prompt": "A Duchenne afeta apenas músculos dos membros?",
+      "answer": "Não. Pode envolver musculatura respiratória e coração, além dos músculos esqueléticos."
+    },
+    {
+      "id": "duchenne-card-6",
+      "topic": "duchenne",
+      "prompt": "Uma pessoa heterozigota para variante em DMD nunca apresenta manifestações?",
+      "answer": "Pode apresentar manifestações, inclusive musculares ou cardíacas. A avaliação não deve presumir ausência de sintomas."
+    }
+  ],
+  "questions": [
+    {
+      "id": "dna-quiz-1",
+      "topic": "dna",
+      "prompt": "Qual pareamento pertence à dupla hélice do DNA?",
+      "choices": [
+        {
+          "text": "A–T e G–C",
+          "explanation": "São os pares complementares do DNA.",
+          "correct": true
+        },
+        {
+          "text": "A–G e T–C",
+          "explanation": "Mistura bases que não formam os pares complementares canônicos.",
+          "correct": false
+        },
+        {
+          "text": "A–U e G–C",
+          "explanation": "Uracila (U) é usada no RNA, em lugar da timina do DNA.",
+          "correct": false
+        },
+        {
+          "text": "A–C e G–T",
+          "explanation": "Esses não são os pares canônicos da dupla hélice.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "dna"
+      ]
+    },
+    {
+      "id": "dna-quiz-2",
+      "topic": "dna",
+      "prompt": "Qual alternativa define melhor um gene?",
+      "choices": [
+        {
+          "text": "Região de DNA associada a um produto funcional",
+          "explanation": "O produto pode ser uma proteína ou um RNA funcional.",
+          "correct": true
+        },
+        {
+          "text": "Todo o DNA de uma pessoa",
+          "explanation": "O conjunto de DNA corresponde ao genoma, não a um gene.",
+          "correct": false
+        },
+        {
+          "text": "Uma versão de uma sequência em um locus",
+          "explanation": "Essa é a definição de alelo.",
+          "correct": false
+        },
+        {
+          "text": "Uma característica observável",
+          "explanation": "Essa definição se refere ao fenótipo.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "gene",
+        "genome",
+        "allele",
+        "phenotype"
+      ]
+    },
+    {
+      "id": "dna-quiz-3",
+      "topic": "dna",
+      "prompt": "Duas fitas antiparalelas de DNA apresentam:",
+      "choices": [
+        {
+          "text": "Orientações opostas, 5′→3′ e 3′→5′",
+          "explanation": "Antiparalelo indica o sentido oposto das fitas.",
+          "correct": true
+        },
+        {
+          "text": "Ambas orientadas de 5′→3′ no mesmo sentido",
+          "explanation": "Esse arranjo seria paralelo.",
+          "correct": false
+        },
+        {
+          "text": "Uma fita de proteína e outra de DNA",
+          "explanation": "As duas fitas da hélice são de DNA.",
+          "correct": false
+        },
+        {
+          "text": "Nenhuma complementaridade entre bases",
+          "explanation": "As bases complementares unem as duas fitas.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "dna"
+      ]
+    },
+    {
+      "id": "dna-quiz-4",
+      "topic": "dna",
+      "prompt": "Por que uma variante genética não determina sozinha toda característica clínica?",
+      "choices": [
+        {
+          "text": "O fenótipo também depende do contexto e do ambiente",
+          "explanation": "Genótipo e fenótipo não têm sempre correspondência simples.",
+          "correct": true
+        },
+        {
+          "text": "O DNA nunca influencia características",
+          "explanation": "O DNA contribui para muitas características; não é o único fator.",
+          "correct": false
+        },
+        {
+          "text": "Genótipo é apenas a aparência física",
+          "explanation": "A constituição genética é genótipo; características observáveis são fenótipo.",
+          "correct": false
+        },
+        {
+          "text": "Toda variante causa doença",
+          "explanation": "Existem variantes sem efeito patogênico.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "phenotype",
+        "genotype",
+        "variants"
+      ]
+    },
+    {
+      "id": "chromatin-quiz-1",
+      "topic": "chromatin",
+      "prompt": "O núcleo de um nucleossomo é formado principalmente por:",
+      "choices": [
+        {
+          "text": "Histonas",
+          "explanation": "O DNA se enrola em um núcleo de histonas.",
+          "correct": true
+        },
+        {
+          "text": "Aminoácidos livres no ribossomo",
+          "explanation": "São usados na tradução, não formam o núcleo do nucleossomo.",
+          "correct": false
+        },
+        {
+          "text": "RNA mensageiro",
+          "explanation": "O RNA mensageiro leva informação para a tradução.",
+          "correct": false
+        },
+        {
+          "text": "Distrofina",
+          "explanation": "Distrofina participa da estabilidade de fibras musculares.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "nucleosome",
+        "expression",
+        "dystrophin"
+      ]
+    },
+    {
+      "id": "chromatin-quiz-2",
+      "topic": "chromatin",
+      "prompt": "O modelo de cromossomo em X após replicação representa:",
+      "choices": [
+        {
+          "text": "Um cromossomo com duas cromátides-irmãs",
+          "explanation": "As duas cromátides resultam da duplicação do DNA do mesmo cromossomo.",
+          "correct": true
+        },
+        {
+          "text": "Dois cromossomos homólogos inteiros",
+          "explanation": "Homólogos formam um par; cada um pode ter suas próprias cromátides-irmãs.",
+          "correct": false
+        },
+        {
+          "text": "Uma molécula de RNA",
+          "explanation": "O cromossomo contém DNA e proteínas.",
+          "correct": false
+        },
+        {
+          "text": "Uma trissomia",
+          "explanation": "Trissomia é uma cópia extra de um cromossomo, não o formato X.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "chromosome",
+        "down"
+      ]
+    },
+    {
+      "id": "chromatin-quiz-3",
+      "topic": "chromatin",
+      "prompt": "Qual a contagem típica numa célula somática humana nucleada diploide antes da replicação?",
+      "choices": [
+        {
+          "text": "46 cromossomos em 23 pares",
+          "explanation": "Essa é a organização diploide típica.",
+          "correct": true
+        },
+        {
+          "text": "23 cromossomos em 23 pares",
+          "explanation": "23 cromossomos é a contagem haploide dos gametas, sem 23 pares.",
+          "correct": false
+        },
+        {
+          "text": "92 cromossomos em 46 pares",
+          "explanation": "92 pode ser a contagem de cromátides após replicação, antes de sua separação.",
+          "correct": false
+        },
+        {
+          "text": "47 cromossomos obrigatoriamente",
+          "explanation": "47 é compatível com uma trissomia completa, não a contagem diploide típica.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "chromosome",
+        "down"
+      ]
+    },
+    {
+      "id": "chromatin-quiz-4",
+      "topic": "chromatin",
+      "prompt": "Por que cariótipo e sequenciamento respondem a perguntas diferentes?",
+      "choices": [
+        {
+          "text": "Observam o material genético em escalas diferentes",
+          "explanation": "Cariótipo avalia cromossomos; sequenciamento examina a ordem das bases.",
+          "correct": true
+        },
+        {
+          "text": "Cariótipo lê todas as bases do DNA",
+          "explanation": "O cariótipo não lê a sequência de cada base.",
+          "correct": false
+        },
+        {
+          "text": "Sequenciamento conta apenas cromossomos visíveis",
+          "explanation": "Sequenciamento lê bases; não é uma fotografia de cromossomos.",
+          "correct": false
+        },
+        {
+          "text": "DNA não faz parte dos cromossomos",
+          "explanation": "DNA associado a proteínas compõe os cromossomos.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "chromosome",
+        "genome"
+      ]
+    },
+    {
+      "id": "replication-quiz-1",
+      "topic": "replication",
+      "prompt": "Ao final de uma rodada de replicação semiconservativa, cada dupla hélice possui:",
+      "choices": [
+        {
+          "text": "Uma fita parental e uma fita nova",
+          "explanation": "Cada fita antiga é conservada em uma das moléculas resultantes.",
+          "correct": true
+        },
+        {
+          "text": "Duas fitas novas em uma molécula e duas antigas na outra",
+          "explanation": "Esse seria o modelo conservativo, não o semiconservativo.",
+          "correct": false
+        },
+        {
+          "text": "Uma fita de DNA e uma de proteína",
+          "explanation": "Replicação sintetiza DNA, não proteína.",
+          "correct": false
+        },
+        {
+          "text": "Somente fragmentos de RNA",
+          "explanation": "RNA pode participar como iniciador, mas não é o produto final descrito.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "semiconservative"
+      ]
+    },
+    {
+      "id": "replication-quiz-2",
+      "topic": "replication",
+      "prompt": "Qual processo duplica o DNA antes da divisão celular?",
+      "choices": [
+        {
+          "text": "Replicação",
+          "explanation": "Produz cópias do DNA.",
+          "correct": true
+        },
+        {
+          "text": "Tradução",
+          "explanation": "Produz uma cadeia de aminoácidos a partir de RNA.",
+          "correct": false
+        },
+        {
+          "text": "Transcrição",
+          "explanation": "Produz RNA a partir de DNA.",
+          "correct": false
+        },
+        {
+          "text": "Compactação",
+          "explanation": "Organiza o DNA, sem por si só duplicar sua sequência.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "replication",
+        "transcription",
+        "translation",
+        "nucleosome"
+      ]
+    },
+    {
+      "id": "replication-quiz-3",
+      "topic": "replication",
+      "prompt": "Uma nova fita de DNA é sintetizada no sentido:",
+      "choices": [
+        {
+          "text": "5′→3′",
+          "explanation": "Nucleotídeos são acrescentados à extremidade 3′ da fita em crescimento.",
+          "correct": true
+        },
+        {
+          "text": "3′→5′",
+          "explanation": "Confunde o sentido de leitura do molde com o da síntese.",
+          "correct": false
+        },
+        {
+          "text": "Do centrômero ao telômero, sempre",
+          "explanation": "A direção química da síntese é definida por 5′ e 3′, não por esses marcos.",
+          "correct": false
+        },
+        {
+          "text": "Sem orientação química",
+          "explanation": "O esqueleto da fita tem orientação definida.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "semiconservative",
+        "dna"
+      ]
+    },
+    {
+      "id": "replication-quiz-4",
+      "topic": "replication",
+      "prompt": "O que permite inferir a sequência da nova fita a partir do molde?",
+      "choices": [
+        {
+          "text": "Complementaridade entre bases",
+          "explanation": "A–T e G–C orientam a cópia do DNA.",
+          "correct": true
+        },
+        {
+          "text": "Escolha aleatória de bases",
+          "explanation": "Uma escolha aleatória não preservaria a informação do molde.",
+          "correct": false
+        },
+        {
+          "text": "A sequência de aminoácidos do sarcolema",
+          "explanation": "O molde da replicação é DNA, não uma sequência de proteína.",
+          "correct": false
+        },
+        {
+          "text": "O número de cromossomos sozinho",
+          "explanation": "A contagem não informa a ordem das bases.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "dna",
+        "semiconservative"
+      ]
+    },
+    {
+      "id": "expression-quiz-1",
+      "topic": "expression",
+      "prompt": "A fita codificadora é 5′–ATG GAA CTG TAA–3′. Qual RNA mensageiro corresponde ao fragmento?",
+      "choices": [
+        {
+          "text": "5′–AUG GAA CUG UAA–3′",
+          "explanation": "Mantém a sequência da fita codificadora, com U em lugar de T.",
+          "correct": true
+        },
+        {
+          "text": "5′–ATG GAA CTG TAA–3′",
+          "explanation": "Contém T; essa é a sequência do DNA, não do RNA.",
+          "correct": false
+        },
+        {
+          "text": "3′–UAC CUU GAC AUU–5′",
+          "explanation": "Corresponde ao pareamento do molde, não ao RNA mensageiro pedido.",
+          "correct": false
+        },
+        {
+          "text": "5′–AAA AAA AAA AAA–3′",
+          "explanation": "Essa sequência não corresponde ao fragmento codificador.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "transcription",
+        "expression"
+      ]
+    },
+    {
+      "id": "expression-quiz-2",
+      "topic": "expression",
+      "prompt": "No código padrão, a tradução de AUG GAA CUG UAA é:",
+      "choices": [
+        {
+          "text": "Met–Glu–Leu e parada",
+          "explanation": "AUG, GAA e CUG codificam os três aminoácidos; UAA sinaliza parada.",
+          "correct": true
+        },
+        {
+          "text": "Met–Glu–Leu–UAA, quatro aminoácidos",
+          "explanation": "UAA é um códon de parada, não um aminoácido.",
+          "correct": false
+        },
+        {
+          "text": "Glu–Met–Leu e parada",
+          "explanation": "A ordem dos aminoácidos segue a ordem dos códons, iniciando em AUG neste modelo.",
+          "correct": false
+        },
+        {
+          "text": "Uma nova molécula de DNA",
+          "explanation": "Tradução produz cadeia de aminoácidos, não DNA.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "code",
+        "translation"
+      ]
+    },
+    {
+      "id": "expression-quiz-3",
+      "topic": "expression",
+      "prompt": "Qual estrutura lê o RNA mensageiro durante a tradução?",
+      "choices": [
+        {
+          "text": "Ribossomo",
+          "explanation": "É o complexo em que os códons são lidos para a síntese proteica.",
+          "correct": true
+        },
+        {
+          "text": "Nucleossomo",
+          "explanation": "Organiza DNA em torno de histonas.",
+          "correct": false
+        },
+        {
+          "text": "RNA polimerase",
+          "explanation": "Sintetiza RNA na transcrição.",
+          "correct": false
+        },
+        {
+          "text": "Centrômero",
+          "explanation": "É uma região do cromossomo ligada à sua segregação.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "translation",
+        "nucleosome",
+        "transcription",
+        "chromosome"
+      ]
+    },
+    {
+      "id": "expression-quiz-4",
+      "topic": "expression",
+      "prompt": "Qual alternativa distingue transcrição de tradução?",
+      "choices": [
+        {
+          "text": "Transcrição produz RNA; tradução produz cadeia de aminoácidos",
+          "explanation": "Os produtos e as estruturas participantes são diferentes.",
+          "correct": true
+        },
+        {
+          "text": "Ambas duplicam todo o DNA",
+          "explanation": "Duplicação de DNA é replicação.",
+          "correct": false
+        },
+        {
+          "text": "Transcrição ocorre no ribossomo e tradução na RNA polimerase",
+          "explanation": "As estruturas foram invertidas.",
+          "correct": false
+        },
+        {
+          "text": "Tradução produz RNA a partir de proteína",
+          "explanation": "O fluxo descrito da tradução é RNA mensageiro para cadeia de aminoácidos.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "expression",
+        "replication"
+      ]
+    },
+    {
+      "id": "mutations-quiz-1",
+      "topic": "mutations",
+      "prompt": "GAA passa a GAG e ambos codificam glutamato. Como se classifica essa substituição quanto ao aminoácido?",
+      "choices": [
+        {
+          "text": "Sinônima",
+          "explanation": "O códon muda, mas o aminoácido é mantido.",
+          "correct": true
+        },
+        {
+          "text": "Nonsense",
+          "explanation": "Não foi criado um códon de parada.",
+          "correct": false
+        },
+        {
+          "text": "Frameshift",
+          "explanation": "Nenhuma base foi inserida ou removida; o quadro permanece.",
+          "correct": false
+        },
+        {
+          "text": "Trissomia",
+          "explanation": "Não há cromossomo extra; a mudança está na sequência.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "variants",
+        "code"
+      ]
+    },
+    {
+      "id": "mutations-quiz-2",
+      "topic": "mutations",
+      "prompt": "No fragmento, GAA muda para TAA no DNA codificador, gerando UAA no RNA antes da parada original. Isso é:",
+      "choices": [
+        {
+          "text": "Uma variante nonsense",
+          "explanation": "UAA introduz uma parada prematura no código padrão.",
+          "correct": true
+        },
+        {
+          "text": "Uma variante sinônima",
+          "explanation": "O glutamato deixou de ser codificado; surgiu parada.",
+          "correct": false
+        },
+        {
+          "text": "Uma duplicação de cromossomo",
+          "explanation": "A mudança descrita é uma substituição de base.",
+          "correct": false
+        },
+        {
+          "text": "Um aminoácido novo chamado UAA",
+          "explanation": "UAA é um códon, não um aminoácido.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "variants",
+        "code"
+      ]
+    },
+    {
+      "id": "mutations-quiz-3",
+      "topic": "mutations",
+      "prompt": "Qual alteração necessariamente desloca o quadro neste fragmento codificador, a partir do ponto alterado?",
+      "choices": [
+        {
+          "text": "Inserção de uma base",
+          "explanation": "Uma base não é múltiplo de três; as trincas seguintes se reorganizam.",
+          "correct": true
+        },
+        {
+          "text": "Substituição de uma base",
+          "explanation": "Não muda a quantidade de bases e não desloca o quadro por si só.",
+          "correct": false
+        },
+        {
+          "text": "Deleção de três bases",
+          "explanation": "Remove uma trinca e preserva o quadro, embora possa alterar a função.",
+          "correct": false
+        },
+        {
+          "text": "Troca de GAA por GAG",
+          "explanation": "É uma substituição sinônima neste exemplo.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "variants",
+        "code"
+      ]
+    },
+    {
+      "id": "mutations-quiz-4",
+      "topic": "mutations",
+      "prompt": "Uma translocação é chamada balanceada quando:",
+      "choices": [
+        {
+          "text": "Não há ganho nem perda de material genético no rearranjo",
+          "explanation": "Balanceado descreve a quantidade de material, não garante ausência de consequências.",
+          "correct": true
+        },
+        {
+          "text": "Sempre acrescenta um cromossomo inteiro",
+          "explanation": "Um cromossomo extra caracteriza alteração numérica.",
+          "correct": false
+        },
+        {
+          "text": "Sempre remove três bases",
+          "explanation": "Isso descreve uma deleção pequena, não define translocação balanceada.",
+          "correct": false
+        },
+        {
+          "text": "Toda a sequência de DNA vira RNA",
+          "explanation": "Isso não define rearranjo cromossômico.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "structural"
+      ]
+    },
+    {
+      "id": "karyotype-quiz-1",
+      "topic": "karyotype",
+      "prompt": "Qual associação está correta?",
+      "choices": [
+        {
+          "text": "Down–21; Edwards–18; Patau–13",
+          "explanation": "Esses são os cromossomos associados às três trissomias estudadas.",
+          "correct": true
+        },
+        {
+          "text": "Down–13; Edwards–21; Patau–18",
+          "explanation": "As três associações estão trocadas.",
+          "correct": false
+        },
+        {
+          "text": "Down–18; Edwards–13; Patau–21",
+          "explanation": "As três associações estão trocadas.",
+          "correct": false
+        },
+        {
+          "text": "Todas são trissomias do cromossomo X",
+          "explanation": "As síndromes estudadas envolvem autossomos 21, 18 e 13.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "down",
+        "edwards",
+        "patau"
+      ]
+    },
+    {
+      "id": "karyotype-quiz-2",
+      "topic": "karyotype",
+      "prompt": "Uma célula com trissomia completa do cromossomo 21, a partir do arranjo típico diploide, tem:",
+      "choices": [
+        {
+          "text": "47 cromossomos, com três cópias do 21",
+          "explanation": "A cópia adicional eleva a contagem de 46 para 47.",
+          "correct": true
+        },
+        {
+          "text": "46 cromossomos, obrigatoriamente sem material extra",
+          "explanation": "Não descreve a trissomia completa pedida; rearranjos são outro contexto.",
+          "correct": false
+        },
+        {
+          "text": "23 cromossomos",
+          "explanation": "Essa é a contagem haploide típica de gametas.",
+          "correct": false
+        },
+        {
+          "text": "92 cromossomos porque todo X conta como dois",
+          "explanation": "Cromátides-irmãs não são contadas como dois cromossomos antes da separação.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "down",
+        "chromosome"
+      ]
+    },
+    {
+      "id": "karyotype-quiz-3",
+      "topic": "karyotype",
+      "prompt": "Na síndrome de Down, qual achado pode contribuir para diferenças no desenvolvimento motor?",
+      "choices": [
+        {
+          "text": "Hipotonia",
+          "explanation": "Redução do tônus é frequente e pode influenciar aquisições motoras.",
+          "correct": true
+        },
+        {
+          "text": "Ausência obrigatória de distrofina",
+          "explanation": "Isso remete ao mecanismo da Duchenne, não à definição de Down.",
+          "correct": false
+        },
+        {
+          "text": "Trissomia 18",
+          "explanation": "Trissomia 18 está associada a Edwards, não a Down.",
+          "correct": false
+        },
+        {
+          "text": "Substituição de todas as bases T por U no DNA",
+          "explanation": "O DNA não se transforma integralmente em RNA nesse mecanismo.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "down",
+        "dmd",
+        "edwards",
+        "dna"
+      ]
+    },
+    {
+      "id": "karyotype-quiz-4",
+      "topic": "karyotype",
+      "prompt": "O que distingue uma trissomia em mosaico da forma completa mostrada?",
+      "choices": [
+        {
+          "text": "O cromossomo extra aparece em apenas parte das linhagens celulares",
+          "explanation": "Mosaicismo envolve populações de células com constituições diferentes.",
+          "correct": true
+        },
+        {
+          "text": "Toda célula tem obrigatoriamente a mesma cópia extra",
+          "explanation": "Isso descreve a forma completa, não o mosaico.",
+          "correct": false
+        },
+        {
+          "text": "Existe apenas uma troca de aminoácido",
+          "explanation": "Uma variante missense não define mosaicismo cromossômico.",
+          "correct": false
+        },
+        {
+          "text": "O DNA deixa de ter cromossomos",
+          "explanation": "Cromossomos continuam organizando o DNA.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "down",
+        "edwards",
+        "patau"
+      ]
+    },
+    {
+      "id": "inheritance-quiz-1",
+      "topic": "inheritance",
+      "prompt": "No exemplo autossômico recessivo Aa×Aa, qual a probabilidade de aa em cada gestação?",
+      "choices": [
+        {
+          "text": "25%",
+          "explanation": "Uma das quatro combinações equiprováveis é aa.",
+          "correct": true
+        },
+        {
+          "text": "50%",
+          "explanation": "50% é a chance de Aa, não de aa, nesse cruzamento.",
+          "correct": false
+        },
+        {
+          "text": "75%",
+          "explanation": "75% reúne AA e Aa, os genótipos não afetados no modelo.",
+          "correct": false
+        },
+        {
+          "text": "100%",
+          "explanation": "AA e Aa também são possibilidades.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "risk",
+        "recessive"
+      ]
+    },
+    {
+      "id": "inheritance-quiz-2",
+      "topic": "inheritance",
+      "prompt": "No exemplo dominante Aa×aa, com penetrância completa, qual a chance de descendente Aa?",
+      "choices": [
+        {
+          "text": "50%",
+          "explanation": "O primeiro genitor fornece A ou a; o segundo fornece apenas a.",
+          "correct": true
+        },
+        {
+          "text": "25%",
+          "explanation": "25% de aa é um resultado de Aa×Aa recessivo, não desse cruzamento.",
+          "correct": false
+        },
+        {
+          "text": "0%",
+          "explanation": "O genitor Aa pode fornecer A.",
+          "correct": false
+        },
+        {
+          "text": "100%",
+          "explanation": "O genitor Aa também pode fornecer a, produzindo aa.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "risk",
+        "dominant"
+      ]
+    },
+    {
+      "id": "inheritance-quiz-3",
+      "topic": "inheritance",
+      "prompt": "XᴰXᵈ×XᴰY: qual a chance de XᵈY ENTRE os descendentes XY?",
+      "choices": [
+        {
+          "text": "50%",
+          "explanation": "Entre os XY, metade recebe Xᴰ e metade recebe Xᵈ da mãe.",
+          "correct": true
+        },
+        {
+          "text": "25%",
+          "explanation": "25% é a chance entre todas as possibilidades, incluindo XX; o enunciado restringe aos XY.",
+          "correct": false
+        },
+        {
+          "text": "100%",
+          "explanation": "A mãe também pode transmitir Xᴰ.",
+          "correct": false
+        },
+        {
+          "text": "0%, porque o pai não tem a variante",
+          "explanation": "O X do descendente XY vem da mãe; o pai fornece Y.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "risk",
+        "inheritance"
+      ]
+    },
+    {
+      "id": "inheritance-quiz-4",
+      "topic": "inheritance",
+      "prompt": "Um casal Aa×Aa já teve um descendente aa. No mesmo modelo recessivo, a próxima gestação tem:",
+      "choices": [
+        {
+          "text": "25% de chance de aa novamente",
+          "explanation": "Cada gestação é independente; os genótipos parentais continuam os mesmos.",
+          "correct": true
+        },
+        {
+          "text": "0%, porque a chance já foi usada",
+          "explanation": "Probabilidade não é uma quota de resultados.",
+          "correct": false
+        },
+        {
+          "text": "100%, porque o primeiro foi aa",
+          "explanation": "O resultado anterior não força o seguinte.",
+          "correct": false
+        },
+        {
+          "text": "75%, para compensar o resultado anterior",
+          "explanation": "Não existe compensação obrigatória entre gestações.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "risk"
+      ]
+    },
+    {
+      "id": "duchenne-quiz-1",
+      "topic": "duchenne",
+      "prompt": "Qual relação está correta na Duchenne?",
+      "choices": [
+        {
+          "text": "Gene DMD → distrofina → estabilidade da fibra",
+          "explanation": "Variantes em DMD podem comprometer a distrofina e a proteção da fibra.",
+          "correct": true
+        },
+        {
+          "text": "Trissomia 21 → ausência obrigatória de distrofina",
+          "explanation": "Trissomia 21 está associada a Down e não define o mecanismo da Duchenne.",
+          "correct": false
+        },
+        {
+          "text": "RNA polimerase → duplicação do cromossomo 18",
+          "explanation": "RNA polimerase participa da transcrição; isso não descreve Duchenne.",
+          "correct": false
+        },
+        {
+          "text": "Distrofina → produção de todos os cromossomos",
+          "explanation": "Distrofina não produz cromossomos; atua na fibra muscular.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "dmd",
+        "dystrophin",
+        "down",
+        "transcription"
+      ]
+    },
+    {
+      "id": "duchenne-quiz-2",
+      "topic": "duchenne",
+      "prompt": "Qual descrição corresponde à distrofina?",
+      "choices": [
+        {
+          "text": "Liga actina a um complexo da membrana e ajuda a estabilizar a fibra",
+          "explanation": "Essa conexão participa da proteção mecânica da célula muscular.",
+          "correct": true
+        },
+        {
+          "text": "É o códon de parada do RNA",
+          "explanation": "Códons são trincas de bases; distrofina é uma proteína.",
+          "correct": false
+        },
+        {
+          "text": "É uma histona do nucleossomo",
+          "explanation": "Histonas organizam DNA; distrofina tem outro papel.",
+          "correct": false
+        },
+        {
+          "text": "É o cromossomo extra na trissomia 13",
+          "explanation": "Um cromossomo é DNA e proteínas; distrofina não é uma cópia cromossômica.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "dystrophin",
+        "expression",
+        "nucleosome",
+        "patau"
+      ]
+    },
+    {
+      "id": "duchenne-quiz-3",
+      "topic": "duchenne",
+      "prompt": "Por que o acompanhamento da Duchenne deve considerar coração e respiração?",
+      "choices": [
+        {
+          "text": "A condição pode comprometer coração e músculos respiratórios",
+          "explanation": "O envolvimento não se limita à musculatura dos membros.",
+          "correct": true
+        },
+        {
+          "text": "Porque todo quadro ligado ao X é uma trissomia",
+          "explanation": "Herança ligada ao X não equivale a uma alteração do número de cromossomos.",
+          "correct": false
+        },
+        {
+          "text": "Porque distrofina só existe nos pulmões",
+          "explanation": "Distrofina tem papel importante nos músculos esquelético e cardíaco.",
+          "correct": false
+        },
+        {
+          "text": "Porque o tônus sempre aumenta obrigatoriamente",
+          "explanation": "Essa afirmação não descreve o mecanismo de fraqueza progressiva da Duchenne.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "dmd",
+        "dystrophin"
+      ]
+    },
+    {
+      "id": "duchenne-quiz-4",
+      "topic": "duchenne",
+      "prompt": "Sobre pessoas heterozigotas para variantes em DMD, qual afirmação é adequada?",
+      "choices": [
+        {
+          "text": "Podem ter manifestações musculares ou cardíacas",
+          "explanation": "Heterozigose não garante ausência de manifestações; é necessária avaliação individual.",
+          "correct": true
+        },
+        {
+          "text": "Nunca têm sintomas",
+          "explanation": "Algumas pessoas heterozigotas apresentam manifestações.",
+          "correct": false
+        },
+        {
+          "text": "Todas têm trissomia 18",
+          "explanation": "Uma variante em DMD não define a contagem do cromossomo 18.",
+          "correct": false
+        },
+        {
+          "text": "Transmitem o X ao filho XY pela via paterna",
+          "explanation": "No padrão XX/XY estudado, o pai transmite Y ao descendente XY.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "dmd",
+        "inheritance"
+      ]
+    }
+  ],
+  "sources": {
+    "dna": {
+      "label": "DNA — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/understanding/basics/dna/"
+    },
+    "gene": {
+      "label": "Genes — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/understanding/basics/gene/"
+    },
+    "allele": {
+      "label": "Alelos — NHGRI / NIH",
+      "url": "https://www.genome.gov/genetics-glossary/Allele"
+    },
+    "genotype": {
+      "label": "Genótipo — NHGRI / NIH",
+      "url": "https://www.genome.gov/genetics-glossary/genotype"
+    },
+    "phenotype": {
+      "label": "Fenótipo — NHGRI / NIH",
+      "url": "https://www.genome.gov/genetics-glossary/Phenotype"
+    },
+    "genome": {
+      "label": "Genoma — NHGRI / NIH",
+      "url": "https://www.genome.gov/genetics-glossary/genomics"
+    },
+    "chromosome": {
+      "label": "Cromossomos — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/understanding/basics/chromosome/"
+    },
+    "nucleosome": {
+      "label": "Nucleossomo — NHGRI / NIH",
+      "url": "https://www.genome.gov/genetics-glossary/Nucleosome"
+    },
+    "replication": {
+      "label": "Replicação — NHGRI / NIH",
+      "url": "https://www.genome.gov/genetics-glossary/DNA-Replication"
+    },
+    "semiconservative": {
+      "label": "Replicação semiconservativa — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication"
+    },
+    "expression": {
+      "label": "Produção de proteínas — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/understanding/howgeneswork/makingprotein/"
+    },
+    "transcription": {
+      "label": "Transcrição — NHGRI / NIH",
+      "url": "https://www.genome.gov/genetics-glossary/Transcription"
+    },
+    "translation": {
+      "label": "Tradução — NHGRI / NIH",
+      "url": "https://www.genome.gov/genetics-glossary/Translation"
+    },
+    "code": {
+      "label": "Código genético padrão — NCBI / NIH",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi#SG1"
+    },
+    "variants": {
+      "label": "Tipos de variantes — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/understanding/mutationsanddisorders/possiblemutations/"
+    },
+    "structural": {
+      "label": "Alterações estruturais — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/understanding/mutationsanddisorders/structuralchanges/"
+    },
+    "down": {
+      "label": "Síndrome de Down — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/condition/down-syndrome/"
+    },
+    "edwards": {
+      "label": "Trissomia 18 — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/condition/trisomy-18/"
+    },
+    "patau": {
+      "label": "Trissomia 13 — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/condition/trisomy-13/"
+    },
+    "inheritance": {
+      "label": "Padrões de herança — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/"
+    },
+    "risk": {
+      "label": "Probabilidades de herança — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/understanding/inheritance/riskassessment/"
+    },
+    "dominant": {
+      "label": "Herança dominante — NHGRI / NIH",
+      "url": "https://www.genome.gov/genetics-glossary/Autosomal-Dominant-Disorder"
+    },
+    "recessive": {
+      "label": "Herança recessiva — NHGRI / NIH",
+      "url": "https://www.genome.gov/genetics-glossary/Autosomal-Recessive-Disorder"
+    },
+    "penetrance": {
+      "label": "Penetrância e expressividade — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/understanding/inheritance/penetranceexpressivity/"
+    },
+    "dmd": {
+      "label": "Duchenne e Becker — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/condition/duchenne-and-becker-muscular-dystrophy/"
+    },
+    "dystrophin": {
+      "label": "Gene DMD e distrofina — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/genetics/gene/dmd/"
+    }
+  },
+  "note": "Modelos didáticos esquemáticos; dimensões, bandas e formas moleculares não estão em escala. Conteúdo para estudo, sem revisão profissional independente."
+}

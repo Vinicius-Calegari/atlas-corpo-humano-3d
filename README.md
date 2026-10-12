@@ -1,6 +1,6 @@
 # Atlas do corpo humano 3D — português
 
-Atlas estático com duas bases anatômicas independentes, fichas em português, estudo ativo e visualização WebGL.
+Atlas estático com duas bases anatômicas independentes, fichas em português, genética em 3D e estudo ativo. Anatomia usa WebGL; genética usa geometria tridimensional com projeção em Canvas, sem exigir WebGL.
 
 ## Esta atualização
 
@@ -12,6 +12,7 @@ Atlas estático com duas bases anatômicas independentes, fichas em português, 
 - Acidentes ósseos descritos nas fichas. Eles não são segmentados ou marcados individualmente nas malhas.
 - Página sobre calos ósseos, diferenciando tecido reparador e acidentes anatômicos, com fases interativas de consolidação.
 - Seleção de sistemas para flashcards e testes com quatro alternativas, explicação, acesso ao modelo 3D e revisão dos erros.
+- Genética para Fisioterapia: oito temas interativos, 48 flashcards e 32 questões, com filtros por tema e explicações específicas da alternativa marcada e da correta.
 - Iluminação com luz principal, preenchimento e recorte; materiais não metálicos e sombras opcionais. Sombras iniciam desligadas em dispositivos de toque.
 
 Uma ficha vinculada não equivale a revisão profissional nem a descrição exaustiva. Alguns resumos anteriores descrevem famílias ou grupos, e campos antigos ainda podem ter lacunas. A superfície feminina inclui cabeça, tronco, braços e pernas, mas o esqueleto e a musculatura internos continuam parciais. Vulva e clitóris são modelos de detalhe de fontes distintas, exibidos separadamente; não são estruturas registradas no corpo NIH nem possuem seleção de cada subcomponente. As bases não são modelos intercambiáveis de uma mesma pessoa.
@@ -24,8 +25,8 @@ Sirva `dist/` por HTTP(S), por exemplo:
 python -m http.server 8000 --directory dist
 ```
 
-Acesse `/`, `/female.html`, `/study.html` e `/bone-repair.html`.
-É necessário um navegador com WebGL e aceleração gráfica habilitada.
+Acesse `/`, `/female.html`, `/genetics.html`, `/study.html` e `/bone-repair.html`.
+O visualizador anatômico requer WebGL e aceleração gráfica. A área de genética usa Canvas e continua disponível em navegadores sem WebGL.
 Os modelos e o decodificador Draco são servidos localmente. As fichas são a mesma fonte de dados do atlas e da página de estudo.
 
 ## Compilar e verificar
@@ -73,13 +74,13 @@ Em repositórios privados, a disponibilidade do Pages depende do plano GitHub. N
 
 Endereço público: https://atlas-corpo-humano-3d-production.up.railway.app/
 
-O código está no repositório `Vinicius-Calegari/atlas-corpo-humano-3d`, branch `main`. A publicação atual utiliza envio direto pelo Railway CLI; a atualização automática pelo GitHub depende de autorizar esse repositório no Railway. Não precisa de banco de dados ou volume. Execute `npm run build` e as verificações antes de enviar mudanças em `src/`, para atualizar o conteúdo servido de `dist/`.
+O código está no repositório `Vinicius-Calegari/atlas-corpo-humano-3d`, branch `main`. A publicação inicial utilizou o Railway CLI; as atualizações atuais são enviadas pelo conector Railway autenticado. A atualização automática pelo GitHub depende de autorizar esse repositório no Railway. Não precisa de banco de dados ou volume. Execute `npm run build` e as verificações antes de enviar mudanças em `src/`, para atualizar o conteúdo servido de `dist/`.
 
 ## Ícone e marca do atlas
 
 `src/assets/atlas-icon.svg` é a marca vetorial original usada no cabeçalho e na aba do navegador. Há versões ICO de 16 e 32 pixels e PNG de 180 pixels para os ícones de navegador e tela inicial. O build copia os arquivos para `dist/assets/` e disponibiliza também `dist/favicon.ico`.
 
-O contêiner inicia com `src/start-atlas.sh`. Ele preserva os ativos incluídos na imagem e insere a marca apenas se ela ainda não estiver presente. A atualização visual da imagem já publicada pode ser aplicada pelo conector Railway com as variáveis `ATLAS_BRAND_BOOTSTRAP_B64`, `ATLAS_ICON_SVG_B64`, `ATLAS_ICON_ICO_B64` e `ATLAS_ICON_APPLE_B64`; seus valores são o script e os ícones codificados em base64, sem credenciais. As quatro páginas mantêm os mesmos dados e scripts do visualizador.
+O contêiner inicia com `src/start-atlas.sh`. Ele preserva os ativos incluídos na imagem e insere a marca apenas se ela ainda não estiver presente. A atualização visual da imagem já publicada pode ser aplicada pelo conector Railway com as variáveis `ATLAS_BRAND_BOOTSTRAP_B64`, `ATLAS_ICON_SVG_B64`, `ATLAS_ICON_ICO_B64` e `ATLAS_ICON_APPLE_B64`; seus valores são o script e os ícones codificados em base64, sem credenciais. As páginas mantêm os ativos e o código do visualizador.
 
 ## Busca por proximidade (4.2)
 
@@ -87,7 +88,7 @@ As bases masculina e feminina aceitam fragmentos, acentos opcionais, erros de di
 
 O campo mostra até seis sugestões enquanto a pessoa digita. As setas selecionam uma sugestão, Enter abre a estrutura e Escape fecha a lista. O índice continua mostrando os demais resultados, com paginação. `src/anatomy-search.js` contém a classificação e `src/search-suggestions.js` implementa o combobox acessível. `tools/test-search.mjs` testa o inventário real, transposições, filtros, nomes alternativos e seleção; o teste do bundle verifica a interface nas duas bases e em URLs de projeto.
 
-Para atualizar uma imagem existente pelo conector Railway, execute `tools/prepare-railway-patch.py` com o caminho do JSON temporário. O pacote contém `index.html`, `female.html`, `viewer.js`, `study.html` e `study.js`, comprimidos, divididos em variáveis `ATLAS_STATIC_PATCH_XX` e conferidos por SHA-256 na inicialização. `ATLAS_BRAND_BOOTSTRAP_B64` leva o script atualizado. Defina as variáveis apenas no serviço do atlas e deixe a atualização de variáveis iniciar o novo deployment; redeploy de um deployment antigo reutiliza sua configuração anterior. Imagens reconstruídas têm um marcador de build e usam seus próprios arquivos, sem aplicar esse pacote de uma imagem anterior.
+Para atualizar uma imagem existente pelo conector Railway, execute `tools/prepare-railway-patch.py` com o caminho do JSON temporário. O pacote cumulativo contém `index.html`, `female.html`, `viewer.js`, `study.html`, `study.js`, `bone-repair.html`, `genetics.html`, `genetics.js` e `data/genetics.json`, comprimidos, divididos em variáveis `ATLAS_STATIC_PATCH_XX` e conferidos por SHA-256 na inicialização. `ATLAS_BRAND_BOOTSTRAP_B64` leva o script atualizado. Defina as variáveis apenas no serviço do atlas e deixe a atualização de variáveis iniciar o novo deployment; redeploy de um deployment antigo reutiliza sua configuração anterior. Imagens reconstruídas têm um marcador de build e usam seus próprios arquivos, sem aplicar esse pacote de uma imagem anterior.
 
 ## Explicação das questões (4.3)
 
@@ -98,3 +99,28 @@ As alternativas precisam ter informações utilizáveis no campo perguntado. Des
 Exemplo do feedback no teste publicado:
 
 ![Comparação entre a alternativa marcada e a resposta correta](docs/quiz-feedback.jpg)
+
+## Genética em três dimensões (4.4)
+
+A página `genetics.html` cobre o conteúdo geral de Genética para Fisioterapia fornecido para esta atualização. Não afirma reproduzir a ementa específica de um semestre: o PDF e o vídeo indicados não puderam ser consultados. Cada tema inclui explicação, conexão com a Fisioterapia, ponto de revisão, fontes e atalhos para estudar.
+
+| Tema | Interação |
+| --- | --- |
+| DNA e genes | Dupla hélice complementar, sentidos 5′/3′ e destaque de um trecho de gene |
+| DNA → cromossomo | DNA, nucleossomos e cromossomo duplicado; seleção de histonas e centrômero |
+| Replicação | Quatro etapas e cores distintas para fitas parentais e novas |
+| Expressão gênica | DNA, transcrição, RNA e tradução do fragmento ATG GAA CTG TAA |
+| Mutações | Sinônima, missense, nonsense, inserção/deleção de uma base e deleção de três bases |
+| Cariótipos | XX/XY e trissomias completas 21, 18 e 13; destaque da cópia adicional |
+| Herança | Quadros de Punnett dominante, recessivo e ligado ao X, com genótipos editáveis |
+| Duchenne | Actina, distrofina, sarcolema, complexo de proteínas e matriz; comparação da ligação |
+
+Os modelos são geometria tridimensional autoral com projeção em perspectiva e ordenação por profundidade. Arraste para girar; roda ou pinça ajusta o zoom; toque numa peça ou use o seletor para ler seu papel. Setas, +/− e 0 permitem operar a câmera pelo teclado. As cenas são esquemáticas, sem escala molecular ou bandas diagnósticas. Não são reconstruções atômicas nem imagens de pacientes.
+
+A página de estudo oferece a opção **Genética · 8 temas**. `study.html?base=genetics` abre a seleção; `topic=<id>&mode=quiz` ou `mode=flash` inicia o tema correspondente. O banco tem 48 flashcards e 32 questões com quatro alternativas; cada alternativa possui uma explicação própria. Os erros podem ser revistos em flashcards com a resposta correta. O simulador de herança usa probabilidades independentes por gestação e hipóteses explicitadas, sem calcular risco clínico de famílias reais.
+
+Referências primárias e didáticas: NIH/MedlinePlus Genetics, NHGRI, tabela 1 do código genético do NCBI e OpenStax Biology 2e. Os links por assunto estão em `src/genetics.json` e no painel de cada tema. Conteúdo didático sem revisão profissional independente, sem prescrição de tratamentos.
+
+`tools/make-genetics-content.py` mantém o banco autoral e gera `src/genetics.json`. O build gera a página, o bundle independente e os dados compartilhados com o teste. `src/study.template.html` e `src/bone-repair.template.html` passaram a ser as fontes dessas páginas, para o build preservar a navegação atualizada.
+
+`tools/test-genetics.mjs` verifica tradução do fragmento e das variantes, todos os cruzamentos parentais disponíveis, números de cromossomos, finitude das coordenadas, seleção de componentes e controles das oito cenas usando o bundle publicado. `tools/test-study.mjs` verifica as três bases, explicações específicas de erros, revisão, filtros e links por tema em URLs de projeto.

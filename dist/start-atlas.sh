@@ -20,10 +20,11 @@ if [ ! -f "$atlas_root/.atlas-built-release" ] && [ -n "${ATLAS_STATIC_PATCH_REL
     base64 -d "$atlas_update_dir/update.b64" > "$atlas_update_dir/update.tar.gz"
     printf '%s  %s\n' "$ATLAS_STATIC_PATCH_SHA256" "$atlas_update_dir/update.tar.gz" | sha256sum -c - >/dev/null
     tar -tzf "$atlas_update_dir/update.tar.gz" > "$atlas_update_dir/files"
-    if grep -Ev '^(index.html|female.html|viewer.js|study.html|study.js)$' "$atlas_update_dir/files"; then
+    if grep -Ev '^(index.html|female.html|viewer.js|study.html|study.js|bone-repair.html|genetics.html|genetics.js|data/genetics.json)$' "$atlas_update_dir/files"; then
       echo 'Unexpected file in static patch' >&2; exit 1
     fi
-    [ "$(wc -l < "$atlas_update_dir/files")" -eq 5 ]
+    [ "$(wc -l < "$atlas_update_dir/files")" -eq 9 ]
+    mkdir -p "$atlas_root/data"
     tar -xzf "$atlas_update_dir/update.tar.gz" -C "$atlas_root"
     printf '%s\n' "$ATLAS_STATIC_PATCH_RELEASE" > "$atlas_root/.atlas-runtime-release"
     rm -rf "$atlas_update_dir"
@@ -54,7 +55,7 @@ s|</p></div><div class="headerRight">|</p></div></div><div class="headerRight">|
 s|\.headerRight{display:flex;|.atlasBrand{display:flex;align-items:center;gap:12px;min-width:0}.atlasBrand>div{min-width:0}.atlasMark{display:block;flex:none;width:48px;height:48px}.atlasBrand h1,.atlasBrand p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.headerRight{flex-shrink:0;display:flex;|
 s|@media(max-width:780px){header{height:73px;padding:12px}|@media(max-width:780px){header{height:auto;min-height:73px;padding:12px;flex-wrap:wrap;gap:8px}.atlasBrand{flex:1 1 100%;gap:10px}.atlasMark{width:42px;height:42px}.headerRight{margin-left:52px;max-width:calc(100% - 52px)}|
 ATLAS_HEADER
-for atlas_page in index.html female.html study.html bone-repair.html; do
+for atlas_page in index.html female.html study.html bone-repair.html genetics.html; do
   if ! grep -q 'assets/favicon.ico' "$atlas_root/$atlas_page"; then
     sed -i -f "$atlas_patch_dir/icons.sed" "$atlas_root/$atlas_page"
   fi
