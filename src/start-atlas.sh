@@ -20,10 +20,10 @@ if [ ! -f "$atlas_root/.atlas-built-release" ] && [ -n "${ATLAS_STATIC_PATCH_REL
     base64 -d "$atlas_update_dir/update.b64" > "$atlas_update_dir/update.tar.gz"
     printf '%s  %s\n' "$ATLAS_STATIC_PATCH_SHA256" "$atlas_update_dir/update.tar.gz" | sha256sum -c - >/dev/null
     tar -tzf "$atlas_update_dir/update.tar.gz" > "$atlas_update_dir/files"
-    if grep -Ev '^(index.html|female.html|viewer.js)$' "$atlas_update_dir/files"; then
+    if grep -Ev '^(index.html|female.html|viewer.js|study.html|study.js)$' "$atlas_update_dir/files"; then
       echo 'Unexpected file in static patch' >&2; exit 1
     fi
-    [ "$(wc -l < "$atlas_update_dir/files")" -eq 3 ]
+    [ "$(wc -l < "$atlas_update_dir/files")" -eq 5 ]
     tar -xzf "$atlas_update_dir/update.tar.gz" -C "$atlas_root"
     printf '%s\n' "$ATLAS_STATIC_PATCH_RELEASE" > "$atlas_root/.atlas-runtime-release"
     rm -rf "$atlas_update_dir"

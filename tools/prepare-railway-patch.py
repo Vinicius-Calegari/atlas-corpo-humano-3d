@@ -1,4 +1,4 @@
-"""Prepare the three built viewer files for the authenticated Railway connector.
+"""Prepare the built viewer and study files for the authenticated Railway connector.
 
 Usage: python tools/prepare-railway-patch.py /absolute/path/variables.json
 The output contains static application code, not account credentials.
@@ -15,7 +15,7 @@ import tarfile
 root = Path(__file__).resolve().parent.parent
 payload = io.BytesIO()
 with tarfile.open(fileobj=payload, mode="w", format=tarfile.USTAR_FORMAT) as archive:
-    for name in ["index.html", "female.html", "viewer.js"]:
+    for name in ["index.html", "female.html", "viewer.js", "study.html", "study.js"]:
         data = (root / "dist" / name).read_bytes()
         entry = tarfile.TarInfo(name)
         entry.size, entry.mode, entry.mtime = len(data), 0o644, 0
