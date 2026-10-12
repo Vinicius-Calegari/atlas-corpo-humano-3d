@@ -54,3 +54,11 @@ Os resumos adicionais são material didático autoral, sem revisão profissional
 ## Validação desta atualização
 
 3.083 associações masculinas e 264 femininas conferidas contra os nomes presentes nos GLBs. Nenhuma estrutura do inventário ficou sem ficha vinculada. Os testes de interação do estudo passaram. Teste visual/WebGL em navegador e iPhone não realizado nesta etapa.
+
+## Hospedagem no GitHub Pages
+
+O fluxo `.github/workflows/pages.yml` publica a pasta `dist/` a cada alteração na branch `main`. Os links, dados e modelos usam caminhos relativos para funcionar no endereço de projeto do Pages.
+
+A ativação inicial fica em **Settings → Pages → Build and deployment → Source: GitHub Actions**. Depois de ativar, execute **Actions → Publicar atlas no GitHub Pages → Run workflow**. A URL oficial da publicação aparece no resultado da etapa de deploy.
+
+Em repositórios privados, a disponibilidade do Pages depende do plano GitHub. No plano gratuito, Pages exige repositório público. A preparação do fluxo não altera a visibilidade do repositório.

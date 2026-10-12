@@ -74,7 +74,7 @@ function setStatus(text,error=false){$('status').textContent=text;$('status').hi
 function invalidate(n=2){needRender=true;settle=Math.max(settle,n);}
 function bytes(b64){const str=atob(b64),out=new Uint8Array(str.length);for(let i=0;i<str.length;i++)out[i]=str.charCodeAt(i);return out;}
 const draco=new DRACOLoader();draco.setWorkerLimit(2);
-draco.setDecoderPath('/draco/');
+draco.setDecoderPath(new URL('draco/', document.baseURI).href);
 const loader=new GLTFLoader();loader.setDRACOLoader(draco);
 THREE.BufferGeometry.prototype.computeBoundsTree=computeBoundsTree;
 THREE.Mesh.prototype.raycast=acceleratedRaycast;
@@ -83,7 +83,7 @@ async function loadSource(sys){
  if(roots.has(sys))return roots.get(sys);if(pending.has(sys))return pending.get(sys);
  const task=(async()=>{
   setStatus('Carregando anatomia: '+(sys==='regional'?'superfície corporal':C[sys]?.[0]||'órgãos internos')+'…');
-  let decodeTimer;let gltf;try{gltf=await Promise.race([loader.loadAsync('/models/'+sys+'.glb'),new Promise((_,reject)=>{decodeTimer=setTimeout(()=>reject(new Error('O navegador não concluiu a abertura do modelo 3D. A prévia pode bloquear o decodificador. Abra este link diretamente no Safari ou outro navegador.')),45000);})]);}finally{clearTimeout(decodeTimer);}
+  let decodeTimer;let gltf;try{gltf=await Promise.race([loader.loadAsync(new URL('models/'+sys+'.glb', document.baseURI).href),new Promise((_,reject)=>{decodeTimer=setTimeout(()=>reject(new Error('O navegador não concluiu a abertura do modelo 3D. A prévia pode bloquear o decodificador. Abra este link diretamente no Safari ou outro navegador.')),45000);})]);}finally{clearTimeout(decodeTimer);}
   const root=gltf.scene;root.updateMatrixWorld(true);const nodes=[];
   root.traverse(n=>{const id=n.userData.za_name||n.userData.name||n.name;if(byId.has(id)){n.userData.partId=id;nodes.push(n);}});
   for(const n of nodes){let par=n.parent,parentId=null;while(par){if(par.userData.partId){parentId=par.userData.partId;break;}par=par.parent;}structures.set(n.userData.partId,{node:n,parentId,children:[],meshes:[]});}
