@@ -62,3 +62,9 @@ O fluxo `.github/workflows/pages.yml` publica a pasta `dist/` a cada alteração
 A ativação inicial fica em **Settings → Pages → Build and deployment → Source: GitHub Actions**. Depois de ativar, execute **Actions → Publicar atlas no GitHub Pages → Run workflow**. A URL oficial da publicação aparece no resultado da etapa de deploy.
 
 Em repositórios privados, a disponibilidade do Pages depende do plano GitHub. No plano gratuito, Pages exige repositório público. A preparação do fluxo não altera a visibilidade do repositório.
+
+## Hospedagem no Railway
+
+`Dockerfile`, `Caddyfile` e `railway.json` publicam os arquivos prontos de `dist/` com Caddy. O servidor escuta a porta fornecida pelo Railway e oferece `/health` para a verificação de disponibilidade. O domínio HTTPS é gerenciado pelo Railway.
+
+O serviço deve usar o repositório `Vinicius-Calegari/atlas-corpo-humano-3d`, branch `main`. Não precisa de banco de dados ou volume. Execute `npm run build` e as verificações antes de enviar mudanças em `src/`, para atualizar o conteúdo servido de `dist/`.
