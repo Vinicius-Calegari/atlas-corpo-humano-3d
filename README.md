@@ -74,3 +74,9 @@ Em repositórios privados, a disponibilidade do Pages depende do plano GitHub. N
 Endereço público: https://atlas-corpo-humano-3d-production.up.railway.app/
 
 O código está no repositório `Vinicius-Calegari/atlas-corpo-humano-3d`, branch `main`. A publicação atual utiliza envio direto pelo Railway CLI; a atualização automática pelo GitHub depende de autorizar esse repositório no Railway. Não precisa de banco de dados ou volume. Execute `npm run build` e as verificações antes de enviar mudanças em `src/`, para atualizar o conteúdo servido de `dist/`.
+
+## Ícone e marca do atlas
+
+`src/assets/atlas-icon.svg` é a marca vetorial original usada no cabeçalho e na aba do navegador. Há versões ICO de 16 e 32 pixels e PNG de 180 pixels para os ícones de navegador e tela inicial. O build copia os arquivos para `dist/assets/` e disponibiliza também `dist/favicon.ico`.
+
+O contêiner inicia com `src/start-atlas.sh`. Ele preserva os ativos incluídos na imagem e insere a marca apenas se ela ainda não estiver presente. A atualização visual da imagem já publicada pode ser aplicada pelo conector Railway com as variáveis `ATLAS_BRAND_BOOTSTRAP_B64`, `ATLAS_ICON_SVG_B64`, `ATLAS_ICON_ICO_B64` e `ATLAS_ICON_APPLE_B64`; seus valores são o script e os ícones codificados em base64, sem credenciais. As quatro páginas mantêm os mesmos dados e scripts do visualizador.
