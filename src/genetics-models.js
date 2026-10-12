@@ -63,8 +63,8 @@ function helix(b,{count=18,sequence='ATGCGTACGATCGTACGA',center=[0,0,0],radius=1
  b.stats.basePairs=pairs;
  return strands;
 }
-function chromosome(b,{center=[0,0,0],size=4,color=colors.purple,id='chromatid',centromereId='centromere',acro=false,banded=true}){
- const [x,y,z]=center,p=size*(acro?.14:.36),q=size-p,w=size*.18,r=size*.115;
+function chromosome(b,{center=[0,0,0],size=4,color=colors.purple,id='chromatid',centromereId='centromere',acro=false,banded=true,slim=false}){
+ const [x,y,z]=center,p=size*(acro?.14:.36),q=size-p,w=size*(slim?.085:.18),r=size*(slim?.07:.115);
  for(const sign of [-1,1]){
   const top=[x+sign*w,y+p,z+.15*sign],mid=[x+sign*r*.3,y,z],bottom=[x-sign*w*.85,y-q,z-.15*sign];
   b.tube(top,mid,r,color,id);b.tube(mid,bottom,r,color,id);b.sphere(top,r,color,id);b.sphere(bottom,r,color,id);
@@ -149,7 +149,8 @@ function karyotypeScene(b,state){
  const trisomy=Number(state.trisomy)||0,xy=state.sex==='XY',count=46+(trisomy?1:0);
  for(let i=1;i<=23;i++){
   const row=Math.floor((i-1)/8),col=(i-1)%8,cx=(col-3.5)*3.2,cy=5.2-row*6.1,len=chromosomeLengths[i-1]*.72,id='chr-'+i,n=i===trisomy?3:2;
-  for(let j=0;j<n;j++)chromosome(b,{center:[cx+(j-(n-1)/2)*.82,cy,Math.sin(i*.65)*.15],size:i===23&&xy&&j===1?1.55:len,color:j===2?colors.gold:i===23?colors.pink:colors.purple,id,centromereId:id,acro:[13,14,15,21,22].includes(i),banded:false});
+  const separation=n===3?.82:1.25;
+  for(let j=0;j<n;j++)chromosome(b,{center:[cx+(j-(n-1)/2)*separation,cy,Math.sin(i*.65)*.15],size:i===23&&xy&&j===1?1.55:len,color:j===2?colors.gold:i===23?colors.pink:colors.purple,id,centromereId:id,acro:[13,14,15,21,22].includes(i),banded:false,slim:true});
   b.label([cx,cy-len-.4,0],i===23?(xy?'X Y':'X X'):String(i),i===trisomy?colors.gold:'#c3d3ce',13);
   b.target(id,i===23?'Cromossomos sexuais '+(xy?'XY':'XX'):'Cromossomo '+i,i===trisomy?'Três cópias do cromossomo '+i+'. A cópia adicional está em dourado.':'Duas cópias no grupo '+(i===23?'sexual':i)+'. Cada X desenhado representa um cromossomo duplicado.',[cx,cy-1,0]);
  }

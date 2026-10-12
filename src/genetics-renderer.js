@@ -41,10 +41,10 @@ export class GeneticsRenderer{
     ctx.beginPath();s.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=s.color;ctx.fill();ctx.strokeStyle=s.color;ctx.lineWidth=1;ctx.stroke();
    }else if(s.type==='sphere'){
     const r=Math.max(.7,s.r),p=s.p,g=ctx.createRadialGradient(p.x-r*.34,p.y-r*.38,r*.06,p.x,p.y,r);g.addColorStop(0,shade(s.color,.6));g.addColorStop(.25,shade(s.color,.15));g.addColorStop(.7,s.color);g.addColorStop(1,shade(s.color,-.55));ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
-    if(this.selected===s.id){ctx.strokeStyle='#f6e4a6';ctx.lineWidth=1.5;ctx.stroke();}
+    if(this.selected===s.id){ctx.strokeStyle='#bdf5e1';ctx.lineWidth=1.5;ctx.stroke();}
    }else{
     const r=Math.max(.6,s.r),dx=s.b.x-s.a.x,dy=s.b.y-s.a.y,len=Math.hypot(dx,dy)||1,mx=(s.a.x+s.b.x)/2,my=(s.a.y+s.b.y)/2,nx=-dy/len,ny=dx/len,g=ctx.createLinearGradient(mx-nx*r,my-ny*r,mx+nx*r,my+ny*r);g.addColorStop(0,shade(s.color,-.5));g.addColorStop(.35,shade(s.color,.3));g.addColorStop(.58,s.color);g.addColorStop(1,shade(s.color,-.5));ctx.beginPath();ctx.moveTo(s.a.x,s.a.y);ctx.lineTo(s.b.x,s.b.y);ctx.strokeStyle=g;ctx.lineWidth=r*2;ctx.lineCap='round';ctx.stroke();
-    if(this.selected===s.id){ctx.strokeStyle='#f6e4a670';ctx.lineWidth=r*2+2;ctx.stroke();}
+    if(this.selected===s.id){ctx.strokeStyle='#bdf5e126';ctx.lineWidth=r*2+2;ctx.stroke();}
    }
   }
   ctx.globalAlpha=1;ctx.textAlign='center';ctx.textBaseline='middle';
