@@ -11,10 +11,14 @@ const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const C={skeletal:['Esquelético','#e7dec7'],muscular:['Muscular','#ce776b'],joints:['Articular','#82c5c0'],cardiovascular:['Cardiovascular','#d86d73'],lymphatic:['Linfático / imune','#98b982'],nervous:['Nervoso','#e2c97f'],sensory:['Órgãos dos sentidos','#96b4de'],digestive:['Digestório','#bf9174'],respiratory:['Respiratório','#a6b7d0'],urinary:['Urinário','#c2999e'],endocrine:['Endócrino','#bb97c5'],reproductive:['Reprodutor masculino','#c99cab'],integumentary:['Tegumentar / regiões','#d5aa89']};
 const byId=new Map(A.parts.map(p=>[p.id,p]));
-if(female){C.reproductive[0]='Reprodutor feminino';for(const sys of Object.keys(C))if(!A.counts.systems[sys])delete C[sys];document.querySelector('[data-preset="muscles"]').hidden=true;document.querySelector('header p').textContent='Português • base feminina NIH HRA • cobertura própria';$('sample').textContent='Explorar o útero';}
+if(female){C.reproductive[0]='Reprodutor feminino';C.integumentary[0]='Superfície corporal / mamas';for(const sys of Object.keys(C))if(!A.counts.systems[sys])delete C[sys];document.querySelector('header p').textContent='Português • corpo feminino NIH HRA • órgãos e vistas de detalhe';$('sample').textContent='Explorar o útero';}
 A.parts.forEach(p=>p.search=norm(p.name+' '+p.latin+' '+p.id));
 const sorted=[...A.parts].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
-let active=new Set(female?['reproductive']:['muscular']), selected=null, isolated=null, hidden=new Set(), selectedOpacity=1, ghost=false;
+let active=new Set(female?['integumentary']:['muscular']), selected=null, isolated=null, hidden=new Set(), selectedOpacity=1, ghost=false;
+let atlasSpace='body',bodyOpacity=1;
+const spaceOf=p=>p.atlasSpace||'body';
+function setSpace(space){atlasSpace=space;if(female){$('detailNote').hidden=space==='body';$('bodyOpacity').disabled=space!=='body';}}
+function setBodyOpacity(value){bodyOpacity=value;if(female){$('bodyOpacity').value=Math.round(value*100);$('bodyOpacityValue').textContent=Math.round(value*100)+'%';}}
 let limit=45, selectionTicket=0, animation=null, ready=false;
 const structures=new Map(), roots=new Map(), pending=new Map(), meshes=[];
 const refinedMaterials=new WeakMap();
@@ -104,8 +108,10 @@ function descendants(id){const out=new Set();function walk(k){if(out.has(k))retu
 function selectedSet(){return selected?descendants(selected):new Set();}
 function updateVisibility(){
  const chosen=selectedSet();
- for(const m of meshes){const id=m.userData.owner,p=byId.get(id);let visible=isolated?isolated.has(id):active.has(p.system);visible=visible&&!hidden.has(id);m.visible=visible;
-  const isSelected=chosen.has(id),opacity=isSelected?selectedOpacity:(ghost && selected && !isolated ? .12 : 1);
+ for(const m of meshes){const id=m.userData.owner,p=byId.get(id);let visible=isolated?isolated.has(id):active.has(p.system);visible=visible&&!hidden.has(id);
+  visible=visible&&spaceOf(p)===atlasSpace;m.visible=visible;
+  const isSelected=chosen.has(id);let opacity=isSelected?selectedOpacity:(ghost && selected && !isolated ? .12 : 1);
+  if(female&&p.id==='VH_F_skin')opacity*=bodyOpacity;
   // Clone only modified materials; other structures share their source material.
   const modify=isSelected||opacity<1;
   if(!modify){if(m.userData.modified){const old=m.material;(Array.isArray(old)?old:[old]).forEach(x=>x.dispose());m.userData.modified=false;}m.material=m.userData.originalMaterial;}
@@ -128,10 +134,10 @@ function fitBox(box,direction=null,animate=true){
  else{camera.position.copy(pos);controls.target.copy(center);controls.update();animation=null;}
  invalidate(35);
 }
-function full(direction=new THREE.Vector3(0,0,1)){fitBox(wholeBox,direction);$('orient').textContent='VISTA DO CORPO';}
+function full(direction=new THREE.Vector3(0,0,1)){const box=atlasSpace==='body'?wholeBox:boxOf(new Set(A.parts.filter(p=>spaceOf(p)===atlasSpace).map(p=>p.id)));fitBox(box,direction);$('orient').textContent=atlasSpace==='body'?'VISTA DO CORPO':'VISTA DE DETALHE';}
 function categoryText(p){return C[p.system][0];}
 function syncChecks(){for(const c of document.querySelectorAll('[data-system]'))c.checked=active.has(c.dataset.system);}
-async function switchSet(list){active=new Set(list);isolated=null;hidden.clear();ghost=false;selected=null;selectedOpacity=1;syncChecks();$('callout').hidden=true;updateVisibility();emptyInspector();const src=[...new Set(A.parts.filter(p=>active.has(p.system)).map(p=>p.sourceSystem))];for(const s of src)await loadSource(s);full();renderIndex();}
+async function switchSet(list,{context=false,focusSystems=null,hideSupport=false}={}){setSpace('body');setBodyOpacity(context ? .12 : 1);active=new Set(list.filter(s=>C[s]));if(female&&context)active.add('integumentary');isolated=null;hidden.clear();if(hideSupport)for(const p of A.parts)if(A.facts[p.factKey]?.kind==='ligament'&&p.system==='reproductive')hidden.add(p.id);ghost=false;selected=null;selectedOpacity=1;const ticket=++selectionTicket;syncChecks();$('callout').hidden=true;updateVisibility();emptyInspector();const src=[...new Set(A.parts.filter(p=>spaceOf(p)==='body'&&active.has(p.system)).map(p=>p.sourceSystem))];for(const s of src){await loadSource(s);if(ticket!==selectionTicket)return;}if(focusSystems){fitBox(boxOf(new Set(A.parts.filter(p=>spaceOf(p)==='body'&&focusSystems.includes(p.system)&&!hidden.has(p.id)).map(p=>p.id))),new THREE.Vector3(0,0,1));$('orient').textContent='VISTA DO SISTEMA';}else full();renderIndex();}
 function emptyInspector(){$('inspector').innerHTML='<div class="eyebrow">Ficha anatômica</div><h2 style="margin-top:12px">Toque em uma estrutura</h2><p class="infoempty">A parte selecionada será destacada e aproximada. Você também pode selecionar pelo índice.</p><div class="note">Use o botão “Só” ao lado de um sistema para examinar apenas essa camada.</div><button class="primary" id="sample">'+(female?'Explorar o útero':'Explorar um fêmur')+'</button>'; $('sample').onclick=()=>selectPart(female?'VH_F_body_of_uterus':'Femur.l');}
 function field(title,value){return '<div class="field"><h3>'+title+'</h3><p>'+esc(value)+'</p></div>';}
 function profileType(p,f){
@@ -194,7 +200,9 @@ function buildInspector(p){
  if(entry?.parentId&&byId.has(entry.parentId))h+='<h3>Estrutura relacionada na base</h3><button class="result" data-rel="'+esc(entry.parentId)+'">'+esc(byId.get(entry.parentId).name)+'</button>';
  if(kids.length)h+='<h3>Partes relacionadas ('+kids.length+')</h3><div class="related">'+kids.slice(0,30).map(id=>'<button data-rel="'+esc(id)+'">'+esc(byId.get(id)?.name||'Estrutura')+'</button>').join('')+'</div>';
  if(p.reference)h+='<div class="detailsSource"><a href="'+esc(p.reference)+'" target="_blank" rel="noopener">Referência associada ao nome na base original ↗</a><br>A ficha acima é um resumo desta adaptação.</div>';
- h+='<div class="footerNote">'+(female?'Geometria: NIH Human Reference Atlas / Visible Human Female, CC BY 4.0.':'Nome: Z-Anatomy, tradução em português. Geometria: Z-Anatomy / BodyParts3D e fontes creditadas.')+' As fixações e acidentes são descritos em texto; não há marcação 3D dos pontos exatos nesta versão.</div>';
+ if(f.relatedIds?.length)h+='<h3>Estruturas para comparar</h3><div class="related">'+f.relatedIds.filter(id=>byId.has(id)).map(id=>'<button data-rel="'+esc(id)+'">'+esc(byId.get(id).name)+'</button>').join('')+'</div>';
+ if(p.viewNote)h+='<div class="note">'+esc(p.viewNote)+'</div>';
+ h+='<div class="footerNote">'+esc(p.geometryCredit||(female?'Geometria: NIH Human Reference Atlas / Visible Human Female, CC BY 4.0.':'Nome: Z-Anatomy, tradução em português. Geometria: Z-Anatomy / BodyParts3D e fontes creditadas.'))+' As fixações e acidentes são descritos em texto; não há marcação 3D dos pontos exatos nesta versão.</div>';
  $('inspector').innerHTML=h;
  $('isolate').onclick=()=>{isolated=descendants(selected);updateVisibility();fitBox(boxOf(isolated));};
  $('focus').onclick=()=>fitBox(boxOf(descendants(selected)));
@@ -206,19 +214,20 @@ function buildInspector(p){
 }
 async function selectPart(id){
  const p=byId.get(id);if(!p||!ready)return;const ticket=++selectionTicket;try{await loadSource(p.sourceSystem);}catch{return;}if(ticket!==selectionTicket)return;
- selected=id;isolated=null;selectedOpacity=1;active.add(p.system);hidden.delete(id);descendants(id).forEach(k=>hidden.delete(k));syncChecks();updateVisibility();buildInspector(p);fitBox(boxOf(descendants(id)));renderIndex();$('callout').textContent=p.name;$('callout').hidden=false;
+ setSpace(spaceOf(p));if(female&&atlasSpace==='body'&&p.system!=='integumentary')setBodyOpacity(.12);selected=id;isolated=null;selectedOpacity=1;active.add(p.system);hidden.delete(id);descendants(id).forEach(k=>hidden.delete(k));syncChecks();updateVisibility();buildInspector(p);fitBox(boxOf(descendants(id)),new THREE.Vector3(0,0,1));renderIndex();$('callout').textContent=p.name;$('callout').hidden=false;
 }
 function renderIndex(){const q=norm($('search').value.trim()),filter=$('filter').value;const items=sorted.filter(p=>(filter==='all'||p.system===filter)&&(!q||q.split(/\s+/).every(w=>p.search.includes(w))));$('resultCount').textContent=items.length.toLocaleString('pt-BR')+' resultados • exibindo '+Math.min(limit,items.length);$('results').innerHTML=items.slice(0,limit).map(p=>'<button class="result '+(p.id===selected?'selected':'')+'" data-id="'+esc(p.id)+'">'+esc(p.name)+'<small>'+esc(categoryText(p))+'</small></button>').join('')||'<p class="small">Nenhuma estrutura encontrada.</p>';document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>selectPart(b.dataset.id));$('more').hidden=limit>=items.length;}
 for(const [id,[name,color]]of Object.entries(C)){$('systems').insertAdjacentHTML('beforeend','<div class="systemrow"><label><input type="checkbox" data-system="'+id+'" '+(active.has(id)?'checked':'')+'><span class="dot" style="background:'+color+'"></span><span>'+name+' <span class="count">'+A.counts.systems[id]+'</span></span></label><button class="only" data-only="'+id+'" aria-label="Mostrar somente '+name+'">Só</button></div>');$('filter').insertAdjacentHTML('beforeend','<option value="'+id+'">'+name+'</option>');}
-$('systems').querySelectorAll('[data-system]').forEach(input=>input.onchange=async()=>{const sys=input.dataset.system;isolated=null;selected=null;ghost=false;$('callout').hidden=true;emptyInspector();if(input.checked){active.add(sys);for(const src of new Set(A.parts.filter(p=>p.system===sys).map(p=>p.sourceSystem)))try{await loadSource(src);}catch{active.delete(sys);input.checked=false;}}else active.delete(sys);updateVisibility();renderIndex();});
+$('systems').querySelectorAll('[data-system]').forEach(input=>input.onchange=async()=>{setSpace('body');const sys=input.dataset.system;isolated=null;selected=null;ghost=false;$('callout').hidden=true;emptyInspector();if(input.checked){active.add(sys);if(female&&sys!=='integumentary')setBodyOpacity(.12);for(const src of new Set(A.parts.filter(p=>spaceOf(p)==='body'&&p.system===sys).map(p=>p.sourceSystem)))try{await loadSource(src);}catch{active.delete(sys);input.checked=false;}}else active.delete(sys);updateVisibility();full();renderIndex();});
 $('systems').querySelectorAll('[data-only]').forEach(b=>b.onclick=()=>switchSet([b.dataset.only]).catch(()=>{}));
 let debounce;$('search').oninput=()=>{clearTimeout(debounce);debounce=setTimeout(()=>{limit=45;renderIndex();},150);};$('filter').onchange=()=>{limit=45;renderIndex();};$('more').onclick=()=>{limit+=60;renderIndex();};
-document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>switchSet({bones:['skeletal'],muscles:['muscular'],organs:['digestive','respiratory','urinary','endocrine','reproductive'],skin:['integumentary']}[b.dataset.preset]).catch(()=>{}));
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const preset=b.dataset.preset;if(preset==='vulva'||preset==='clitoris'){selectPart(preset==='vulva'?'EDU_F_vulva':'EDU_F_clitoris');return;}const lists={bones:['skeletal'],muscles:['muscular'],organs:['digestive','respiratory','urinary','endocrine','reproductive'],skin:['integumentary'],reproductive:['reproductive']};const options=preset==='reproductive'?{context:female,focusSystems:['reproductive'],hideSupport:female}:preset==='organs'&&female?{context:true,focusSystems:lists.organs}:{};switchSet(lists[preset],options).catch(()=>{});});
+if(female)$('bodyOpacity').oninput=e=>{setBodyOpacity(Number(e.target.value)/100);updateVisibility();};
 $('aboutBtn').onclick=()=>$('about').showModal();$('closeAbout').onclick=()=>$('about').close();$('about').onclick=e=>{if(e.target===$('about'))$('about').close();};
 $('coverageText').textContent=A.counts.parts.toLocaleString('pt-BR')+' estruturas selecionáveis em '+Object.keys(A.counts.systems).length+' sistemas e grupos. '+A.counts.withProfiles+' estruturas estão vinculadas a resumos individuais ou regionais; isso não significa ficha completa. '+A.counts.expandedProfiles+' têm fichas ampliadas. '+A.counts.missingProfiles+' ainda possuem somente contexto geral. Os campos pendentes aparecem como não cadastrados.';
 $('credits').textContent=A.credits;
 $('sample').onclick=()=>selectPart(female?'VH_F_body_of_uterus':'Femur.l');
-$('full').onclick=()=>full();$('restore').onclick=()=>{isolated=null;hidden.clear();selected=null;ghost=false;selectedOpacity=1;selectionTicket++;$('callout').hidden=true;updateVisibility();emptyInspector();full();renderIndex();};
+$('full').onclick=()=>full();$('restore').onclick=()=>{if(female){switchSet(['integumentary']).catch(()=>{});return;}isolated=null;hidden.clear();selected=null;ghost=false;selectedOpacity=1;selectionTicket++;$('callout').hidden=true;updateVisibility();emptyInspector();full();renderIndex();};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('viewport').requestFullscreen();}catch{setStatus('Tela cheia não disponível neste navegador. Use a rotação horizontal do aparelho.',true);}};
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const dirs={front:new THREE.Vector3(0,0,1),back:new THREE.Vector3(0,0,-1),left:new THREE.Vector3(1,0,0),right:new THREE.Vector3(-1,0,0)};fitBox(selected?boxOf(descendants(selected)):wholeBox,dirs[b.dataset.view]);$('orient').textContent={front:'VISTA ANTERIOR',back:'VISTA POSTERIOR',left:'LADO ESQUERDO DO CORPO',right:'LADO DIREITO DO CORPO'}[b.dataset.view];});
 function resize(){if(!renderer)return;const r=$('viewport').getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(r.width,r.height,false);invalidate();}
@@ -241,11 +250,11 @@ async function boot(){
  $('canvas').addEventListener('pointerdown',e=>{pointers.add(e.pointerId);if(pointers.size>1)multiTouch=true;pointer={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId};});
  $('canvas').addEventListener('pointerup',e=>{const start=pointer;pointer=null;const wasMulti=multiTouch;pointers.delete(e.pointerId);if(!pointers.size)multiTouch=false;if(wasMulti||!start||start.id!==e.pointerId||Math.hypot(e.clientX-start.x,e.clientY-start.y)>7||performance.now()-start.t>700||e.button>0)return;
   const r=$('canvas').getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);
-  const hit=ray.intersectObjects(meshes.filter(m=>m.visible),false)[0];if(hit)selectPart(hit.object.userData.owner);
+  const hit=ray.intersectObjects(meshes.filter(m=>m.visible&&(!female||m.userData.owner!=='VH_F_skin'||bodyOpacity>=.95)),false)[0];if(hit)selectPart(hit.object.userData.owner);
  });
  $('canvas').addEventListener('pointercancel',e=>{pointer=null;pointers.delete(e.pointerId);if(!pointers.size)multiTouch=false;});
  $('canvas').addEventListener('keydown',e=>{const offset=camera.position.clone().sub(controls.target),s=new THREE.Spherical().setFromVector3(offset);if(e.key==='ArrowLeft')s.theta+=.12;else if(e.key==='ArrowRight')s.theta-=.12;else if(e.key==='ArrowUp')s.phi-=.12;else if(e.key==='ArrowDown')s.phi+=.12;else if(e.key==='+'||e.key==='=')s.radius*=.88;else if(e.key==='-')s.radius*=1.14;else return;e.preventDefault();animation=null;s.makeSafe();s.radius=THREE.MathUtils.clamp(s.radius,.015,12);camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(s));controls.update();invalidate();});
  $('canvas').addEventListener('webglcontextlost',e=>{e.preventDefault();setStatus('O navegador interrompeu a renderização. Reabra o arquivo e ative menos sistemas ao mesmo tempo.',true);});
- ready=true;renderIndex();await loadSource(female?'reproductive_female':'muscular');if(female){await loadSource('skeletal_female');active.add('skeletal');syncChecks();wholeBox=boxOf(new Set(A.parts.filter(p=>p.system==='skeletal'||p.system==='reproductive').map(p=>p.id)));updateVisibility();}fitBox(wholeBox,new THREE.Vector3(0,0,1),false);setStatus('');const requested=new URLSearchParams(location.search).get('part');if(requested&&byId.has(requested))await selectPart(requested);
+ ready=true;renderIndex();await loadSource(female?'surface_female':'muscular');if(female){wholeBox=boxOf(new Set(['VH_F_skin']));updateVisibility();}fitBox(wholeBox,new THREE.Vector3(0,0,1),false);setStatus('');const requested=new URLSearchParams(location.search).get('part');if(requested&&byId.has(requested))await selectPart(requested);
 }
 renderIndex();boot().catch(e=>{console.error(e);setStatus(e.message||'Não foi possível iniciar o atlas. Recarregue a página e informe a mensagem de erro se persistir.',true);});

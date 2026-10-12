@@ -6,10 +6,20 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const readJSON=async name=>JSON.parse(await fs.readFile(path.join(root,'src',name),'utf8'));
 const male={sex:'male',parts:await readJSON('parts.json'),facts:await readJSON('facts.json'),counts:await readJSON('counts.json'),credits:await fs.readFile(path.join(root,'src/credits.txt'),'utf8')};
 const female=await readJSON('female.json');
+const supplement=await readJSON('female-supplement.json');
+female.parts.push(...supplement.parts);Object.assign(female.facts,supplement.facts);
+female.credits+='\n\n'+supplement.credits;
+female.counts={...female.counts,parts:female.parts.length,withProfiles:female.parts.filter(p=>female.facts[p.factKey]).length,missingProfiles:female.parts.filter(p=>!female.facts[p.factKey]).length,profiles:Object.keys(female.facts).length,expandedProfiles:female.counts.expandedProfiles+Object.keys(supplement.facts).length,version:'4.1'};
+female.counts.systems={};for(const p of female.parts)female.counts.systems[p.system]=(female.counts.systems[p.system]||0)+1;
+for(const p of male.parts){
+ const names={'Glans penis':'Glande do pênis','Testis.l':'Testículo — lado esquerdo','Testis.r':'Testículo — lado direito','Ductus deferens.l':'Ducto deferente — lado esquerdo','Ductus deferens.r':'Ducto deferente — lado direito'};
+ if(names[p.id])p.name=names[p.id];
+}
+for(const p of female.parts){if(p.id==='VH_F_external_cervical_os')p.name='Orifício externo do colo do útero';if(p.id==='VH_F_internal_cervical_os')p.name='Orifício interno do colo do útero';}
 await fs.mkdir(path.join(root,'dist/data'),{recursive:true});
 for(const [sex,name,data] of [['male','index',male],['female','female',female]]){
  const template=await fs.readFile(path.join(root,'src',sex+'.template.html'),'utf8');
- await fs.writeFile(path.join(root,'dist',name+'.html'),template.replace('__PAYLOAD__',JSON.stringify(data).replaceAll('<','\\u003c')));
+ await fs.writeFile(path.join(root,'dist',name+'.html'),template.replace('__PAYLOAD__',JSON.stringify(data).replaceAll('<','\\u003c')).replace('__PART_COUNT__',data.counts.parts.toLocaleString('pt-BR')));
  await fs.writeFile(path.join(root,'dist/data',sex+'.json'),JSON.stringify(data));
 }
 // Draco resolves its defaults with import.meta.url, which must survive bundling.

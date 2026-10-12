@@ -1,0 +1,20 @@
+FEMALE DETAIL MODELS
+
+vulva_female.glb
+Source: We Are Beautiful, model 790518-VSNN-1 (standing, natural surface).
+Original STL: https://upload.wikimedia.org/wikipedia/commons/4/46/We_Are_Beautiful_%E2%80%93_790518-VSNN-1_%E2%80%93_solid.stl
+Source SHA-1: c42ddd047dda362c65dadfd086108c5ee1b118df
+License and attribution: CC0 1.0, We Are Beautiful.
+https://commons.wikimedia.org/wiki/File:We_Are_Beautiful_%E2%80%93_790518-VSNN-1_%E2%80%93_solid.stl
+Changes: STL to GLB, millimeters to meters, centered and rotated for a standalone view; shared vertex normals and Draco compression. No anatomical shape editing.
+
+clitoris_female.glb
+Source: Clitoris project of Odile Fillod / Cite des Sciences et de l'Industrie.
+The original project credits modelers Melissa Richard (v1) and Philippe Cosentino (v2).
+Original project: https://cyberweb.cite-sciences.fr/wiki/doku.php?id=projets%3Aclitoris
+Downloaded copy: https://upload.wikimedia.org/wikipedia/commons/9/9b/Clitoris.stl
+Source SHA-1: 5e2706c6c6665816767ce632de0e218004c33d27
+The original project states CC BY-NC-SA. Its attribution, noncommercial and share-alike conditions are preserved for this adaptation. The Commons copy declares CC0; that conflicting declaration is not relied on here.
+Changes: STL to GLB, millimeters to meters, centered for a standalone view; shared vertex normals and Draco compression. No anatomical shape editing.
+
+These models show educational detail independently. Neither is registered to the NIH female body, and the models do not belong to the same person. Their licenses remain separate from the NIH CC BY 4.0 meshes.

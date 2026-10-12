@@ -1,5 +1,7 @@
 Meshes from the Human Reference Atlas (HRA) 3D Reference Organ Library, HuBMAP Consortium / NIH (CC BY 4.0), derived from the Visible Human Female dataset of the U.S. National Library of Medicine. See NOTICE.
 Origem: https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.5/assets/3d-vh-f-united.glb
 Exportações: Nurkan1/Anatria-3D, somente ativos anatômicos CC BY 4.0. Código da aplicação não utilizado.
+surface_female.glb: extração direta da pele e olhos de contexto do arquivo original NIH, preservando coordenadas e forma. Materiais adaptados e compressão Draco; CC BY 4.0. A superfície cobre cabeça, tronco, braços e pernas. A cobertura dos tecidos internos continua parcial.
+Os modelos independentes de vulva e clitóris são documentados em FEMALE-DETAILS-LICENSE.txt, com suas próprias licenças.
 Resumo e tradução: adaptação em português. As duas bases têm coberturas diferentes; não se trata de comparação entre indivíduos.
 Licença CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

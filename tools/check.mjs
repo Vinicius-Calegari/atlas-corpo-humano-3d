@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 function glbJSON(buffer){assert.equal(buffer.readUInt32LE(0),0x46546c67);assert.equal(buffer.readUInt32LE(8),buffer.length);return JSON.parse(buffer.subarray(20,20+buffer.readUInt32LE(12)).toString());}
-for(const [sex,expected] of [['male',3083],['female',264]]){
+for(const [sex,expected] of [['male',3083],['female',267]]){
  const data=JSON.parse(await fs.readFile(path.join(root,'dist/data',sex+'.json'),'utf8'));
  assert.equal(data.parts.length,expected);assert.equal(new Set(data.parts.map(p=>p.id)).size,expected);
  const files=new Map();for(const p of data.parts){assert(data.facts[p.factKey],p.id+' sem ficha');assert(data.facts[p.factKey].function,p.id+' sem função');assert(p.name&&p.system&&p.sourceSystem);if(!files.has(p.sourceSystem)){const g=glbJSON(await fs.readFile(path.join(root,'dist/models',p.sourceSystem+'.glb')));files.set(p.sourceSystem,new Set(g.nodes.map(n=>n.extras?.za_name||n.extras?.name||n.name)));}assert(files.get(p.sourceSystem).has(p.id),p.id+' não corresponde à malha');}

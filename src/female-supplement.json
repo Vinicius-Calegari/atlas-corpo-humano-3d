@@ -1,0 +1,46 @@
+{
+  "parts": [
+    {
+      "id": "VH_F_skin", "base": "Female body surface", "name": "Corpo feminino — superfície corporal", "latin": "Cutis", "sourceSystem": "surface_female", "system": "integumentary", "translated": true, "factKey": "Female body surface"
+    },
+    {
+      "id": "EDU_F_vulva", "base": "Vulva", "name": "Vulva — genitais externos", "latin": "Vulva", "sourceSystem": "vulva_female", "system": "reproductive", "translated": true, "factKey": "Vulva", "atlasSpace": "vulva",
+      "viewNote": "Vista de detalhe de uma superfície real. Este exemplo mostra uma variação anatômica individual; seus componentes não estão segmentados separadamente. A vista é independente do corpo NIH.",
+      "geometryCredit": "Geometria: We Are Beautiful, modelo 790518-VSNN-1, CC0. Conversão do STL para GLB, mudança de orientação e compressão Draco; forma original preservada."
+    },
+    {
+      "id": "EDU_F_clitoris", "base": "Clitoris and vestibular bulbs", "name": "Clitóris e bulbos vestibulares", "latin": "Clitoris; bulbi vestibuli", "sourceSystem": "clitoris_female", "system": "reproductive", "translated": true, "factKey": "Clitoris and vestibular bulbs", "atlasSpace": "clitoris",
+      "viewNote": "Modelo didático independente: mostra a extensão interna do clitóris e os bulbos vestibulares que o acompanham. O modelo não está registrado espacialmente no corpo NIH.",
+      "geometryCredit": "Geometria: projeto Clitoris de Odile Fillod / Cité des Sciences; modelagem de Mélissa Richard e Philippe Cosentino nas versões do projeto. Arquivo Clitoris.stl, convertido e comprimido para esta adaptação. Preservadas as condições CC BY-NC-SA indicadas na fonte original."
+    }
+  ],
+  "facts": {
+    "Female body surface": {
+      "kind": "region", "profileLevel": "structure", "status": "Superfície corporal feminina real — NIH Human Reference Atlas",
+      "function": "O revestimento cutâneo participa da proteção, sensibilidade e regulação térmica. Esta malha mostra a forma externa do corpo feminino adulto.",
+      "location": "Superfície da cabeça, tronco, membros superiores e membros inferiores.",
+      "relations": "Envolve os tecidos profundos. Use a opacidade do corpo para observar os órgãos internos; epiderme, derme e anexos não estão separados nesta malha.",
+      "relatedIds": ["VH_F_body_of_uterus", "EDU_F_vulva"],
+      "references": [{"title": "NIH Human Reference Atlas — biblioteca 3D", "url": "https://humanatlas.io/3d-reference-library"}]
+    },
+    "Vulva": {
+      "kind": "organ", "profileLevel": "structure", "status": "Resumo da genitália externa; malha de superfície sem segmentação de cada componente",
+      "function": "A genitália externa protege as aberturas uretral e vaginal e participa da sensibilidade genital.",
+      "location": "Região externa do períneo anterior, inferior ao monte do púbis.",
+      "components": "Monte do púbis, lábios maiores e menores, vestíbulo e região visível do clitóris. Forma e tamanho variam entre pessoas; a malha exibe um exemplo individual.",
+      "relations": "O vestíbulo recebe as aberturas uretral e vaginal. A vulva é externa; a vagina é um canal interno.",
+      "relatedIds": ["EDU_F_clitoris", "VH_F_vagina"],
+      "references": [{"title": "OpenStax — genitais externos femininos", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"}, {"title": "We Are Beautiful — modelo e licença CC0", "url": "https://commons.wikimedia.org/wiki/File:We_Are_Beautiful_%E2%80%93_790518-VSNN-1_%E2%80%93_solid.stl"}]
+    },
+    "Clitoris and vestibular bulbs": {
+      "kind": "organ", "profileLevel": "structure", "status": "Modelo didático do clitóris e estruturas eréteis vizinhas",
+      "function": "O clitóris participa da sensibilidade e da resposta sexual. Os bulbos vestibulares são estruturas eréteis vizinhas, distintas dos corpos cavernosos do clitóris.",
+      "location": "A glande situa-se na região anterior da vulva; o corpo e os pilares estendem-se profundamente.",
+      "components": "Glande, corpo e pilares do clitóris, acompanhados pelos dois bulbos vestibulares. O modelo é uma representação didática de conjunto.",
+      "relations": "Os pilares acompanham os ramos isquiopúbicos; os bulbos ficam lateralmente ao vestíbulo e à abertura vaginal.",
+      "relatedIds": ["EDU_F_vulva", "VH_F_vagina"],
+      "references": [{"title": "Universidade de Genebra — modelos educativos do clitóris", "url": "https://www.unige.ch/ssi/ressources/ressources-pedagogiques-ssi/modles-3d/modeles-de-clitoris-et-penis-pour-impression-3d"}, {"title": "Projeto original Clitoris — créditos e licença", "url": "https://cyberweb.cite-sciences.fr/wiki/doku.php?id=projets%3Aclitoris"}]
+    }
+  },
+  "credits": "SUPERFÍCIE CORPORAL FEMININA: NIH Human Reference Atlas / Visible Human Female, ref-organ/united-female v1.5, CC BY 4.0. Extração direta do arquivo original, preservando coordenadas e forma da pele; conversão de materiais para estudo, olhos de contexto e compressão Draco. Origem: https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.5/assets/3d-vh-f-united.glb\nVULVA: We Are Beautiful, modelo 790518-VSNN-1, CC0. STL público no Wikimedia Commons, convertido, orientado e comprimido. Fonte: https://commons.wikimedia.org/wiki/File:We_Are_Beautiful_%E2%80%93_790518-VSNN-1_%E2%80%93_solid.stl\nCLITÓRIS E BULBOS: Projeto Clitoris de Odile Fillod / Cité des Sciences. Modelagem: Mélissa Richard (v1) e Philippe Cosentino (v2). Cópia Clitoris.stl do Wikimedia Commons. A cópia declara CC0, mas esta adaptação preserva as condições CC BY-NC-SA informadas no projeto original, sem adotar a declaração de CC0 da cópia. Fonte original: https://cyberweb.cite-sciences.fr/wiki/doku.php?id=projets%3Aclitoris\nOs dois modelos de detalhe são independentes do corpo NIH. Não representam segmentos registrados do mesmo indivíduo."
+}
