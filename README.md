@@ -24,7 +24,7 @@ python -m http.server 8000 --directory dist
 ```
 
 Acesse `/`, `/female.html`, `/study.html` e `/bone-repair.html`.
-É necessário WebGL. No iPhone, abra o link diretamente no Safari.
+É necessário um navegador com WebGL e aceleração gráfica habilitada.
 Os modelos e o decodificador Draco são servidos localmente. As fichas são a mesma fonte de dados do atlas e da página de estudo.
 
 ## Compilar e verificar
@@ -37,7 +37,7 @@ npm test
 ```
 
 `check` confere IDs, associação ficha-malha, inventário e campos das fichas novas.
-Os testes de estudo verificam seleção de sistemas, virada de cartões, revisão, quatro alternativas, resultado e troca de base em DOM simulado. Não substituem teste visual/WebGL em dispositivos reais.
+O teste de inicialização executa o bundle publicado nas bases masculina e feminina, tanto na raiz quanto em um subdiretório, até a criação do contexto WebGL. Ele detecta erros nos endereços do carregador Draco e verifica a mensagem específica quando não há WebGL. Os testes de estudo verificam seleção de sistemas, virada de cartões, revisão, quatro alternativas, resultado e troca de base em DOM simulado. Esses testes não substituem a verificação visual em dispositivos reais.
 
 `src/*.json` contém os dados; `src/viewer.js` contém o visualizador; `src/study.js` contém o estudo ativo. `tools/build.mjs` produz os HTMLs e bundle. Os scripts Python em `tools/` preservam as tabelas autorais das fichas adicionadas. As geometrias e o Draco ficam em `dist/`.
 
@@ -53,7 +53,7 @@ Os resumos adicionais são material didático autoral, sem revisão profissional
 
 ## Validação desta atualização
 
-3.083 associações masculinas e 264 femininas conferidas contra os nomes presentes nos GLBs. Nenhuma estrutura do inventário ficou sem ficha vinculada. Os testes de interação do estudo passaram. Teste visual/WebGL em navegador e iPhone não realizado nesta etapa.
+3.083 associações masculinas e 264 femininas conferidas contra os nomes presentes nos GLBs. Nenhuma estrutura do inventário ficou sem ficha vinculada. Os testes de inicialização e de interação do estudo passaram. Os testes automatizados não simulam a renderização WebGL ou o iPhone.
 
 ## Hospedagem no GitHub Pages
 
@@ -67,4 +67,6 @@ Em repositórios privados, a disponibilidade do Pages depende do plano GitHub. N
 
 `Dockerfile`, `Caddyfile` e `railway.json` publicam os arquivos prontos de `dist/` com Caddy. O servidor escuta a porta fornecida pelo Railway e oferece `/health` para a verificação de disponibilidade. O domínio HTTPS é gerenciado pelo Railway.
 
-O serviço deve usar o repositório `Vinicius-Calegari/atlas-corpo-humano-3d`, branch `main`. Não precisa de banco de dados ou volume. Execute `npm run build` e as verificações antes de enviar mudanças em `src/`, para atualizar o conteúdo servido de `dist/`.
+Endereço público: https://atlas-corpo-humano-3d-production.up.railway.app/
+
+O código está no repositório `Vinicius-Calegari/atlas-corpo-humano-3d`, branch `main`. A publicação atual utiliza envio direto pelo Railway CLI; a atualização automática pelo GitHub depende de autorizar esse repositório no Railway. Não precisa de banco de dados ou volume. Execute `npm run build` e as verificações antes de enviar mudanças em `src/`, para atualizar o conteúdo servido de `dist/`.

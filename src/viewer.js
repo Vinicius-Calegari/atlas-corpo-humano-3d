@@ -83,7 +83,7 @@ async function loadSource(sys){
  if(roots.has(sys))return roots.get(sys);if(pending.has(sys))return pending.get(sys);
  const task=(async()=>{
   setStatus('Carregando anatomia: '+(sys==='regional'?'superfície corporal':C[sys]?.[0]||'órgãos internos')+'…');
-  let decodeTimer;let gltf;try{gltf=await Promise.race([loader.loadAsync(new URL('models/'+sys+'.glb', document.baseURI).href),new Promise((_,reject)=>{decodeTimer=setTimeout(()=>reject(new Error('O navegador não concluiu a abertura do modelo 3D. A prévia pode bloquear o decodificador. Abra este link diretamente no Safari ou outro navegador.')),45000);})]);}finally{clearTimeout(decodeTimer);}
+  let decodeTimer;let gltf;try{gltf=await Promise.race([loader.loadAsync(new URL('models/'+sys+'.glb', document.baseURI).href),new Promise((_,reject)=>{decodeTimer=setTimeout(()=>reject(new Error('O carregamento do modelo 3D excedeu o tempo limite. Verifique a conexão e recarregue a página.')),45000);})]);}finally{clearTimeout(decodeTimer);}
   const root=gltf.scene;root.updateMatrixWorld(true);const nodes=[];
   root.traverse(n=>{const id=n.userData.za_name||n.userData.name||n.name;if(byId.has(id)){n.userData.partId=id;nodes.push(n);}});
   for(const n of nodes){let par=n.parent,parentId=null;while(par){if(par.userData.partId){parentId=par.userData.partId;break;}par=par.parent;}structures.set(n.userData.partId,{node:n,parentId,children:[],meshes:[]});}
@@ -97,7 +97,7 @@ async function loadSource(sys){
   });
   for(let i=0;i<own.length;i++){const m=own[i];if(m.geometry&&!m.geometry.boundsTree)m.geometry.computeBoundsTree({maxLeafSize:12});if(i%40===0)await yieldFrame();}
   scene.add(root);roots.set(sys,root);root.updateMatrixWorld(true);updateVisibility();invalidate();setStatus('');return root;
- })().catch(e=>{console.error(e);setStatus(e.message||'Falha ao abrir este conjunto. Abra este link diretamente no Safari ou outro navegador.',true);throw e;}).finally(()=>pending.delete(sys));
+ })().catch(e=>{console.error(e);setStatus(e.message||'Não foi possível carregar este modelo 3D. Verifique a conexão e tente novamente.',true);throw e;}).finally(()=>pending.delete(sys));
  pending.set(sys,task);return task;
 }
 function descendants(id){const out=new Set();function walk(k){if(out.has(k))return;out.add(k);structures.get(k)?.children.forEach(walk);}walk(id);return out;}
@@ -229,7 +229,7 @@ function tick(t){requestAnimationFrame(tick);if(!renderer)return;
 }
 function updateCallout(){if(!selected||$('callout').hidden)return;const b=boxOf(descendants(selected));if(b.isEmpty())return;const v=b.getCenter(new THREE.Vector3()).project(camera);const r=$('viewport').getBoundingClientRect();$('callout').style.left=THREE.MathUtils.clamp((v.x+1)*r.width/2,110,r.width-110)+'px';$('callout').style.top=THREE.MathUtils.clamp((1-v.y)*r.height/2-22,90,r.height-55)+'px';$('callout').style.visibility=Math.abs(v.x)>1.3||Math.abs(v.y)>1.3||v.z>1?'hidden':'visible';}
 async function boot(){
- try{renderer=new THREE.WebGLRenderer({canvas:$('canvas'),antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){setStatus('',true);const div=document.createElement('div');div.className='screenError';div.textContent='O navegador não conseguiu iniciar o 3D. Abra este arquivo no Chrome, Edge ou Firefox de um computador com aceleração gráfica habilitada. Pré-visualizadores de arquivos podem não executar o atlas.';$('viewport').append(div);return;}
+ try{renderer=new THREE.WebGLRenderer({canvas:$('canvas'),antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){setStatus('',true);const div=document.createElement('div');div.className='screenError';div.textContent='Não foi possível criar o contexto WebGL necessário para o 3D. Ative a aceleração gráfica nas configurações do navegador e reinicie-o.';$('viewport').append(div);return;}
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(40,1,.001,50);camera.position.set(0,.9,3);controls=new OrbitControls(camera,$('canvas'));controls.enableDamping=true;controls.dampingFactor=.09;controls.minDistance=.015;controls.maxDistance=12;controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};controls.target.set(0,.88,0);
  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
  renderer.shadowMap.enabled=!matchMedia('(pointer: coarse)').matches;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -248,4 +248,4 @@ async function boot(){
  $('canvas').addEventListener('webglcontextlost',e=>{e.preventDefault();setStatus('O navegador interrompeu a renderização. Reabra o arquivo e ative menos sistemas ao mesmo tempo.',true);});
  ready=true;renderIndex();await loadSource(female?'reproductive_female':'muscular');if(female){await loadSource('skeletal_female');active.add('skeletal');syncChecks();wholeBox=boxOf(new Set(A.parts.filter(p=>p.system==='skeletal'||p.system==='reproductive').map(p=>p.id)));updateVisibility();}fitBox(wholeBox,new THREE.Vector3(0,0,1),false);setStatus('');const requested=new URLSearchParams(location.search).get('part');if(requested&&byId.has(requested))await selectPart(requested);
 }
-renderIndex();boot().catch(e=>{console.error(e);setStatus(e.message||'Não foi possível iniciar o atlas. Abra em um navegador de computador com WebGL.',true);});
+renderIndex();boot().catch(e=>{console.error(e);setStatus(e.message||'Não foi possível iniciar o atlas. Recarregue a página e informe a mensagem de erro se persistir.',true);});
