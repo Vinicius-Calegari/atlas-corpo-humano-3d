@@ -124,3 +124,9 @@ Referências primárias e didáticas: NIH/MedlinePlus Genetics, NHGRI, tabela 1 
 `tools/make-genetics-content.py` mantém o banco autoral e gera `src/genetics.json`. O build gera a página, o bundle independente e os dados compartilhados com o teste. `src/study.template.html` e `src/bone-repair.template.html` passaram a ser as fontes dessas páginas, para o build preservar a navegação atualizada.
 
 `tools/test-genetics.mjs` verifica tradução do fragmento e das variantes, todos os cruzamentos parentais disponíveis, números de cromossomos, finitude das coordenadas, seleção de componentes e controles das oito cenas usando o bundle publicado. `tools/test-study.mjs` verifica as três bases, explicações específicas de erros, revisão, filtros e links por tema em URLs de projeto.
+
+Verificação visual da versão publicada (13/10/2026):
+
+![Área de genética publicada](docs/genetics-preview.jpg)
+
+![Explicação das alternativas no teste de genética](docs/genetics-quiz.jpg)
