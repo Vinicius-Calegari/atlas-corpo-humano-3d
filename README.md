@@ -9,7 +9,7 @@ Atlas estático com duas bases anatômicas independentes, fichas em português, 
 - A base feminina abre com o corpo inteiro. Os atalhos “Genitais internos”, “Genitais externos” e “Clitóris” revelam os modelos; a opacidade da pele permite observar os órgãos. Os genitais masculinos também têm um atalho próprio.
 - As 820 estruturas anteriormente sem ficha receberam resumos específicos. Todas as estruturas das duas bases estão agora vinculadas a uma ficha.
 - Origem, inserção, ação e inervação nos músculos; campos próprios para vasos, nervos, linfonodos, ligamentos, órgãos e ossos.
-- Acidentes ósseos descritos nas fichas. Eles não são segmentados ou marcados individualmente nas malhas.
+- Acidentes ósseos descritos nas fichas e 1.092 pontos clicáveis em 241 estruturas ósseas das duas bases. Tocar no marcador mostra o nome em português.
 - Página sobre calos ósseos, diferenciando tecido reparador e acidentes anatômicos, com fases interativas de consolidação.
 - Seleção de sistemas para flashcards e testes com quatro alternativas, explicação, acesso ao modelo 3D e revisão dos erros.
 - Genética para Fisioterapia: oito temas interativos, 48 flashcards e 32 questões, com filtros por tema e explicações específicas da alternativa marcada e da correta.
@@ -169,3 +169,17 @@ Verificação visual da Bioquímica publicada:
 Controle contínuo de pH publicado (4.5.1): teclado e arraste conferidos. O exemplo abaixo foi ajustado por arraste para pH 8,9; ocupação de H+ no sítio ativo, barra de atividade e velocidade mudam junto com o controle.
 
 ![Simulador de pH na enzima hipotética](docs/biochemistry-ph-preview.jpg)
+
+## Pontos dos acidentes anatômicos (4.6)
+
+O visualizador existente apresenta 959 marcadores nos 208 ossos nomeados da base masculina e 133 marcadores em 33 partes ósseas externas da base feminina. O catálogo abrange crânio, ossículos da audição, coluna, costelas, esterno, cintura escapular, pelve, membros, mãos e pés conforme as estruturas presentes em cada base.
+
+Selecione um osso pela busca ou pelo modelo e toque nos pontos amarelos para mostrar o nome. **Ver os pontos no osso isolado** revela a peça sem as outras estruturas. O seletor de acidentes também escolhe um ponto e orienta a câmera para sua face. Gire e aproxime o modelo para examinar os detalhes; **Pontos anatômicos** mostra ou oculta os marcadores. Os botões podem ser operados pelo teclado e têm nomes acessíveis.
+
+`src/anatomical-landmarks.json` guarda nomes, posições e orientações. As posições foram calibradas nas malhas de origem com todas as primitivas e transformações em coordenadas do corpo. A base feminina usa coordenadas próprias; ossos espelhados da base masculina refletem suas posições. Metacarpos, metatarsos e falanges usam o eixo longitudinal de cada malha, com a orientação conferida contra o osso vizinho proximal. Pontos de superfície ficam ancorados nos triângulos reais; centros de aberturas permanecem dentro da abertura. A projeção acompanha a câmera, esconde pontos atrás do próprio osso e usa pequenas linhas quando precisa separar marcadores próximos na tela.
+
+O catálogo identifica regiões macroscópicas reconhecíveis, sem delimitar áreas completas de fixação. Detalhes sem definição suficiente na geometria foram omitidos. As seis malhas femininas de tecido esponjoso interno não repetem os acidentes da superfície compacta. C1 não recebe corpo nem processo espinhoso; costelas 11 e 12 não recebem colo ou tubérculo; a falange distal apresenta tuberosidade em vez de cabeça. A vértebra L6 presente na fonte feminina é mantida como identificada nessa fonte.
+
+As fontes de nomenclatura e anatomia estão no catálogo: FIPAT/Terminologia Anatomica, OpenStax e tabelas de ossos da UAMS. `src/anatomical-landmarks.js` implementa a ancoragem e a camada de interação; os dados são incluídos no bundle do visualizador.
+
+`tools/test-landmarks.mjs` decodifica as malhas publicadas e verifica cobertura, coordenadas, ancoragem na superfície, espelhamento, orientação de 76 ossos das mãos e dos pés, projeção, profundidade, rotação, clique, nomes, ocultação e acessibilidade. O teste de inicialização confere o controle nas duas bases e em subdiretórios. O navegador remoto disponível não oferece WebGL; estes testes verificam geometria, câmera e DOM, sem simular uma renderização por GPU.

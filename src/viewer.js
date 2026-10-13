@@ -5,6 +5,7 @@ import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader.js';
 import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
 import {createAnatomySearch} from './anatomy-search.js';
 import {createSearchSuggestions} from './search-suggestions.js';
+import {AnatomicalLandmarkLayer,landmarkViewDirection} from './anatomical-landmarks.js';
 
 window.__atlasBootStarted=true;clearTimeout(window.__atlasStartupTimer);
 const A=JSON.parse(document.getElementById('payload').textContent);
@@ -31,6 +32,11 @@ function refineMaterial(material,system){
  refinedMaterials.set(key,mat);return mat;
 }
 let scene,camera,renderer,controls,needRender=true,settle=0;
+const landmarkLayer=new AnatomicalLandmarkLayer($('viewport'),anchor=>{
+ const chooser=$('landmarkChooser');if(chooser)chooser.value=anchor?.id||'';
+ if(anchor)$('callout').hidden=true;
+ invalidate();
+});
 const ray=new THREE.Raycaster();ray.firstHitOnly=true;
 let wholeBox=new THREE.Box3(new THREE.Vector3(-.48,0,-.18),new THREE.Vector3(.48,1.76,.22));
 const contexts={
@@ -121,6 +127,7 @@ function updateVisibility(){
    (Array.isArray(m.material)?m.material:[m.material]).forEach((mat,i)=>{const base=Array.isArray(m.userData.originalMaterial)?m.userData.originalMaterial[i]:m.userData.originalMaterial;mat.opacity=opacity*(base.opacity??1);mat.transparent=mat.opacity<1||base.transparent;mat.depthWrite=mat.opacity>.8;if(isSelected&&mat.emissive){mat.emissive.setHex(0x527b37);mat.emissiveIntensity=.65;}else if(mat.emissive){mat.emissive.copy(base.emissive);mat.emissiveIntensity=base.emissiveIntensity??1;}mat.needsUpdate=true;});
   }
  }
+ if(!selected&&landmarkLayer.anchors.length)landmarkLayer.setPart(null,[]);
  invalidate();
 }
 function boxOf(ids){const box=new THREE.Box3();for(const id of ids)for(const m of structures.get(id)?.meshes||[]){m.updateWorldMatrix(true,false);if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();box.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld));}return box;}
@@ -128,9 +135,10 @@ function fitBox(box,direction=null,animate=true){
  if(box.isEmpty())return;
  const center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),dir=direction?direction.clone():camera.position.clone().sub(controls.target).normalize();
  if(dir.length()<.1)dir.set(0,0,1);dir.normalize();
- const maxSize=Math.max(size.x/Math.max(camera.aspect,.2),size.y,size.z,.035),distance=maxSize/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)))*1.35+size.z*.3;
+ const minimum=landmarkLayer.anchors.length ? .0035 : .035;
+ const maxSize=Math.max(size.x/Math.max(camera.aspect,.2),size.y,size.z,minimum),distance=maxSize/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)))*1.35+size.z*.3;
  const pos=center.clone().addScaledVector(dir,distance);
- camera.near=Math.max(.001,Math.min(.01,distance/100));camera.updateProjectionMatrix();
+ camera.near=Math.max(.00005,Math.min(.01,distance/100));controls.minDistance=landmarkLayer.anchors.length?Math.min(.015,Math.max(.0015,maxSize*.03)):.015;camera.updateProjectionMatrix();
  if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){animation={start:performance.now(),from:camera.position.clone(),to:pos,targetFrom:controls.target.clone(),targetTo:center};}
  else{camera.position.copy(pos);controls.target.copy(center);controls.update();animation=null;}
  invalidate(35);
@@ -189,8 +197,10 @@ function attachmentLinks(p,f){
 }
 function buildInspector(p){
  const f=factsFor(p),entry=structures.get(p.id),kids=entry?.children||[];
+ const points=landmarkLayer.setPart(p,entry?.meshes||[]);
  let h='<div class="eyebrow">'+esc(categoryText(p))+'</div><h2 class="partTitle">'+esc(p.name)+'</h2><p class="latin">'+esc(p.latin||'Nome latino não informado na fonte')+'</p><div class="actions"><button class="primary" id="isolate">Isolar</button><button id="focus">Aproximar</button><button id="hidePart">Ocultar</button><button id="hear">Ouvir explicação</button></div><label class="opacitylabel" for="opacity"><span>Opacidade da seleção</span><span id="opacityValue">'+Math.round(selectedOpacity*100)+'%</span></label><input id="opacity" type="range" min="8" max="100" value="'+Math.round(selectedOpacity*100)+'"><label class="contextcheck"><input id="ghost" type="checkbox" '+(ghost?'checked':'')+'> Tornar as outras peças transparentes</label><div class="note '+(f.specific?'':'warning')+'">'+esc(f.status)+'</div>';
  h+=field(f.specific?'Função / ação':'Contexto geral do sistema',f.function);
+ if(points.length)h+='<section class="landmarkPanel"><label for="landmarkChooser">'+points.length+' acidentes anatômicos com pontos 3D</label><select id="landmarkChooser" class="landmarkSelect"><option value="">Toque em um ponto ou escolha aqui</option>'+points.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.name)+'</option>').join('')+'</select><button id="showLandmarks" class="primary">Ver os pontos no osso isolado</button><p>Os marcadores acompanham o osso ao girar e aproximar. Os pontos da face oposta aparecem ao virar o modelo.</p></section>';
  const type=profileType(p,f), schema=profileSchema(type);
  h+='<div class="note">'+esc(typeExplanation(type))+'</div>';
  for(const [key,title] of schema)h+=field(title,f[key]||'Ainda não cadastrado nesta ficha.');
@@ -203,10 +213,12 @@ function buildInspector(p){
  if(p.reference)h+='<div class="detailsSource"><a href="'+esc(p.reference)+'" target="_blank" rel="noopener">Referência associada ao nome na base original ↗</a><br>A ficha acima é um resumo desta adaptação.</div>';
  if(f.relatedIds?.length)h+='<h3>Estruturas para comparar</h3><div class="related">'+f.relatedIds.filter(id=>byId.has(id)).map(id=>'<button data-rel="'+esc(id)+'">'+esc(byId.get(id).name)+'</button>').join('')+'</div>';
  if(p.viewNote)h+='<div class="note">'+esc(p.viewNote)+'</div>';
- h+='<div class="footerNote">'+esc(p.geometryCredit||(female?'Geometria: NIH Human Reference Atlas / Visible Human Female, CC BY 4.0.':'Nome: Z-Anatomy, tradução em português. Geometria: Z-Anatomy / BodyParts3D e fontes creditadas.'))+' As fixações e acidentes são descritos em texto; não há marcação 3D dos pontos exatos nesta versão.</div>';
+ h+='<div class="footerNote">'+esc(p.geometryCredit||(female?'Geometria: NIH Human Reference Atlas / Visible Human Female, CC BY 4.0.':'Nome: Z-Anatomy, tradução em português. Geometria: Z-Anatomy / BodyParts3D e fontes creditadas.'))+' '+(points.length?'Marcadores indicam regiões dos acidentes reconhecíveis na malha de referência; não delimitam toda a área de fixação muscular.':'As fixações são descritas em texto; esta estrutura não possui pontos anatômicos cadastrados.')+'</div>';
  $('inspector').innerHTML=h;
  $('isolate').onclick=()=>{isolated=descendants(selected);updateVisibility();fitBox(boxOf(isolated));};
  $('focus').onclick=()=>fitBox(boxOf(descendants(selected)));
+ if($('showLandmarks'))$('showLandmarks').onclick=()=>{isolated=descendants(selected);selectedOpacity=1;landmarkLayer.setEnabled(true);$('landmarkToggle').setAttribute('aria-pressed','true');updateVisibility();fitBox(boxOf(isolated));};
+ if($('landmarkChooser'))$('landmarkChooser').onchange=e=>{const anchor=points.find(a=>a.id===e.target.value);landmarkLayer.setEnabled(true);$('landmarkToggle').setAttribute('aria-pressed','true');landmarkLayer.select(anchor?.id||null);if(anchor){isolated=descendants(selected);selectedOpacity=1;updateVisibility();fitBox(boxOf(isolated),landmarkViewDirection(p,anchor));}};
  $('hidePart').onclick=()=>{descendants(selected).forEach(id=>hidden.add(id));selected=null;isolated=null;ghost=false;$('callout').hidden=true;updateVisibility();emptyInspector();};
  $('opacity').oninput=e=>{selectedOpacity=Number(e.target.value)/100;$('opacityValue').textContent=e.target.value+'%';updateVisibility();};
  $('ghost').onchange=e=>{ghost=e.target.checked;updateVisibility();};
@@ -230,13 +242,14 @@ $('coverageText').textContent=A.counts.parts.toLocaleString('pt-BR')+' estrutura
 $('credits').textContent=A.credits;
 $('sample').onclick=()=>selectPart(female?'VH_F_body_of_uterus':'Femur.l');
 $('full').onclick=()=>full();$('restore').onclick=()=>{if(female){switchSet(['integumentary']).catch(()=>{});return;}isolated=null;hidden.clear();selected=null;ghost=false;selectedOpacity=1;selectionTicket++;$('callout').hidden=true;updateVisibility();emptyInspector();full();renderIndex();};
+$('landmarkToggle').onclick=()=>{const enabled=$('landmarkToggle').getAttribute('aria-pressed')!=='true';landmarkLayer.setEnabled(enabled);$('landmarkToggle').setAttribute('aria-pressed',String(enabled));invalidate();};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('viewport').requestFullscreen();}catch{setStatus('Tela cheia não disponível neste navegador. Use a rotação horizontal do aparelho.',true);}};
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const dirs={front:new THREE.Vector3(0,0,1),back:new THREE.Vector3(0,0,-1),left:new THREE.Vector3(1,0,0),right:new THREE.Vector3(-1,0,0)};fitBox(selected?boxOf(descendants(selected)):wholeBox,dirs[b.dataset.view]);$('orient').textContent={front:'VISTA ANTERIOR',back:'VISTA POSTERIOR',left:'LADO ESQUERDO DO CORPO',right:'LADO DIREITO DO CORPO'}[b.dataset.view];});
 function resize(){if(!renderer)return;const r=$('viewport').getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(r.width,r.height,false);invalidate();}
 function tick(t){requestAnimationFrame(tick);if(!renderer)return;
  if(animation){const k=Math.min(1,(t-animation.start)/350),smooth=k*k*(3-2*k);camera.position.lerpVectors(animation.from,animation.to,smooth);controls.target.lerpVectors(animation.targetFrom,animation.targetTo,smooth);needRender=true;if(k===1)animation=null;}
  if(controls.update())invalidate(3);
- if(needRender||settle>0){renderer.render(scene,camera);needRender=false;settle=Math.max(0,settle-1);updateCallout();}
+ if(needRender||settle>0){renderer.render(scene,camera);needRender=false;settle=Math.max(0,settle-1);updateCallout();landmarkLayer.update(camera);}
 }
 function updateCallout(){if(!selected||$('callout').hidden)return;const b=boxOf(descendants(selected));if(b.isEmpty())return;const v=b.getCenter(new THREE.Vector3()).project(camera);const r=$('viewport').getBoundingClientRect();$('callout').style.left=THREE.MathUtils.clamp((v.x+1)*r.width/2,110,r.width-110)+'px';$('callout').style.top=THREE.MathUtils.clamp((1-v.y)*r.height/2-22,90,r.height-55)+'px';$('callout').style.visibility=Math.abs(v.x)>1.3||Math.abs(v.y)>1.3||v.z>1?'hidden':'visible';}
 async function boot(){
@@ -255,7 +268,7 @@ async function boot(){
   const hit=ray.intersectObjects(meshes.filter(m=>m.visible&&(!female||m.userData.owner!=='VH_F_skin'||bodyOpacity>=.95)),false)[0];if(hit)selectPart(hit.object.userData.owner);
  });
  $('canvas').addEventListener('pointercancel',e=>{pointer=null;pointers.delete(e.pointerId);if(!pointers.size)multiTouch=false;});
- $('canvas').addEventListener('keydown',e=>{const offset=camera.position.clone().sub(controls.target),s=new THREE.Spherical().setFromVector3(offset);if(e.key==='ArrowLeft')s.theta+=.12;else if(e.key==='ArrowRight')s.theta-=.12;else if(e.key==='ArrowUp')s.phi-=.12;else if(e.key==='ArrowDown')s.phi+=.12;else if(e.key==='+'||e.key==='=')s.radius*=.88;else if(e.key==='-')s.radius*=1.14;else return;e.preventDefault();animation=null;s.makeSafe();s.radius=THREE.MathUtils.clamp(s.radius,.015,12);camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(s));controls.update();invalidate();});
+ $('canvas').addEventListener('keydown',e=>{const offset=camera.position.clone().sub(controls.target),s=new THREE.Spherical().setFromVector3(offset);if(e.key==='ArrowLeft')s.theta+=.12;else if(e.key==='ArrowRight')s.theta-=.12;else if(e.key==='ArrowUp')s.phi-=.12;else if(e.key==='ArrowDown')s.phi+=.12;else if(e.key==='+'||e.key==='=')s.radius*=.88;else if(e.key==='-')s.radius*=1.14;else return;e.preventDefault();animation=null;s.makeSafe();s.radius=THREE.MathUtils.clamp(s.radius,controls.minDistance,12);camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(s));controls.update();invalidate();});
  $('canvas').addEventListener('webglcontextlost',e=>{e.preventDefault();setStatus('O navegador interrompeu a renderização. Reabra o arquivo e ative menos sistemas ao mesmo tempo.',true);});
  const bootTicket=selectionTicket;ready=true;renderIndex();await loadSource(female?'surface_female':'muscular');if(female){wholeBox=boxOf(new Set(['VH_F_skin']));updateVisibility();}if(bootTicket===selectionTicket){fitBox(wholeBox,new THREE.Vector3(0,0,1),false);setStatus('');const requested=new URLSearchParams(location.search).get('part');if(requested&&byId.has(requested))await selectPart(requested);}
 }

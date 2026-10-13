@@ -36,6 +36,11 @@ for(const prefix of ['/', '/atlas-corpo-humano-3d/']){
    assert(dom.window.document.querySelectorAll('[data-system]').length>0);
    assert(dom.window.document.querySelector('#viewport .screenError'),'Missing WebGL must show its specific fallback.');
    assert(!dom.window.document.getElementById('status').textContent.includes('Invalid URL'));
+   const landmarkToggle=dom.window.document.getElementById('landmarkToggle'),landmarkLayer=dom.window.document.querySelector('#viewport .landmarkLayer');
+   assert(landmarkToggle&&landmarkLayer,'Both shipped bases must contain the anatomical marker controls.');
+   assert.equal(landmarkToggle.getAttribute('aria-pressed'),'true');landmarkToggle.click();
+   assert.equal(landmarkToggle.getAttribute('aria-pressed'),'false');assert(landmarkLayer.hidden);assert.equal(dom.window.getComputedStyle(landmarkLayer).display,'none');
+   landmarkToggle.click();assert.equal(landmarkToggle.getAttribute('aria-pressed'),'true');assert(!landmarkLayer.hidden);
    const input=dom.window.document.getElementById('search');
    input.focus();input.value=page==='index.html'?'femr':'utreo';
    input.dispatchEvent(new dom.window.Event('input',{bubbles:true}));
