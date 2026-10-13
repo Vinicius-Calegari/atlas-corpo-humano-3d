@@ -1,6 +1,6 @@
 # Atlas do corpo humano 3D — português
 
-Atlas estático com duas bases anatômicas independentes, fichas em português, genética em 3D e estudo ativo. Anatomia usa WebGL; genética usa geometria tridimensional com projeção em Canvas, sem exigir WebGL.
+Atlas estático com duas bases anatômicas independentes, fichas em português, genética e bioquímica em 3D e estudo ativo. Anatomia usa WebGL; genética e bioquímica usam geometria tridimensional com projeção em Canvas, sem exigir WebGL.
 
 ## Esta atualização
 
@@ -25,8 +25,8 @@ Sirva `dist/` por HTTP(S), por exemplo:
 python -m http.server 8000 --directory dist
 ```
 
-Acesse `/`, `/female.html`, `/genetics.html`, `/study.html` e `/bone-repair.html`.
-O visualizador anatômico requer WebGL e aceleração gráfica. A área de genética usa Canvas e continua disponível em navegadores sem WebGL.
+Acesse `/`, `/female.html`, `/genetics.html`, `/biochemistry.html`, `/study.html` e `/bone-repair.html`.
+O visualizador anatômico requer WebGL e aceleração gráfica. As áreas de genética e bioquímica usam Canvas e continua disponível em navegadores sem WebGL.
 Os modelos e o decodificador Draco são servidos localmente. As fichas são a mesma fonte de dados do atlas e da página de estudo.
 
 ## Compilar e verificar
@@ -88,7 +88,7 @@ As bases masculina e feminina aceitam fragmentos, acentos opcionais, erros de di
 
 O campo mostra até seis sugestões enquanto a pessoa digita. As setas selecionam uma sugestão, Enter abre a estrutura e Escape fecha a lista. O índice continua mostrando os demais resultados, com paginação. `src/anatomy-search.js` contém a classificação e `src/search-suggestions.js` implementa o combobox acessível. `tools/test-search.mjs` testa o inventário real, transposições, filtros, nomes alternativos e seleção; o teste do bundle verifica a interface nas duas bases e em URLs de projeto.
 
-Para atualizar uma imagem existente pelo conector Railway, execute `tools/prepare-railway-patch.py` com o caminho do JSON temporário. O pacote cumulativo contém `index.html`, `female.html`, `viewer.js`, `study.html`, `study.js`, `bone-repair.html`, `genetics.html`, `genetics.js` e `data/genetics.json`, comprimidos, divididos em variáveis `ATLAS_STATIC_PATCH_XX` e conferidos por SHA-256 na inicialização. `ATLAS_BRAND_BOOTSTRAP_B64` leva o script atualizado. Defina as variáveis apenas no serviço do atlas e deixe a atualização de variáveis iniciar o novo deployment; redeploy de um deployment antigo reutiliza sua configuração anterior. Imagens reconstruídas têm um marcador de build e usam seus próprios arquivos, sem aplicar esse pacote de uma imagem anterior.
+Para atualizar uma imagem existente pelo conector Railway, execute `tools/prepare-railway-patch.py` com o caminho do JSON temporário. O pacote cumulativo contém `index.html`, `female.html`, `viewer.js`, `study.html`, `study.js`, `bone-repair.html`, `genetics.html`, `genetics.js`, `data/genetics.json`, `biochemistry.html`, `biochemistry.js` e `data/biochemistry.json`, comprimidos, divididos em variáveis `ATLAS_STATIC_PATCH_XX` e conferidos por SHA-256 na inicialização. `ATLAS_BRAND_BOOTSTRAP_B64` leva o script atualizado. Defina as variáveis apenas no serviço do atlas e deixe a atualização de variáveis iniciar o novo deployment; redeploy de um deployment antigo reutiliza sua configuração anterior. Imagens reconstruídas têm um marcador de build e usam seus próprios arquivos, sem aplicar esse pacote de uma imagem anterior.
 
 ## Explicação das questões (4.3)
 
@@ -130,3 +130,32 @@ Verificação visual da versão publicada (13/10/2026):
 ![Área de genética publicada](docs/genetics-preview.jpg)
 
 ![Explicação das alternativas no teste de genética](docs/genetics-quiz.jpg)
+
+## Bioquímica para Fisioterapia (4.5)
+
+A página `biochemistry.html` acrescenta 12 temas de estudo com modelos 3D esquemáticos, seleção de estruturas, etapas e controles próprios. O escopo segue a lista fornecida; os links da ementa e do vídeo tiveram acesso indisponível e os resumos comerciais estavam parcialmente acessíveis. O conteúdo não afirma reproduzir integralmente uma disciplina específica.
+
+| Tema | Modelo e interação |
+| --- | --- |
+| Carboidratos | Topologia da glicose C6H12O6 e glicogênio com ligações e ramificações |
+| Lipídeos | Triacilglicerol, fosfolipídeo e bicamada |
+| Aminoácidos e proteínas | Glicina/alanina, ligação peptídica, dobramento e subunidades |
+| Actina e miosina | Seis etapas de Ca2+, ponte cruzada, golpe de força, ATP e reposicionamento |
+| Glicólise | Carbonos, investimento e produção de ATP; destinos do piruvato |
+| Krebs | Oito intermediários e balanços de uma ou duas voltas |
+| Cadeia respiratória | Complexos, CoQ/citocromo c, bombeamento de H+ e ATP sintase |
+| Beta-oxidação | Cadeias pares C8, C12, C16, C18 e C20, com clivagens e contagem |
+| Catabolismo e anabolismo | Montagem de glicogênio e síntese proteica |
+| Água e eletrólitos | Osmose, bomba Na+/K+, canal de Na+ e liberação de Ca2+ do retículo |
+| Ácido-base | Equilíbrio bicarbonato e concentração relativa de H+ com controle de pH |
+| Enzimas | Etapas da catálise, substrato, pH/temperatura e curva de Michaelis–Menten |
+
+O estudo oferece **Bioquímica · 12 temas**, com 72 flashcards e 48 questões de quatro alternativas. Cada escolha tem explicação própria; erros são revisáveis com a resposta correta. `study.html?base=biochemistry&topic=muscle&mode=quiz` inicia um tema. A seleção de anatomia e genética continua disponível. O mecanismo das questões conceituais é compartilhado entre genética e bioquímica; os bancos e os links 3D são independentes.
+
+Os modelos usam o renderizador em perspectiva já empregado em genética. Coordenadas são ilustrativas; ligações e curvas não representam dinâmica molecular, conformações calculadas ou dados de pacientes. Glicose e aminoácidos livres têm seus átomos contados; outras geometrias omitem átomos e detalhes explicitamente. Na contração, os comprimentos dos filamentos permanecem constantes. Na beta-oxidação, o modelo limita-se a cadeia saturada par e mantém o balanço de carbonos.
+
+A curva enzimática utiliza a equação de Michaelis–Menten, Km=2 mM e Vmax de referência=100 unidades arbitrárias. Fatores de pH e temperatura pertencem a uma enzima hipotética; não são estimativas de tecido humano nem definem temperaturas terapêuticas. O pH controla apenas uma comparação logarítmica com o pH 7,4, sem interpretar gasometria ou compensação.
+
+Referências consultáveis por tema: OpenStax Biology 2e e Anatomy and Physiology 2e, MIT OpenCourseWare (cinética), MedlinePlus/NIH (pH arterial), Hui et al., Nature 2017 (lactato como substrato) e Schwane et al., 1983 (lactato e dor tardia). Textos, questões e geometrias desta seção são autorais; os links permitem conferir conceitos e não certificam revisão profissional independente.
+
+`tools/make-biochemistry-content.py` mantém e gera o banco em `src/biochemistry.json`. `src/biochemistry-models.js` contém cenas e balanços; `src/biochemistry-viewer.js`, os controles; `src/biochemistry.template.html`, a página. `tools/test-biochemistry.mjs` verifica fórmulas, constância dos filamentos, balanços de carbonos/ATP, íons, escala de pH, saturação, controles, seletores, links e revisão das questões usando o bundle publicado. As verificações gerais e de genética continuam no comando `npm test`.

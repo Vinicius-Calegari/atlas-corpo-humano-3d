@@ -31,7 +31,8 @@ for page in dist.glob('*.html'):
 
 for asset in ('models/muscular.glb', 'models/reproductive_female.glb',
               'draco/draco_decoder.wasm', 'data/male.json', 'data/female.json',
-              'study.js', 'viewer.js', 'genetics.html', 'genetics.js', 'data/genetics.json'):
+              'study.js', 'viewer.js', 'genetics.html', 'genetics.js', 'data/genetics.json',
+              'biochemistry.html', 'biochemistry.js', 'data/biochemistry.json'):
     if not (dist / asset).is_file():
         errors.append('Arquivo necessário ausente: ' + asset)
 

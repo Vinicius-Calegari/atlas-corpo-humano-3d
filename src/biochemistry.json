@@ -1,0 +1,2589 @@
+{
+  "kind": "biochemistry",
+  "version": "4.5.0",
+  "title": "Bioquímica",
+  "topics": [
+    {
+      "id": "carbohydrates",
+      "title": "Carboidratos",
+      "group": "Biomoléculas",
+      "subtitle": "Glicose e reservas de glicogênio",
+      "intro": "Explore uma representação da glicose e depois uma cadeia ramificada de glicogênio. A mesma unidade pode participar de vias de energia e de reserva.",
+      "points": [
+        "Monossacarídeos são unidades simples; dissacarídeos reúnem duas; polissacarídeos, muitas. Glicose tem fórmula C₆H₁₂O₆.",
+        "Na forma piranose, o anel de glicose contém cinco carbonos e um oxigênio; o sexto carbono fica fora do anel.",
+        "Glicogênio é um polímero de glicose: ligações α(1→4) nas cadeias e α(1→6) nas ramificações. Fígado e músculo têm funções distintas para suas reservas."
+      ],
+      "clinic": "A disponibilidade de substratos e as reservas musculares ajudam a compreender o esforço. A representação não determina necessidade nutricional individual.",
+      "exam": "Não confunda glicose com glicogênio, nem glicogênese com glicogenólise.",
+      "steps": [
+        "Glicose",
+        "Glicogênio ramificado"
+      ],
+      "sources": [
+        "carbs",
+        "carbmet"
+      ],
+      "components": {
+        "carbon": [
+          "Carbono",
+          "Seis carbonos compõem a glicose; cinco pertencem ao anel desta representação."
+        ],
+        "oxygen": [
+          "Oxigênio",
+          "Há um oxigênio no anel e grupos hidroxila fora dele. A conformação é esquemática."
+        ],
+        "hydrogen": [
+          "Hidrogênio",
+          "Os hidrogênios completam a fórmula da molécula ilustrada. As distâncias não estão em escala."
+        ],
+        "glucose": [
+          "Unidade de glicose",
+          "Cada esfera da cadeia representa uma glicose inteira, não um átomo."
+        ],
+        "linear": [
+          "Ligação α(1→4)",
+          "Liga unidades nas cadeias de glicogênio."
+        ],
+        "branch": [
+          "Ligação α(1→6)",
+          "Forma um ponto de ramificação no glicogênio."
+        ]
+      }
+    },
+    {
+      "id": "lipids",
+      "title": "Lipídeos e membranas",
+      "group": "Biomoléculas",
+      "subtitle": "Reserva energética e anfipatia",
+      "intro": "Compare um triacilglicerol, um fosfolipídeo e a bicamada. O desenho destaca grupos funcionais e organização, com cadeias simplificadas.",
+      "points": [
+        "Triacilglicerol reúne glicerol e três ácidos graxos por ligações éster. É uma forma importante de reserva energética.",
+        "Fosfolipídeos têm região polar e região apolar. A anfipatia favorece a formação da bicamada em meio aquoso.",
+        "Caudas voltam-se para o interior da bicamada; cabeças polares ficam em contato com a água. Uma dupla ligação cis pode dobrar uma cadeia."
+      ],
+      "clinic": "Membranas delimitam células e organelas; proteínas inseridas nelas controlam transporte e sinalização necessários ao funcionamento muscular e nervoso.",
+      "exam": "Reserva de triacilglicerol e membrana fosfolipídica são estruturas e funções diferentes.",
+      "steps": [
+        "Triacilglicerol",
+        "Fosfolipídeo",
+        "Bicamada"
+      ],
+      "sources": [
+        "lipids",
+        "fatmet"
+      ],
+      "components": {
+        "glycerol": [
+          "Glicerol",
+          "Esqueleto de três carbonos no esquema do triacilglicerol."
+        ],
+        "tail": [
+          "Cauda de ácido graxo",
+          "Região predominantemente apolar. Comprimentos e átomos foram simplificados."
+        ],
+        "ester": [
+          "Ligação éster",
+          "Relaciona o glicerol aos ácidos graxos no triacilglicerol."
+        ],
+        "head": [
+          "Cabeça polar",
+          "Fica em contato com o meio aquoso; a composição varia entre classes de fosfolipídeos."
+        ],
+        "bilayer": [
+          "Bicamada",
+          "Duas camadas orientam as caudas para o interior e as cabeças para os meios aquosos."
+        ]
+      }
+    },
+    {
+      "id": "proteins",
+      "title": "Aminoácidos e proteínas",
+      "group": "Biomoléculas",
+      "subtitle": "Da unidade ao dobramento",
+      "intro": "Compare glicina e alanina, identifique grupos químicos e avance para ligação peptídica, dobramento e associação de subunidades.",
+      "points": [
+        "Um aminoácido possui carbono α ligado a grupo amino, grupo carboxila, hidrogênio e cadeia lateral. Na representação em pH próximo ao fisiológico, os grupos aparecem como NH₃⁺ e COO⁻.",
+        "A ligação peptídica reúne o grupo carboxila de um aminoácido ao grupo amino de outro. A sequência constitui a estrutura primária.",
+        "Estruturas secundárias incluem hélices e folhas; terciária é o dobramento de uma cadeia; quaternária envolve associação de subunidades. Nem toda proteína tem estrutura quaternária."
+      ],
+      "clinic": "Proteínas participam de força, suporte, transporte e catálise. Reparo muscular envolve renovação proteica e processos celulares, não apenas o ciclo de actina–miosina.",
+      "exam": "Desnaturar altera a organização da proteína e pode afetar sua função; não significa necessariamente romper todas as ligações peptídicas.",
+      "steps": [
+        "Aminoácido",
+        "Ligação peptídica",
+        "Dobramento",
+        "Subunidades"
+      ],
+      "sources": [
+        "proteins",
+        "proteinmet",
+        "translation"
+      ],
+      "components": {
+        "amino": [
+          "Grupo amino",
+          "Representado como NH₃⁺ no aminoácido livre do modelo."
+        ],
+        "carboxyl": [
+          "Grupo carboxila",
+          "Representado como COO⁻; a ressonância não é desenhada."
+        ],
+        "alpha": [
+          "Carbono α",
+          "Conecta os grupos amino e carboxila, um hidrogênio e a cadeia lateral."
+        ],
+        "side": [
+          "Cadeia lateral",
+          "É H na glicina e CH₃ na alanina. Influencia as propriedades do aminoácido."
+        ],
+        "peptide": [
+          "Ligação peptídica",
+          "Une o carbono carbonílico de um resíduo ao nitrogênio do seguinte."
+        ],
+        "fold": [
+          "Polipeptídeo dobrado",
+          "Representação da organização de uma cadeia; a forma não corresponde a uma proteína específica."
+        ],
+        "subunit": [
+          "Subunidade",
+          "Uma cadeia polipeptídica associada a outra no modelo de estrutura quaternária."
+        ]
+      }
+    },
+    {
+      "id": "muscle",
+      "title": "Actina e miosina",
+      "group": "Bioquímica muscular",
+      "subtitle": "Cálcio, ATP e pontes cruzadas",
+      "intro": "Acompanhe o ciclo contrátil no sarcômero. Os filamentos mantêm seu tamanho enquanto a sobreposição aumenta; as linhas Z se aproximam no golpe de força.",
+      "points": [
+        "Actina forma o filamento fino; miosina compõe o espesso. Tropomiosina recobre locais de ligação no repouso; Ca²⁺ liga-se à troponina e favorece sua exposição.",
+        "A cabeça com ADP e Pi pode ligar-se à actina. A liberação de Pi acompanha o golpe de força; ADP sai ao final. Novo ATP favorece o desligamento.",
+        "A hidrólise de ATP reposiciona a cabeça. ATP também é necessário às bombas que recolhem Ca²⁺ ao retículo. Na contração, banda A mantém a largura; bandas I e zona H diminuem."
+      ],
+      "clinic": "O modelo conecta sinalização, energia e força. Regeneração requer síntese de componentes e processos celulares; não é sinônimo de deslizamento dos filamentos.",
+      "exam": "Ca²⁺ liga-se à troponina, não à tropomiosina. A ligação de ATP desliga a ponte; a hidrólise prepara a cabeça para outro ciclo.",
+      "steps": [
+        "Repouso: locais recobertos",
+        "Ca²⁺ liga-se à troponina",
+        "Formação da ponte",
+        "Golpe de força",
+        "ATP: desligamento",
+        "Hidrólise: reposicionamento"
+      ],
+      "sources": [
+        "muscle",
+        "structure",
+        "proteinmet"
+      ],
+      "components": {
+        "actin": [
+          "Actina",
+          "Filamento fino ligado à linha Z. Desliza sem precisar encurtar seu próprio comprimento."
+        ],
+        "myosin": [
+          "Miosina",
+          "Filamento espesso, com cabeças que participam do ciclo de pontes cruzadas e hidrolisam ATP."
+        ],
+        "troponin": [
+          "Troponina",
+          "A ligação de Ca²⁺ modifica a regulação do filamento fino."
+        ],
+        "tropomyosin": [
+          "Tropomiosina",
+          "Recobre os locais de ligação no estado de repouso do esquema."
+        ],
+        "calcium": [
+          "Ca²⁺",
+          "No músculo esquelético, a liberação do retículo eleva Ca²⁺ no sarcoplasma e permite a ativação."
+        ],
+        "atp": [
+          "ATP / ADP / Pi",
+          "Representados por símbolos. Cada etapa distingue ligação de ATP, hidrólise e liberação de produtos."
+        ],
+        "z": [
+          "Linha Z",
+          "Delimita o sarcômero. A distância entre as linhas diminui na etapa de deslizamento."
+        ]
+      }
+    },
+    {
+      "id": "glycolysis",
+      "title": "Glicólise",
+      "group": "Metabolismo energético",
+      "subtitle": "Da glicose a dois piruvatos",
+      "intro": "Avance pela fase de investimento, divisão e retorno. Seis carbonos da glicose são distribuídos em dois compostos de três carbonos.",
+      "points": [
+        "Glicólise ocorre no citosol. Por glicose, consome 2 ATP e forma 4 ATP: saldo de 2 ATP, além de 2 NADH e 2 piruvatos.",
+        "Não utiliza O₂ diretamente. O destino do piruvato e a regeneração de NAD⁺ dependem da organização metabólica da célula.",
+        "Piruvato pode ser convertido em lactato, regenerando NAD⁺. Lactato também pode ser produzido com O₂ disponível; não é causa da dor muscular tardia."
+      ],
+      "clinic": "A via fornece ATP e intermediários e participa do esforço em diferentes intensidades. A contribuição dos sistemas energéticos é simultânea, não uma sequência de interruptores.",
+      "exam": "Separe ATP bruto (4), gasto (2) e líquido (2). NADH transporta elétrons; não é outra molécula de ATP.",
+      "steps": [
+        "Glicose: 6 carbonos",
+        "Investimento: 2 ATP",
+        "Divisão: duas trioses",
+        "Retorno: 4 ATP e 2 NADH",
+        "Destino do piruvato"
+      ],
+      "sources": [
+        "glycolysis",
+        "fermentation",
+        "carbmet",
+        "lactate",
+        "soreness"
+      ],
+      "components": {
+        "glucose": [
+          "Glicose",
+          "O agrupamento de seis esferas representa os carbonos, não todos os átomos da molécula."
+        ],
+        "triose": [
+          "Composto de três carbonos",
+          "A divisão origina intermediários que seguem para dois piruvatos."
+        ],
+        "pyruvate": [
+          "Piruvato",
+          "Produto de três carbonos. Sua conversão em acetil-CoA é uma etapa diferente da glicólise."
+        ],
+        "atp": [
+          "ATP",
+          "O saldo glicolítico de uma glicose é 4 produzidos menos 2 consumidos."
+        ],
+        "nadh": [
+          "NADH",
+          "Carreador de elétrons produzido na via; a regeneração de NAD⁺ é necessária para sua continuidade."
+        ]
+      }
+    },
+    {
+      "id": "krebs",
+      "title": "Ciclo de Krebs",
+      "group": "Metabolismo energético",
+      "subtitle": "Acetil-CoA, CO₂ e elétrons",
+      "intro": "Selecione cada intermediário do ciclo e acompanhe a contagem de carbonos. Compare uma volta, por acetil-CoA, com duas voltas, referentes aos dois acetil-CoA de uma glicose.",
+      "points": [
+        "Acetil-CoA (2C) combina-se com oxaloacetato (4C), formando citrato (6C). O oxaloacetato é regenerado ao final.",
+        "Por volta: 3 NADH, 1 FADH₂, 1 GTP (ou equivalente em ATP) e 2 CO₂. A conversão de piruvato em acetil-CoA ocorre antes e tem outro balanço.",
+        "A maior parte das enzimas do ciclo atua na matriz; succinato desidrogenase integra a membrana interna e o complexo II. O ciclo fornece carreadores à cadeia respiratória."
+      ],
+      "clinic": "A conexão entre substratos, mitocôndria e demanda energética ajuda a compreender o exercício e o papel cardiorrespiratório no fornecimento de O₂.",
+      "exam": "O ciclo não usa O₂ como reagente direto, mas depende da reoxidação dos carreadores, ligada à cadeia respiratória em condições aeróbias.",
+      "steps": [
+        "Uma volta do ciclo"
+      ],
+      "sources": [
+        "krebs",
+        "chain",
+        "carbmet"
+      ],
+      "components": {
+        "intermediate": [
+          "Intermediário do ciclo",
+          "A contagem indicada refere-se aos carbonos do intermediário. As esferas não mostram sua estrutura química completa."
+        ],
+        "acetyl": [
+          "Acetil-CoA",
+          "O grupo acetil de dois carbonos entra no ciclo; a coenzima não é desenhada em detalhe."
+        ],
+        "carrier": [
+          "NADH / FADH₂",
+          "Transportam elétrons para a cadeia respiratória."
+        ],
+        "co2": [
+          "CO₂",
+          "Duas descarboxilações acontecem por volta. Os carbonos que saem na primeira volta não são necessariamente os que acabaram de entrar."
+        ]
+      }
+    },
+    {
+      "id": "oxidative",
+      "title": "Cadeia respiratória e ATP",
+      "group": "Metabolismo energético",
+      "subtitle": "Elétrons, prótons e oxigênio",
+      "intro": "Explore uma seção da membrana mitocondrial interna. Separe o fluxo de elétrons, o bombeamento de prótons e seu retorno pela ATP sintase.",
+      "points": [
+        "NADH e FADH₂ fornecem elétrons. Complexos I, III e IV contribuem para bombear H⁺; complexo II não bombeia H⁺.",
+        "O gradiente eletroquímico de prótons armazena energia. Seu retorno à matriz pela ATP sintase é acoplado à formação de ATP.",
+        "O₂ recebe elétrons no fim da cadeia e participa da formação de água. O total de ATP por nutriente depende do acoplamento e das rotas de transporte."
+      ],
+      "clinic": "Essa conexão explica por que suprimento e utilização de O₂ importam no metabolismo aeróbio. O modelo não mede capacidade cardiorrespiratória.",
+      "exam": "Quem passa pela ATP sintase é H⁺. O₂ é aceptor de elétrons; não é a própria molécula de ATP.",
+      "steps": [
+        "Elétrons percorrem a cadeia",
+        "Gradiente de H⁺",
+        "H⁺ retorna: síntese de ATP"
+      ],
+      "sources": [
+        "chain",
+        "atp",
+        "carbmet"
+      ],
+      "components": {
+        "complex": [
+          "Complexo respiratório",
+          "Os blocos I–IV representam complexos distintos. I, III e IV bombeiam prótons no esquema."
+        ],
+        "proton": [
+          "H⁺",
+          "Acumula-se no espaço intermembranar e retorna à matriz através da ATP sintase."
+        ],
+        "synthase": [
+          "ATP sintase",
+          "Acopla o retorno de prótons à síntese de ATP a partir de ADP e Pi."
+        ],
+        "oxygen": [
+          "O₂",
+          "Aceptor final de elétrons na cadeia; participa da formação de água."
+        ],
+        "membrane": [
+          "Membrana interna",
+          "Separa a matriz do espaço intermembranar e abriga os complexos."
+        ]
+      }
+    },
+    {
+      "id": "beta",
+      "title": "Beta-oxidação",
+      "group": "Metabolismo energético",
+      "subtitle": "Uma cadeia perde dois carbonos por ciclo",
+      "intro": "Escolha um ácido graxo saturado com número par de carbonos e acompanhe ciclos de remoção de unidades de dois carbonos. A última clivagem gera dois acetil-CoA.",
+      "points": [
+        "A lipólise libera ácidos graxos do triacilglicerol; beta-oxidação degrada a cadeia ativada. São processos diferentes.",
+        "No modelo mitocondrial de cadeia par saturada: n carbonos geram n/2 acetil-CoA e passam por n/2−1 ciclos, formando NADH e FADH₂.",
+        "Ativação e transporte antecedem a via; ácidos graxos longos usam a lançadeira da carnitina. Existem também vias peroxissomais e particularidades de cadeias ímpares ou insaturadas."
+      ],
+      "clinic": "Gorduras participam do metabolismo energético. Sua contribuição depende de disponibilidade de substratos, intensidade e contexto; não desaparece por um limite fixo de tempo de exercício.",
+      "exam": "No C16 saturado do exemplo: 7 ciclos e 8 acetil-CoA. Isso não equivale a 8 ATP; o acetil-CoA ainda segue outras vias.",
+      "steps": [
+        "Acompanhe as clivagens"
+      ],
+      "sources": [
+        "fatmet",
+        "lipids",
+        "krebs",
+        "chain"
+      ],
+      "components": {
+        "chain": [
+          "Acila graxa",
+          "As esferas representam carbonos da cadeia ativada. CoA e hidrogênios não são desenhados em detalhe."
+        ],
+        "acetyl": [
+          "Acetil-CoA",
+          "Cada grupo acetil tem dois carbonos. A etapa final divide um grupo de quatro em dois acetil-CoA."
+        ],
+        "carrier": [
+          "NADH / FADH₂",
+          "O balanço do modelo forma um de cada por ciclo de beta-oxidação."
+        ]
+      }
+    },
+    {
+      "id": "anabolism",
+      "title": "Catabolismo e anabolismo",
+      "group": "Metabolismo energético",
+      "subtitle": "Construir reservas e proteínas",
+      "intro": "Compare a montagem de uma reserva de glicogênio e o crescimento de uma cadeia polipeptídica. Construção e degradação usam rotas reguladas, não uma simples inversão de todas as etapas.",
+      "points": [
+        "Catabolismo degrada moléculas e pode conservar energia em ATP e carreadores. Anabolismo sintetiza moléculas e requer energia e substratos.",
+        "Glicogênese usa glicose ativada e enzimas para alongar e ramificar a reserva; não é sinônimo de glicólise.",
+        "Síntese proteica usa RNA mensageiro, ribossomos, RNAs transportadores e aminoácidos, com gasto energético. Aminoácidos não são adicionados aleatoriamente."
+      ],
+      "clinic": "Renovação de proteínas e reposição de reservas ajudam a compreender adaptação e recuperação. O modelo não calcula recuperação nem prescreve alimentação ou carga de treino.",
+      "exam": "Quebrar e construir são processos diferentes. Para proteínas, sequência e dobramento importam além da quantidade de aminoácidos.",
+      "steps": [
+        "Unidades disponíveis",
+        "Construção",
+        "Produto organizado"
+      ],
+      "sources": [
+        "metabolism",
+        "carbmet",
+        "proteinmet",
+        "translation"
+      ],
+      "components": {
+        "unit": [
+          "Unidade disponível",
+          "Representa glicose ativada ou aminoácido, conforme a via selecionada."
+        ],
+        "product": [
+          "Produto em construção",
+          "Reserva ramificada de glicogênio ou cadeia polipeptídica; os símbolos representam unidades completas."
+        ],
+        "ribosome": [
+          "Ribossomo",
+          "Organiza a tradução do RNA mensageiro em sequência de aminoácidos."
+        ],
+        "energy": [
+          "Gasto energético",
+          "A síntese exige energia. O esquema não apresenta um balanço quantitativo completo."
+        ]
+      }
+    },
+    {
+      "id": "water",
+      "title": "Água e eletrólitos",
+      "group": "Fluidos e equilíbrio",
+      "subtitle": "Osmose, Na⁺, K⁺ e Ca²⁺",
+      "intro": "Escolha o transporte e avance pelas etapas. Diferencie o movimento de água, a manutenção de gradientes e o papel de cálcio na ativação muscular.",
+      "points": [
+        "Osmose é movimento de água através de uma barreira seletiva. No exemplo com soluto não penetrante, o fluxo tende ao lado com maior concentração de partículas.",
+        "Na⁺ predomina no meio extracelular; K⁺, no intracelular. Na⁺/K⁺-ATPase transporta 3 Na⁺ para fora e 2 K⁺ para dentro por ATP hidrolisado.",
+        "Entrada de Na⁺ por canais participa da despolarização. No músculo esquelético, Ca²⁺ liberado do retículo atua na troponina; a bomba de Na⁺/K⁺ não executa sozinha cada fase do potencial."
+      ],
+      "clinic": "Gradientes e transporte sustentam excitabilidade e contração. O desenho não identifica distúrbios eletrolíticos nem fornece reposição de fluidos.",
+      "exam": "Osmose move água; bombas e canais movem íons de maneiras diferentes. Transporte ativo e passivo não são equivalentes.",
+      "steps": [
+        "Estado inicial",
+        "Transporte",
+        "Resultado do processo"
+      ],
+      "sources": [
+        "water",
+        "passive",
+        "active",
+        "fluids",
+        "ions",
+        "potential",
+        "muscle"
+      ],
+      "components": {
+        "water": [
+          "Água",
+          "Representada por moléculas simplificadas, com oxigênio e dois hidrogênios."
+        ],
+        "solute": [
+          "Partículas de soluto",
+          "No exemplo de osmose, não atravessam a barreira."
+        ],
+        "sodium": [
+          "Na⁺",
+          "A bomba transporta três para fora por ciclo; canais permitem fluxos diferentes conforme o gradiente."
+        ],
+        "potassium": [
+          "K⁺",
+          "A bomba transporta dois para dentro por ciclo."
+        ],
+        "calcium": [
+          "Ca²⁺",
+          "Liberado do retículo para o sarcoplasma na cena muscular, ambos dentro da célula."
+        ],
+        "membrane": [
+          "Barreira seletiva",
+          "A permeabilidade depende de lipídeos, proteínas e da substância transportada."
+        ],
+        "pump": [
+          "Bomba ou canal",
+          "O rótulo da cena diferencia transporte ativo com ATP de fluxo por canal."
+        ]
+      }
+    },
+    {
+      "id": "acidbase",
+      "title": "Equilíbrio ácido-base",
+      "group": "Fluidos e equilíbrio",
+      "subtitle": "pH, tampões, pulmões e rins",
+      "intro": "Observe o equilíbrio do sistema bicarbonato e mova o controle de pH. Os símbolos ilustram o mecanismo; a quantidade de esferas não mede concentrações reais.",
+      "points": [
+        "pH é uma escala logarítmica: diminuir uma unidade corresponde a aumentar dez vezes a concentração de H⁺.",
+        "CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻. Tampões atenuam variações; não mantêm o pH imutável nem substituem a regulação do organismo.",
+        "Pulmões regulam a eliminação de CO₂; rins participam da excreção de ácidos e do manejo de bicarbonato. O pH arterial típico fica aproximadamente entre 7,35 e 7,45."
+      ],
+      "clinic": "Ventilação e metabolismo relacionam-se ao equilíbrio ácido-base. O estudo não substitui interpretação clínica de gasometria; distúrbios podem ser mistos e compensados.",
+      "exam": "pH baixo indica acidemia; alto, alcalemia. Acidose e alcalose descrevem processos, que nem sempre deixam o pH fora da faixa por haver compensação ou mistura.",
+      "steps": [
+        "Sistema bicarbonato"
+      ],
+      "sources": [
+        "water",
+        "acidbase",
+        "ions",
+        "bloodph"
+      ],
+      "components": {
+        "co2": [
+          "CO₂",
+          "Relaciona ventilação ao sistema tampão. Elevar CO₂, mantidas outras condições, tende a favorecer H⁺."
+        ],
+        "bicarbonate": [
+          "HCO₃⁻",
+          "Bicarbonato participa do tamponamento. O controle também depende de pulmões e rins."
+        ],
+        "hydrogen": [
+          "H⁺",
+          "Sua concentração relaciona-se inversamente ao pH pela escala logarítmica."
+        ],
+        "water": [
+          "H₂O",
+          "Participa do equilíbrio apresentado; o desenho não é uma simulação cinética completa."
+        ]
+      }
+    },
+    {
+      "id": "enzymes",
+      "title": "Enzimas e cinética",
+      "group": "Catálise e regulação",
+      "subtitle": "Substrato, saturação, pH e temperatura",
+      "intro": "Explore enzima, substrato e produtos. Ajuste a concentração de substrato e compare condições numa enzima hipotética; o gráfico mostra uma curva de Michaelis–Menten.",
+      "points": [
+        "Enzimas diminuem a energia de ativação e aceleram reações; não alteram, por si, o ΔG nem a posição final do equilíbrio.",
+        "No modelo de Michaelis–Menten: v=Vmax·[S]/(Km+[S]). Em [S]=Km, v=Vmax/2. Mais substrato aproxima a velocidade do limite, sem crescimento indefinido.",
+        "pH pode mudar cargas e interação no sítio ativo; temperatura influencia velocidade e estabilidade. Ótimos e limites dependem da enzima. Nem todas seguem cinética de Michaelis–Menten."
+      ],
+      "clinic": "Esses princípios ajudam a entender tecidos e metabolismo. A atividade simulada não permite escolher temperatura de uma terapia: transferência de calor e segurança do tecido exigem outra avaliação.",
+      "exam": "Frio pode reduzir velocidade sem desnaturar; calor excessivo pode alterar a estrutura. Km não é uma constante universal de todas as enzimas.",
+      "steps": [
+        "Substrato se aproxima",
+        "Complexo enzima–substrato",
+        "Produtos liberados"
+      ],
+      "sources": [
+        "enzymes",
+        "proteins",
+        "metabolism",
+        "kinetics"
+      ],
+      "components": {
+        "enzyme": [
+          "Enzima hipotética",
+          "A forma dobrada ilustra organização; não corresponde a uma enzima humana específica."
+        ],
+        "active": [
+          "Sítio ativo",
+          "Região que interage com o substrato e participa da catálise; sua organização pode mudar."
+        ],
+        "substrate": [
+          "Substrato",
+          "Reagente do exemplo. Sua concentração entra na equação da velocidade inicial."
+        ],
+        "product": [
+          "Produtos",
+          "São liberados; a enzima pode participar de novos ciclos."
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "bio-carbohydrates-card-1",
+      "topic": "carbohydrates",
+      "prompt": "Glicose e glicogênio são a mesma molécula?",
+      "answer": "Não. Glicose é um monossacarídeo; glicogênio é um polímero ramificado de unidades de glicose."
+    },
+    {
+      "id": "bio-carbohydrates-card-2",
+      "topic": "carbohydrates",
+      "prompt": "Quantos carbonos existem na glicose?",
+      "answer": "Seis. Na forma piranose representada, cinco estão no anel e um fora dele."
+    },
+    {
+      "id": "bio-carbohydrates-card-3",
+      "topic": "carbohydrates",
+      "prompt": "Quais ligações predominam no glicogênio?",
+      "answer": "α(1→4) nas cadeias e α(1→6) nas ramificações."
+    },
+    {
+      "id": "bio-carbohydrates-card-4",
+      "topic": "carbohydrates",
+      "prompt": "Como classificar sacarose e glicogênio?",
+      "answer": "Sacarose é um dissacarídeo; glicogênio é um polissacarídeo."
+    },
+    {
+      "id": "bio-carbohydrates-card-5",
+      "topic": "carbohydrates",
+      "prompt": "Qual a função geral do glicogênio muscular?",
+      "answer": "Fornecer reserva local de unidades de glicose para o metabolismo do próprio músculo."
+    },
+    {
+      "id": "bio-carbohydrates-card-6",
+      "topic": "carbohydrates",
+      "prompt": "Qual a diferença entre glicogênese e glicogenólise?",
+      "answer": "Glicogênese sintetiza glicogênio; glicogenólise degrada a reserva."
+    },
+    {
+      "id": "bio-lipids-card-1",
+      "topic": "lipids",
+      "prompt": "Quais componentes formam um triacilglicerol?",
+      "answer": "Glicerol e três ácidos graxos, unidos por ligações éster."
+    },
+    {
+      "id": "bio-lipids-card-2",
+      "topic": "lipids",
+      "prompt": "O que significa anfipático?",
+      "answer": "Ter uma região polar/hidrofílica e outra apolar/hidrofóbica na mesma molécula."
+    },
+    {
+      "id": "bio-lipids-card-3",
+      "topic": "lipids",
+      "prompt": "Como ficam os fosfolipídeos na bicamada?",
+      "answer": "Cabeças polares voltadas para a água e caudas apolares voltadas para o interior."
+    },
+    {
+      "id": "bio-lipids-card-4",
+      "topic": "lipids",
+      "prompt": "Qual é a diferença entre ácido graxo saturado e insaturado?",
+      "answer": "O saturado não tem dupla ligação na cadeia de carbonos; o insaturado tem uma ou mais."
+    },
+    {
+      "id": "bio-lipids-card-5",
+      "topic": "lipids",
+      "prompt": "O que uma dupla ligação cis pode causar na cadeia?",
+      "answer": "Uma dobra que influencia a organização e o empacotamento das caudas."
+    },
+    {
+      "id": "bio-lipids-card-6",
+      "topic": "lipids",
+      "prompt": "Triacilglicerol e fosfolipídeo têm a mesma função principal?",
+      "answer": "Não. Triacilglicerol é reserva energética; fosfolipídeos participam da estrutura de membranas."
+    },
+    {
+      "id": "bio-proteins-card-1",
+      "topic": "proteins",
+      "prompt": "Quais grupos se ligam ao carbono α de um aminoácido?",
+      "answer": "Grupo amino, grupo carboxila, hidrogênio e cadeia lateral R."
+    },
+    {
+      "id": "bio-proteins-card-2",
+      "topic": "proteins",
+      "prompt": "Qual é a cadeia lateral da glicina?",
+      "answer": "Hidrogênio. Na alanina, a cadeia lateral é CH₃."
+    },
+    {
+      "id": "bio-proteins-card-3",
+      "topic": "proteins",
+      "prompt": "O que une os aminoácidos numa cadeia?",
+      "answer": "Ligações peptídicas, entre o grupo carboxila de um resíduo e o amino do seguinte."
+    },
+    {
+      "id": "bio-proteins-card-4",
+      "topic": "proteins",
+      "prompt": "Estrutura primária e terciária são iguais?",
+      "answer": "Não. Primária é a sequência de resíduos; terciária é o dobramento tridimensional de uma cadeia."
+    },
+    {
+      "id": "bio-proteins-card-5",
+      "topic": "proteins",
+      "prompt": "Toda proteína tem estrutura quaternária?",
+      "answer": "Não. Estrutura quaternária descreve associação de duas ou mais subunidades."
+    },
+    {
+      "id": "bio-proteins-card-6",
+      "topic": "proteins",
+      "prompt": "Desnaturação necessariamente destrói a sequência primária?",
+      "answer": "Não. Pode alterar o dobramento e a função sem romper as ligações peptídicas."
+    },
+    {
+      "id": "bio-muscle-card-1",
+      "topic": "muscle",
+      "prompt": "Quais proteínas compõem os filamentos fino e espesso?",
+      "answer": "Actina participa do fino; miosina compõe o espesso."
+    },
+    {
+      "id": "bio-muscle-card-2",
+      "topic": "muscle",
+      "prompt": "O cálcio liga-se diretamente a qual regulador do filamento fino?",
+      "answer": "Troponina. A mudança favorece o deslocamento da tropomiosina e expõe os locais de ligação."
+    },
+    {
+      "id": "bio-muscle-card-3",
+      "topic": "muscle",
+      "prompt": "O que a ligação de ATP faz à ponte actina–miosina?",
+      "answer": "Favorece seu desligamento; a hidrólise seguinte reposiciona a cabeça."
+    },
+    {
+      "id": "bio-muscle-card-4",
+      "topic": "muscle",
+      "prompt": "Filamentos precisam encurtar para o sarcômero encurtar?",
+      "answer": "Não. Eles deslizam e aumentam a sobreposição, aproximando as linhas Z."
+    },
+    {
+      "id": "bio-muscle-card-5",
+      "topic": "muscle",
+      "prompt": "O que ocorre com as bandas na contração?",
+      "answer": "Banda A mantém a largura; bandas I e zona H diminuem no modelo de deslizamento."
+    },
+    {
+      "id": "bio-muscle-card-6",
+      "topic": "muscle",
+      "prompt": "Relaxar dispensa ATP?",
+      "answer": "Não. O recolhimento de Ca²⁺ ao retículo usa transporte ativo, e o ciclo de pontes também depende de ATP."
+    },
+    {
+      "id": "bio-glycolysis-card-1",
+      "topic": "glycolysis",
+      "prompt": "Onde ocorre a glicólise?",
+      "answer": "No citosol."
+    },
+    {
+      "id": "bio-glycolysis-card-2",
+      "topic": "glycolysis",
+      "prompt": "Qual o saldo de ATP por glicose na glicólise?",
+      "answer": "2 ATP: 4 produzidos menos 2 consumidos."
+    },
+    {
+      "id": "bio-glycolysis-card-3",
+      "topic": "glycolysis",
+      "prompt": "Quantos piruvatos resultam de uma glicose?",
+      "answer": "Dois, cada um com três carbonos."
+    },
+    {
+      "id": "bio-glycolysis-card-4",
+      "topic": "glycolysis",
+      "prompt": "A glicólise consome oxigênio diretamente?",
+      "answer": "Não. O₂ não é reagente direto da via."
+    },
+    {
+      "id": "bio-glycolysis-card-5",
+      "topic": "glycolysis",
+      "prompt": "Por que formar lactato pode manter a glicólise?",
+      "answer": "A conversão de piruvato em lactato regenera NAD⁺ a partir de NADH."
+    },
+    {
+      "id": "bio-glycolysis-card-6",
+      "topic": "glycolysis",
+      "prompt": "Lactato significa obrigatoriamente ausência de oxigênio?",
+      "answer": "Não. Lactato pode ser formado mesmo com oxigênio disponível; sua produção e uso refletem fluxos metabólicos."
+    },
+    {
+      "id": "bio-krebs-card-1",
+      "topic": "krebs",
+      "prompt": "Quais moléculas iniciam a formação de citrato?",
+      "answer": "Acetil-CoA (grupo acetil de 2C) e oxaloacetato (4C), formando citrato (6C)."
+    },
+    {
+      "id": "bio-krebs-card-2",
+      "topic": "krebs",
+      "prompt": "O que é regenerado no fim do ciclo?",
+      "answer": "Oxaloacetato, permitindo nova combinação com acetil-CoA."
+    },
+    {
+      "id": "bio-krebs-card-3",
+      "topic": "krebs",
+      "prompt": "Qual o rendimento de carreadores por volta?",
+      "answer": "3 NADH e 1 FADH₂ por acetil-CoA."
+    },
+    {
+      "id": "bio-krebs-card-4",
+      "topic": "krebs",
+      "prompt": "Qual o rendimento direto por volta em GTP ou ATP equivalente?",
+      "answer": "1 GTP, ou equivalente em ATP conforme o contexto celular."
+    },
+    {
+      "id": "bio-krebs-card-5",
+      "topic": "krebs",
+      "prompt": "O balanço do piruvato→acetil-CoA está incluído no balanço de uma volta?",
+      "answer": "Não. A conversão anterior tem sua própria liberação de CO₂ e formação de NADH."
+    },
+    {
+      "id": "bio-krebs-card-6",
+      "topic": "krebs",
+      "prompt": "Por que o ciclo depende indiretamente de O₂?",
+      "answer": "A cadeia respiratória reoxida os carreadores e usa O₂ como aceptor final de elétrons."
+    },
+    {
+      "id": "bio-oxidative-card-1",
+      "topic": "oxidative",
+      "prompt": "Onde fica a cadeia respiratória mitocondrial?",
+      "answer": "Na membrana mitocondrial interna."
+    },
+    {
+      "id": "bio-oxidative-card-2",
+      "topic": "oxidative",
+      "prompt": "Qual o papel de NADH e FADH₂?",
+      "answer": "Fornecer elétrons que podem alimentar a cadeia respiratória."
+    },
+    {
+      "id": "bio-oxidative-card-3",
+      "topic": "oxidative",
+      "prompt": "Qual complexo não bombeia prótons?",
+      "answer": "Complexo II. I, III e IV contribuem para o bombeamento."
+    },
+    {
+      "id": "bio-oxidative-card-4",
+      "topic": "oxidative",
+      "prompt": "Qual o aceptor final de elétrons?",
+      "answer": "Oxigênio, que participa da formação de água."
+    },
+    {
+      "id": "bio-oxidative-card-5",
+      "topic": "oxidative",
+      "prompt": "Como a ATP sintase é impulsionada?",
+      "answer": "Pelo retorno de H⁺ à matriz a favor do gradiente eletroquímico."
+    },
+    {
+      "id": "bio-oxidative-card-6",
+      "topic": "oxidative",
+      "prompt": "Toda produção de ATP exige diretamente O₂?",
+      "answer": "Não. A glicólise produz ATP sem consumir O₂ diretamente; a cadeia respiratória usa O₂ no final."
+    },
+    {
+      "id": "bio-beta-card-1",
+      "topic": "beta",
+      "prompt": "Lipólise e beta-oxidação são iguais?",
+      "answer": "Não. Lipólise libera ácidos graxos de triacilgliceróis; beta-oxidação degrada cadeias ativadas."
+    },
+    {
+      "id": "bio-beta-card-2",
+      "topic": "beta",
+      "prompt": "Quantos carbonos são removidos por clivagem típica?",
+      "answer": "Dois, na forma de grupo acetil em acetil-CoA."
+    },
+    {
+      "id": "bio-beta-card-3",
+      "topic": "beta",
+      "prompt": "Uma cadeia saturada par de 16 carbonos gera quantos acetil-CoA?",
+      "answer": "Oito."
+    },
+    {
+      "id": "bio-beta-card-4",
+      "topic": "beta",
+      "prompt": "Por que C16 passa por sete ciclos e não oito?",
+      "answer": "A última clivagem de quatro carbonos gera dois acetil-CoA; ciclos=n/2−1."
+    },
+    {
+      "id": "bio-beta-card-5",
+      "topic": "beta",
+      "prompt": "Quais carreadores são formados por ciclo no modelo?",
+      "answer": "Um NADH e um FADH₂, além do produto acetil-CoA."
+    },
+    {
+      "id": "bio-beta-card-6",
+      "topic": "beta",
+      "prompt": "Ácidos graxos longos entram livremente na matriz?",
+      "answer": "Após ativação, a lançadeira da carnitina participa do transporte das acilas longas; o desenho omite detalhes."
+    },
+    {
+      "id": "bio-anabolism-card-1",
+      "topic": "anabolism",
+      "prompt": "Qual a distinção geral entre catabolismo e anabolismo?",
+      "answer": "Catabolismo degrada; anabolismo sintetiza, com necessidade de energia e materiais."
+    },
+    {
+      "id": "bio-anabolism-card-2",
+      "topic": "anabolism",
+      "prompt": "Glicogênese é uma via catabólica?",
+      "answer": "Não. Constrói uma reserva e é anabólica."
+    },
+    {
+      "id": "bio-anabolism-card-3",
+      "topic": "anabolism",
+      "prompt": "O que orienta a sequência na síntese proteica?",
+      "answer": "A sequência do RNA mensageiro lida pelo ribossomo, com participação de RNAs transportadores."
+    },
+    {
+      "id": "bio-anabolism-card-4",
+      "topic": "anabolism",
+      "prompt": "Síntese proteica é gratuita energeticamente?",
+      "answer": "Não. Ativação e incorporação de aminoácidos requerem energia."
+    },
+    {
+      "id": "bio-anabolism-card-5",
+      "topic": "anabolism",
+      "prompt": "Anabolismo é apenas catabolismo inteiramente ao contrário?",
+      "answer": "Não. As vias têm enzimas, etapas e regulação próprias."
+    },
+    {
+      "id": "bio-anabolism-card-6",
+      "topic": "anabolism",
+      "prompt": "O que pode participar da recuperação após esforço?",
+      "answer": "Reposição de reservas e renovação de componentes, incluindo proteínas, dependem de processos regulados e do contexto da pessoa."
+    },
+    {
+      "id": "bio-water-card-1",
+      "topic": "water",
+      "prompt": "O que se move na osmose?",
+      "answer": "Água. O fluxo depende do gradiente osmótico e da permeabilidade da barreira."
+    },
+    {
+      "id": "bio-water-card-2",
+      "topic": "water",
+      "prompt": "Onde predominam Na⁺ e K⁺?",
+      "answer": "Na⁺ no meio extracelular; K⁺ no intracelular, na organização típica estudada."
+    },
+    {
+      "id": "bio-water-card-3",
+      "topic": "water",
+      "prompt": "Qual é a proporção da Na⁺/K⁺-ATPase?",
+      "answer": "3 Na⁺ para fora e 2 K⁺ para dentro por ATP hidrolisado."
+    },
+    {
+      "id": "bio-water-card-4",
+      "topic": "water",
+      "prompt": "Um canal de Na⁺ e a Na⁺/K⁺-ATPase fazem a mesma coisa?",
+      "answer": "Não. O canal permite fluxo a favor do gradiente; a bomba usa energia para manter gradientes."
+    },
+    {
+      "id": "bio-water-card-5",
+      "topic": "water",
+      "prompt": "Na ativação do músculo esquelético, de onde vem o Ca²⁺ do modelo?",
+      "answer": "Do retículo sarcoplasmático para o sarcoplasma; liga-se à troponina."
+    },
+    {
+      "id": "bio-water-card-6",
+      "topic": "water",
+      "prompt": "A bomba de Na⁺/K⁺ sozinha gera a fase rápida do potencial de ação?",
+      "answer": "Não. A abertura e o fechamento de canais são fundamentais; a bomba mantém os gradientes ao longo do tempo."
+    },
+    {
+      "id": "bio-acidbase-card-1",
+      "topic": "acidbase",
+      "prompt": "pH é uma escala linear?",
+      "answer": "Não. É logarítmica: uma unidade corresponde a fator dez em concentração de H⁺."
+    },
+    {
+      "id": "bio-acidbase-card-2",
+      "topic": "acidbase",
+      "prompt": "Ao diminuir o pH de 7,4 para 7,1, o H⁺ muda como?",
+      "answer": "Aumenta aproximadamente duas vezes: 10^0,3≈2."
+    },
+    {
+      "id": "bio-acidbase-card-3",
+      "topic": "acidbase",
+      "prompt": "Qual o papel de um tampão?",
+      "answer": "Atenuar variações de pH ao participar de equilíbrios de captação e liberação de H⁺."
+    },
+    {
+      "id": "bio-acidbase-card-4",
+      "topic": "acidbase",
+      "prompt": "Como a ventilação se liga ao sistema bicarbonato?",
+      "answer": "Ela modifica a eliminação de CO₂, componente do equilíbrio CO₂/HCO₃⁻."
+    },
+    {
+      "id": "bio-acidbase-card-5",
+      "topic": "acidbase",
+      "prompt": "Qual é o papel geral dos rins no equilíbrio ácido-base?",
+      "answer": "Participar da excreção de ácidos e do manejo de bicarbonato."
+    },
+    {
+      "id": "bio-acidbase-card-6",
+      "topic": "acidbase",
+      "prompt": "Acidemia e acidose são sinônimos perfeitos?",
+      "answer": "Não. Acidemia descreve pH sanguíneo baixo; acidose é um processo, que pode coexistir com compensação ou outros processos."
+    },
+    {
+      "id": "bio-enzymes-card-1",
+      "topic": "enzymes",
+      "prompt": "O que uma enzima reduz numa reação?",
+      "answer": "A energia de ativação. Não muda por si só o ΔG ou a posição de equilíbrio."
+    },
+    {
+      "id": "bio-enzymes-card-2",
+      "topic": "enzymes",
+      "prompt": "O que ocorre quando [S]=Km no modelo de Michaelis–Menten?",
+      "answer": "A velocidade inicial é metade de Vmax."
+    },
+    {
+      "id": "bio-enzymes-card-3",
+      "topic": "enzymes",
+      "prompt": "A velocidade cresce sem limite com mais substrato?",
+      "answer": "Não. No modelo, tende a Vmax por saturação."
+    },
+    {
+      "id": "bio-enzymes-card-4",
+      "topic": "enzymes",
+      "prompt": "Toda enzima tem o mesmo pH ótimo?",
+      "answer": "Não. O ótimo depende da enzima e do contexto."
+    },
+    {
+      "id": "bio-enzymes-card-5",
+      "topic": "enzymes",
+      "prompt": "Reduzir a temperatura sempre desnatura a enzima?",
+      "answer": "Não. Pode diminuir a velocidade sem destruir o dobramento."
+    },
+    {
+      "id": "bio-enzymes-card-6",
+      "topic": "enzymes",
+      "prompt": "Uma curva de enzima define a temperatura segura de terapia?",
+      "answer": "Não. Uma enzima hipotética não representa a resposta térmica completa de um tecido."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bio-carbohydrates-quiz-1",
+      "topic": "carbohydrates",
+      "prompt": "Qual relação entre glicose e glicogênio está correta?",
+      "choices": [
+        {
+          "text": "Glicose é uma unidade; glicogênio reúne muitas unidades de glicose",
+          "explanation": "Glicogênio é um polissacarídeo ramificado.",
+          "correct": true
+        },
+        {
+          "text": "Glicogênio é um aminoácido",
+          "explanation": "Aminoácidos são unidades de proteínas; glicogênio é carboidrato.",
+          "correct": false
+        },
+        {
+          "text": "Glicose é sempre uma cadeia de centenas de unidades",
+          "explanation": "Uma molécula de glicose é um monossacarídeo.",
+          "correct": false
+        },
+        {
+          "text": "São nomes diferentes da mesma molécula",
+          "explanation": "A estrutura e o tamanho das duas moléculas são distintos.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "carbs"
+      ]
+    },
+    {
+      "id": "bio-carbohydrates-quiz-2",
+      "topic": "carbohydrates",
+      "prompt": "O anel da glicose na forma piranose contém:",
+      "choices": [
+        {
+          "text": "Cinco carbonos e um oxigênio",
+          "explanation": "O sexto carbono da glicose está fora do anel.",
+          "correct": true
+        },
+        {
+          "text": "Seis carbonos e nenhum oxigênio",
+          "explanation": "Um dos seis átomos do anel é oxigênio.",
+          "correct": false
+        },
+        {
+          "text": "Seis fósforos",
+          "explanation": "Fósforo não compõe o anel de glicose.",
+          "correct": false
+        },
+        {
+          "text": "Apenas aminoácidos",
+          "explanation": "Glicose não é um polipeptídeo.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "carbs"
+      ]
+    },
+    {
+      "id": "bio-carbohydrates-quiz-3",
+      "topic": "carbohydrates",
+      "prompt": "A ramificação característica do glicogênio utiliza ligação:",
+      "choices": [
+        {
+          "text": "α(1→6)",
+          "explanation": "A cadeia usa α(1→4); a ramificação usa α(1→6).",
+          "correct": true
+        },
+        {
+          "text": "Peptídica",
+          "explanation": "Ligação peptídica conecta aminoácidos.",
+          "correct": false
+        },
+        {
+          "text": "Éster entre ácidos graxos",
+          "explanation": "Essa ligação é característica de outros grupos, como triacilgliceróis.",
+          "correct": false
+        },
+        {
+          "text": "β(1→4) como na celulose",
+          "explanation": "Celulose e glicogênio diferem nas ligações e na organização.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "carbs",
+        "proteins",
+        "lipids"
+      ]
+    },
+    {
+      "id": "bio-carbohydrates-quiz-4",
+      "topic": "carbohydrates",
+      "prompt": "Qual processo produz glicogênio a partir de unidades de glicose?",
+      "choices": [
+        {
+          "text": "Glicogênese",
+          "explanation": "É a síntese da reserva de glicogênio.",
+          "correct": true
+        },
+        {
+          "text": "Glicogenólise",
+          "explanation": "Degrada glicogênio.",
+          "correct": false
+        },
+        {
+          "text": "Beta-oxidação",
+          "explanation": "Degrada ácidos graxos, não sintetiza glicogênio.",
+          "correct": false
+        },
+        {
+          "text": "Proteólise",
+          "explanation": "Degrada proteínas.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "carbmet",
+        "fatmet",
+        "proteinmet"
+      ]
+    },
+    {
+      "id": "bio-lipids-quiz-1",
+      "topic": "lipids",
+      "prompt": "O triacilglicerol do modelo possui:",
+      "choices": [
+        {
+          "text": "Glicerol ligado a três ácidos graxos",
+          "explanation": "As três cadeias são ligadas por ésteres.",
+          "correct": true
+        },
+        {
+          "text": "Uma glicose ligada a três aminoácidos",
+          "explanation": "Não corresponde à estrutura de triacilglicerol.",
+          "correct": false
+        },
+        {
+          "text": "Dois filamentos de actina",
+          "explanation": "Actina é uma proteína de outra classe.",
+          "correct": false
+        },
+        {
+          "text": "Apenas um átomo de fósforo",
+          "explanation": "Triacilglicerol não é um átomo isolado.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "lipids"
+      ]
+    },
+    {
+      "id": "bio-lipids-quiz-2",
+      "topic": "lipids",
+      "prompt": "Por que fosfolipídeos formam bicamadas em água?",
+      "choices": [
+        {
+          "text": "Têm regiões polares e apolares que se organizam de modo diferente",
+          "explanation": "A organização expõe as cabeças à água e abriga as caudas no interior.",
+          "correct": true
+        },
+        {
+          "text": "São inteiramente polares e não possuem caudas",
+          "explanation": "Fosfolipídeos são anfipáticos, com caudas apolares.",
+          "correct": false
+        },
+        {
+          "text": "São cadeias de glicogênio",
+          "explanation": "Fosfolipídeos e glicogênio pertencem a classes distintas.",
+          "correct": false
+        },
+        {
+          "text": "Suas caudas devem ficar totalmente expostas à água",
+          "explanation": "As caudas apolares se organizam no interior da bicamada.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "lipids"
+      ]
+    },
+    {
+      "id": "bio-lipids-quiz-3",
+      "topic": "lipids",
+      "prompt": "Qual localização corresponde às cabeças polares da bicamada?",
+      "choices": [
+        {
+          "text": "Superfícies em contato com os meios aquosos",
+          "explanation": "As cabeças são hidrofílicas.",
+          "correct": true
+        },
+        {
+          "text": "Somente o núcleo apolar da membrana",
+          "explanation": "O interior apolar é ocupado principalmente pelas caudas.",
+          "correct": false
+        },
+        {
+          "text": "Dentro do filamento de miosina",
+          "explanation": "A pergunta trata de membrana, não de filamento contrátil.",
+          "correct": false
+        },
+        {
+          "text": "Sempre fora de qualquer célula",
+          "explanation": "Há cabeças voltadas tanto para o lado interno quanto para o externo.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "lipids"
+      ]
+    },
+    {
+      "id": "bio-lipids-quiz-4",
+      "topic": "lipids",
+      "prompt": "Uma dupla ligação cis numa cauda de ácido graxo pode:",
+      "choices": [
+        {
+          "text": "Produzir uma dobra e alterar o empacotamento",
+          "explanation": "A geometria cis dificulta o alinhamento com cadeias retas.",
+          "correct": true
+        },
+        {
+          "text": "Converter o lipídeo em aminoácido",
+          "explanation": "Não muda a classe dessa maneira.",
+          "correct": false
+        },
+        {
+          "text": "Eliminar toda a região apolar",
+          "explanation": "A cadeia continua predominantemente apolar.",
+          "correct": false
+        },
+        {
+          "text": "Criar uma ligação peptídica",
+          "explanation": "Ligação peptídica é formada entre grupos de aminoácidos.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "lipids",
+        "proteins"
+      ]
+    },
+    {
+      "id": "bio-proteins-quiz-1",
+      "topic": "proteins",
+      "prompt": "Qual grupo varia mais entre os aminoácidos e influencia suas propriedades?",
+      "choices": [
+        {
+          "text": "Cadeia lateral R",
+          "explanation": "A cadeia lateral distingue as diferentes unidades.",
+          "correct": true
+        },
+        {
+          "text": "Número de cromossomos",
+          "explanation": "Não é um grupo químico do aminoácido.",
+          "correct": false
+        },
+        {
+          "text": "Molécula inteira de glicogênio",
+          "explanation": "Glicogênio não é o grupo variável básico dos aminoácidos.",
+          "correct": false
+        },
+        {
+          "text": "Sarcômero",
+          "explanation": "Sarcômero é uma organização muscular, não uma cadeia lateral.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "proteins"
+      ]
+    },
+    {
+      "id": "bio-proteins-quiz-2",
+      "topic": "proteins",
+      "prompt": "Uma ligação peptídica conecta:",
+      "choices": [
+        {
+          "text": "Grupo carboxila de um resíduo ao grupo amino de outro",
+          "explanation": "Forma a conexão da cadeia polipeptídica.",
+          "correct": true
+        },
+        {
+          "text": "Duas cabeças de fosfolipídeo",
+          "explanation": "Não define ligação peptídica.",
+          "correct": false
+        },
+        {
+          "text": "Duas moléculas de glicose no glicogênio",
+          "explanation": "Nessa reserva, a ligação é glicosídica.",
+          "correct": false
+        },
+        {
+          "text": "Sódio e potássio numa bomba",
+          "explanation": "A bomba transporta íons; não os une por ligação peptídica.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "proteins",
+        "carbs",
+        "active"
+      ]
+    },
+    {
+      "id": "bio-proteins-quiz-3",
+      "topic": "proteins",
+      "prompt": "O dobramento tridimensional de uma única cadeia corresponde à estrutura:",
+      "choices": [
+        {
+          "text": "Terciária",
+          "explanation": "Refere-se à organização tridimensional de uma cadeia.",
+          "correct": true
+        },
+        {
+          "text": "Primária",
+          "explanation": "Primária corresponde à sequência de resíduos.",
+          "correct": false
+        },
+        {
+          "text": "Quaternária obrigatoriamente",
+          "explanation": "Quaternária envolve associação de subunidades.",
+          "correct": false
+        },
+        {
+          "text": "De glicogênio",
+          "explanation": "Glicogênio é um polissacarídeo, não uma estrutura proteica.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "proteins"
+      ]
+    },
+    {
+      "id": "bio-proteins-quiz-4",
+      "topic": "proteins",
+      "prompt": "Quando uma proteína desnatura, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Seu dobramento e sua função podem mudar",
+          "explanation": "Desnaturação afeta a organização; não equivale obrigatoriamente à quebra da sequência.",
+          "correct": true
+        },
+        {
+          "text": "Ela sempre vira glicose",
+          "explanation": "Desnaturar não converte uma proteína em carboidrato.",
+          "correct": false
+        },
+        {
+          "text": "Todas as ligações peptídicas precisam ser rompidas",
+          "explanation": "Alterações de dobramento podem ocorrer sem essa ruptura.",
+          "correct": false
+        },
+        {
+          "text": "Sua atividade sempre aumenta",
+          "explanation": "A perda da conformação funcional pode reduzir a atividade.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "proteins",
+        "enzymes"
+      ]
+    },
+    {
+      "id": "bio-muscle-quiz-1",
+      "topic": "muscle",
+      "prompt": "Durante o encurtamento do sarcômero, o que ocorre com os filamentos?",
+      "choices": [
+        {
+          "text": "Deslizam e aumentam sua sobreposição",
+          "explanation": "Os comprimentos dos filamentos são mantidos; a distância entre as linhas Z diminui.",
+          "correct": true
+        },
+        {
+          "text": "Cada actina vira miosina",
+          "explanation": "As proteínas mantêm identidades e funções distintas.",
+          "correct": false
+        },
+        {
+          "text": "Todos se tornam mais curtos",
+          "explanation": "O modelo de deslizamento não exige encurtar os filamentos.",
+          "correct": false
+        },
+        {
+          "text": "As linhas Z se afastam obrigatoriamente",
+          "explanation": "Elas se aproximam durante o encurtamento descrito.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "muscle"
+      ]
+    },
+    {
+      "id": "bio-muscle-quiz-2",
+      "topic": "muscle",
+      "prompt": "O Ca²⁺ regula a exposição dos locais de ligação da miosina ao ligar-se a:",
+      "choices": [
+        {
+          "text": "Troponina",
+          "explanation": "A ligação altera o complexo regulador e a posição da tropomiosina.",
+          "correct": true
+        },
+        {
+          "text": "Tropomiosina diretamente como receptor principal",
+          "explanation": "No mecanismo estudado, o receptor do Ca²⁺ é a troponina.",
+          "correct": false
+        },
+        {
+          "text": "Glicogênio",
+          "explanation": "A reserva de carboidrato não exerce esse papel regulador.",
+          "correct": false
+        },
+        {
+          "text": "Colesterol",
+          "explanation": "Colesterol não é o regulador descrito do filamento fino.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "muscle"
+      ]
+    },
+    {
+      "id": "bio-muscle-quiz-3",
+      "topic": "muscle",
+      "prompt": "Qual evento favorece o desligamento da cabeça de miosina da actina?",
+      "choices": [
+        {
+          "text": "Ligação de uma nova molécula de ATP",
+          "explanation": "A ligação de ATP permite a dissociação; a hidrólise reposiciona a cabeça.",
+          "correct": true
+        },
+        {
+          "text": "Ausência permanente de ATP",
+          "explanation": "Sem ATP, a ponte não se desliga pelo mecanismo normal.",
+          "correct": false
+        },
+        {
+          "text": "Quebra do filamento fino inteiro",
+          "explanation": "Desligamento é uma etapa do ciclo, não destruição do filamento.",
+          "correct": false
+        },
+        {
+          "text": "Conversão de troponina em glicogênio",
+          "explanation": "Não existe essa conversão no mecanismo estudado.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "muscle"
+      ]
+    },
+    {
+      "id": "bio-muscle-quiz-4",
+      "topic": "muscle",
+      "prompt": "Por que relaxamento muscular também exige energia?",
+      "choices": [
+        {
+          "text": "Bombas recolhem Ca²⁺ ao retículo usando ATP",
+          "explanation": "A redução de Ca²⁺ no sarcoplasma depende de transporte ativo.",
+          "correct": true
+        },
+        {
+          "text": "Porque relaxar significa fabricar outra miosina a cada ciclo",
+          "explanation": "O ciclo não exige substituir toda a proteína.",
+          "correct": false
+        },
+        {
+          "text": "Porque a actina deve desaparecer",
+          "explanation": "Actina permanece no filamento.",
+          "correct": false
+        },
+        {
+          "text": "Porque cálcio precisa virar sódio",
+          "explanation": "Íons não se transformam dessa forma no relaxamento.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "muscle",
+        "active"
+      ]
+    },
+    {
+      "id": "bio-glycolysis-quiz-1",
+      "topic": "glycolysis",
+      "prompt": "Uma glicose consome 2 ATP e gera 4 ATP na glicólise. Qual o saldo?",
+      "choices": [
+        {
+          "text": "2 ATP",
+          "explanation": "Saldo é produção menos gasto: 4−2=2.",
+          "correct": true
+        },
+        {
+          "text": "4 ATP",
+          "explanation": "É a produção bruta, sem descontar o investimento.",
+          "correct": false
+        },
+        {
+          "text": "6 ATP",
+          "explanation": "Soma gasto e produção, em vez de subtrair.",
+          "correct": false
+        },
+        {
+          "text": "0 ATP",
+          "explanation": "A via tem ganho líquido de 2 ATP nesse balanço.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "glycolysis"
+      ]
+    },
+    {
+      "id": "bio-glycolysis-quiz-2",
+      "topic": "glycolysis",
+      "prompt": "Qual local corresponde à glicólise?",
+      "choices": [
+        {
+          "text": "Citosol",
+          "explanation": "As reações da via ocorrem no citosol.",
+          "correct": true
+        },
+        {
+          "text": "Somente matriz mitocondrial",
+          "explanation": "A matriz é associada a outras vias, como Krebs.",
+          "correct": false
+        },
+        {
+          "text": "Somente interior do núcleo",
+          "explanation": "Não é o local da glicólise.",
+          "correct": false
+        },
+        {
+          "text": "Somente espaço extracelular",
+          "explanation": "A via ocorre dentro da célula.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "glycolysis",
+        "krebs"
+      ]
+    },
+    {
+      "id": "bio-glycolysis-quiz-3",
+      "topic": "glycolysis",
+      "prompt": "No fim da glicólise, uma glicose de seis carbonos origina:",
+      "choices": [
+        {
+          "text": "Dois piruvatos de três carbonos",
+          "explanation": "Os seis carbonos são distribuídos entre os dois produtos.",
+          "correct": true
+        },
+        {
+          "text": "Um piruvato de seis carbonos",
+          "explanation": "Piruvato tem três carbonos.",
+          "correct": false
+        },
+        {
+          "text": "Seis moléculas de acetil-CoA diretamente",
+          "explanation": "Acetil-CoA é gerado numa etapa posterior; esse número não corresponde à via.",
+          "correct": false
+        },
+        {
+          "text": "Um filamento de miosina",
+          "explanation": "Glicólise não sintetiza miosina.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "glycolysis",
+        "krebs"
+      ]
+    },
+    {
+      "id": "bio-glycolysis-quiz-4",
+      "topic": "glycolysis",
+      "prompt": "A conversão de piruvato em lactato ajuda a manter a via porque:",
+      "choices": [
+        {
+          "text": "Regenera NAD⁺",
+          "explanation": "NAD⁺ é necessário à etapa de oxidação da glicólise.",
+          "correct": true
+        },
+        {
+          "text": "Transforma todo NADH em ATP diretamente",
+          "explanation": "Essa reação não converte NADH diretamente em ATP.",
+          "correct": false
+        },
+        {
+          "text": "Produz obrigatoriamente toda a dor muscular tardia",
+          "explanation": "Essa dor não é explicada por acúmulo persistente de lactato.",
+          "correct": false
+        },
+        {
+          "text": "Só pode ocorrer se não existir O₂ na célula",
+          "explanation": "Lactato também pode ser produzido com O₂ disponível.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "fermentation",
+        "glycolysis",
+        "lactate",
+        "soreness"
+      ]
+    },
+    {
+      "id": "bio-krebs-quiz-1",
+      "topic": "krebs",
+      "prompt": "Acetil-CoA (2C) combina-se com oxaloacetato (4C) para formar:",
+      "choices": [
+        {
+          "text": "Citrato (6C)",
+          "explanation": "Dois mais quatro carbonos formam o intermediário de seis carbonos.",
+          "correct": true
+        },
+        {
+          "text": "Piruvato (3C)",
+          "explanation": "Piruvato está antes da entrada via acetil-CoA, não é esse produto de condensação.",
+          "correct": false
+        },
+        {
+          "text": "Glicose (6C) diretamente",
+          "explanation": "A combinação no ciclo forma citrato, não glicose.",
+          "correct": false
+        },
+        {
+          "text": "Um aminoácido obrigatório",
+          "explanation": "O produto dessa etapa é citrato.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "krebs"
+      ]
+    },
+    {
+      "id": "bio-krebs-quiz-2",
+      "topic": "krebs",
+      "prompt": "Por uma volta do ciclo de Krebs, qual balanço está correto?",
+      "choices": [
+        {
+          "text": "3 NADH, 1 FADH₂, 1 GTP equivalente e 2 CO₂",
+          "explanation": "É o balanço por acetil-CoA, sem incluir a conversão anterior do piruvato.",
+          "correct": true
+        },
+        {
+          "text": "2 ATP líquidos e 2 piruvatos",
+          "explanation": "Esse é um balanço associado à glicólise.",
+          "correct": false
+        },
+        {
+          "text": "6 NADH e 2 FADH₂ por uma única volta",
+          "explanation": "Esses valores correspondem a duas voltas.",
+          "correct": false
+        },
+        {
+          "text": "Nenhum carreador de elétrons",
+          "explanation": "O ciclo forma NADH e FADH₂.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "krebs",
+        "glycolysis"
+      ]
+    },
+    {
+      "id": "bio-krebs-quiz-3",
+      "topic": "krebs",
+      "prompt": "Qual composto precisa ser regenerado para fechar o ciclo?",
+      "choices": [
+        {
+          "text": "Oxaloacetato",
+          "explanation": "Permite a próxima combinação com acetil-CoA.",
+          "correct": true
+        },
+        {
+          "text": "Uma nova molécula inteira de glicose",
+          "explanation": "Glicose não é regenerada a cada volta de Krebs.",
+          "correct": false
+        },
+        {
+          "text": "Actina",
+          "explanation": "Actina não fecha esse ciclo metabólico.",
+          "correct": false
+        },
+        {
+          "text": "O₂ a partir de CO₂",
+          "explanation": "O ciclo não produz O₂ dessa forma.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "krebs"
+      ]
+    },
+    {
+      "id": "bio-krebs-quiz-4",
+      "topic": "krebs",
+      "prompt": "Como Krebs se relaciona com o uso de O₂?",
+      "choices": [
+        {
+          "text": "Depende indiretamente da reoxidação dos carreadores pela cadeia",
+          "explanation": "O₂ é aceptor final na cadeia, e não reagente direto de cada etapa do ciclo.",
+          "correct": true
+        },
+        {
+          "text": "O₂ liga-se ao citrato em todas as etapas",
+          "explanation": "Isso não descreve as reações do ciclo.",
+          "correct": false
+        },
+        {
+          "text": "Krebs produz todo O₂ usado na respiração",
+          "explanation": "O ciclo não fornece esse O₂.",
+          "correct": false
+        },
+        {
+          "text": "Não existe relação com a cadeia respiratória",
+          "explanation": "NADH e FADH₂ conectam o ciclo à cadeia.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "krebs",
+        "chain"
+      ]
+    },
+    {
+      "id": "bio-oxidative-quiz-1",
+      "topic": "oxidative",
+      "prompt": "O aceptor final de elétrons na cadeia mitocondrial é:",
+      "choices": [
+        {
+          "text": "O₂",
+          "explanation": "Recebe elétrons no fim da cadeia e participa da formação de água.",
+          "correct": true
+        },
+        {
+          "text": "Glicogênio",
+          "explanation": "É reserva de carboidrato, não o aceptor final dessa cadeia.",
+          "correct": false
+        },
+        {
+          "text": "Actina",
+          "explanation": "Actina participa do filamento fino, não exerce esse papel.",
+          "correct": false
+        },
+        {
+          "text": "ATP sintase",
+          "explanation": "Acopla fluxo de prótons à síntese de ATP; não é o aceptor final.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "chain"
+      ]
+    },
+    {
+      "id": "bio-oxidative-quiz-2",
+      "topic": "oxidative",
+      "prompt": "O que atravessa a ATP sintase no mecanismo estudado?",
+      "choices": [
+        {
+          "text": "Prótons H⁺ retornando à matriz",
+          "explanation": "O fluxo é acoplado à formação de ATP.",
+          "correct": true
+        },
+        {
+          "text": "Cromossomos inteiros",
+          "explanation": "Não atravessam a ATP sintase.",
+          "correct": false
+        },
+        {
+          "text": "Filamentos de actina",
+          "explanation": "Não são transportados pela ATP sintase.",
+          "correct": false
+        },
+        {
+          "text": "Glicogênio inteiro",
+          "explanation": "Glicogênio não passa por esse complexo.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "chain"
+      ]
+    },
+    {
+      "id": "bio-oxidative-quiz-3",
+      "topic": "oxidative",
+      "prompt": "Qual complexo respiratório NÃO bombeia prótons?",
+      "choices": [
+        {
+          "text": "Complexo II",
+          "explanation": "Transfere elétrons, mas não realiza o bombeamento de H⁺ mostrado nos outros três.",
+          "correct": true
+        },
+        {
+          "text": "Complexo I",
+          "explanation": "Complexo I contribui para o bombeamento.",
+          "correct": false
+        },
+        {
+          "text": "Complexo III",
+          "explanation": "Complexo III contribui para o bombeamento.",
+          "correct": false
+        },
+        {
+          "text": "Complexo IV",
+          "explanation": "Complexo IV contribui para o bombeamento e reduz O₂.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "chain"
+      ]
+    },
+    {
+      "id": "bio-oxidative-quiz-4",
+      "topic": "oxidative",
+      "prompt": "A energia diretamente usada pela ATP sintase vem de:",
+      "choices": [
+        {
+          "text": "Gradiente eletroquímico de H⁺",
+          "explanation": "A energia do gradiente é acoplada à síntese de ATP.",
+          "correct": true
+        },
+        {
+          "text": "Encurtamento obrigatório do DNA",
+          "explanation": "Não descreve o mecanismo da ATP sintase.",
+          "correct": false
+        },
+        {
+          "text": "Quebra de actina em cada volta",
+          "explanation": "A energia não vem da destruição de actina.",
+          "correct": false
+        },
+        {
+          "text": "O₂ convertido em glicogênio",
+          "explanation": "Não existe essa conversão no mecanismo estudado.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "chain",
+        "atp"
+      ]
+    },
+    {
+      "id": "bio-beta-quiz-1",
+      "topic": "beta",
+      "prompt": "No exemplo saturado par C16, quantos acetil-CoA e ciclos são esperados?",
+      "choices": [
+        {
+          "text": "8 acetil-CoA e 7 ciclos",
+          "explanation": "Acetil-CoA=n/2; ciclos=n/2−1. A última clivagem gera dois acetil-CoA.",
+          "correct": true
+        },
+        {
+          "text": "7 acetil-CoA e 8 ciclos",
+          "explanation": "Os valores foram invertidos.",
+          "correct": false
+        },
+        {
+          "text": "16 acetil-CoA e 16 ciclos",
+          "explanation": "Cada grupo acetil tem dois carbonos, não um.",
+          "correct": false
+        },
+        {
+          "text": "2 piruvatos e 2 ATP líquidos",
+          "explanation": "Esse é um balanço da glicólise, não da beta-oxidação.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "fatmet",
+        "glycolysis"
+      ]
+    },
+    {
+      "id": "bio-beta-quiz-2",
+      "topic": "beta",
+      "prompt": "Qual é a diferença entre lipólise e beta-oxidação?",
+      "choices": [
+        {
+          "text": "Lipólise libera ácidos graxos; beta-oxidação degrada cadeias ativadas",
+          "explanation": "São etapas distintas do aproveitamento dos lipídeos.",
+          "correct": true
+        },
+        {
+          "text": "Ambas sintetizam apenas glicogênio",
+          "explanation": "Glicogênese é outra via.",
+          "correct": false
+        },
+        {
+          "text": "Beta-oxidação é a formação de uma ligação peptídica",
+          "explanation": "Formação de proteínas não define beta-oxidação.",
+          "correct": false
+        },
+        {
+          "text": "Lipólise duplica DNA",
+          "explanation": "Duplicação do DNA é replicação.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "fatmet"
+      ]
+    },
+    {
+      "id": "bio-beta-quiz-3",
+      "topic": "beta",
+      "prompt": "O produto de dois carbonos que conecta a beta-oxidação a Krebs é:",
+      "choices": [
+        {
+          "text": "Acetil-CoA",
+          "explanation": "O grupo acetil pode entrar no ciclo de Krebs.",
+          "correct": true
+        },
+        {
+          "text": "Glicose",
+          "explanation": "Glicose tem seis carbonos e não é o produto pedido.",
+          "correct": false
+        },
+        {
+          "text": "Piruvato",
+          "explanation": "Piruvato tem três carbonos e não é a unidade liberada na clivagem típica.",
+          "correct": false
+        },
+        {
+          "text": "Troponina",
+          "explanation": "Troponina é uma proteína reguladora muscular.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "fatmet",
+        "krebs"
+      ]
+    },
+    {
+      "id": "bio-beta-quiz-4",
+      "topic": "beta",
+      "prompt": "Por que a fórmula n/2−1 precisa ser usada com as hipóteses do simulador?",
+      "choices": [
+        {
+          "text": "O exemplo é uma cadeia saturada com número par de carbonos",
+          "explanation": "Cadeias ímpares e insaturadas apresentam particularidades que não estão nesse balanço.",
+          "correct": true
+        },
+        {
+          "text": "Porque todo lipídeo tem exatamente 16 carbonos",
+          "explanation": "Há ácidos graxos de diferentes comprimentos.",
+          "correct": false
+        },
+        {
+          "text": "Porque cada acetil-CoA é diretamente um ATP",
+          "explanation": "Acetil-CoA e ATP são moléculas distintas.",
+          "correct": false
+        },
+        {
+          "text": "Porque a via só existe fora das células",
+          "explanation": "A via ocorre em compartimentos celulares.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "fatmet"
+      ]
+    },
+    {
+      "id": "bio-anabolism-quiz-1",
+      "topic": "anabolism",
+      "prompt": "Qual exemplo é anabólico?",
+      "choices": [
+        {
+          "text": "Síntese de glicogênio",
+          "explanation": "Constrói uma molécula de reserva a partir de unidades menores.",
+          "correct": true
+        },
+        {
+          "text": "Beta-oxidação de ácidos graxos",
+          "explanation": "É uma via de degradação.",
+          "correct": false
+        },
+        {
+          "text": "Glicogenólise",
+          "explanation": "Degrada glicogênio.",
+          "correct": false
+        },
+        {
+          "text": "Proteólise",
+          "explanation": "Degrada proteínas.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "metabolism",
+        "carbmet",
+        "fatmet",
+        "proteinmet"
+      ]
+    },
+    {
+      "id": "bio-anabolism-quiz-2",
+      "topic": "anabolism",
+      "prompt": "O que orienta a sequência de aminoácidos na tradução?",
+      "choices": [
+        {
+          "text": "RNA mensageiro lido pelo ribossomo",
+          "explanation": "Os códons orientam a incorporação com participação de RNAs transportadores.",
+          "correct": true
+        },
+        {
+          "text": "Escolha completamente aleatória do músculo",
+          "explanation": "A sequência tem informação codificada.",
+          "correct": false
+        },
+        {
+          "text": "A ordem dos íons na bomba de sódio",
+          "explanation": "Transporte de íons não determina a sequência proteica.",
+          "correct": false
+        },
+        {
+          "text": "O número de moléculas de água sozinho",
+          "explanation": "Não codifica a ordem dos resíduos.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "translation"
+      ]
+    },
+    {
+      "id": "bio-anabolism-quiz-3",
+      "topic": "anabolism",
+      "prompt": "Por que o anabolismo exige energia?",
+      "choices": [
+        {
+          "text": "A construção usa reações acopladas e substratos ativados",
+          "explanation": "Energia e materiais são necessários à síntese.",
+          "correct": true
+        },
+        {
+          "text": "Toda construção libera ATP sem nenhum gasto",
+          "explanation": "Síntese não é energeticamente gratuita.",
+          "correct": false
+        },
+        {
+          "text": "Porque precisa destruir todos os ribossomos",
+          "explanation": "Ribossomos participam da síntese e não são destruídos a cada molécula.",
+          "correct": false
+        },
+        {
+          "text": "Porque glicogênio é um íon",
+          "explanation": "Glicogênio é um polímero de glicose.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "metabolism",
+        "translation",
+        "carbmet"
+      ]
+    },
+    {
+      "id": "bio-anabolism-quiz-4",
+      "topic": "anabolism",
+      "prompt": "Qual afirmação sobre construção e degradação é correta?",
+      "choices": [
+        {
+          "text": "Vias anabólicas e catabólicas têm etapas e regulação próprias",
+          "explanation": "Nem toda reação de degradação é simplesmente invertida para construir.",
+          "correct": true
+        },
+        {
+          "text": "São nomes do mesmo processo sem diferença",
+          "explanation": "As funções gerais e os fluxos são diferentes.",
+          "correct": false
+        },
+        {
+          "text": "Síntese proteica não utiliza aminoácidos",
+          "explanation": "Aminoácidos são incorporados à cadeia.",
+          "correct": false
+        },
+        {
+          "text": "Glicogênese e glicogenólise sempre são a mesma enzima funcionando ao contrário",
+          "explanation": "As vias usam mecanismos e enzimas diferentes.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "metabolism",
+        "carbmet",
+        "translation"
+      ]
+    },
+    {
+      "id": "bio-water-quiz-1",
+      "topic": "water",
+      "prompt": "Por ciclo, a Na⁺/K⁺-ATPase do modelo transporta:",
+      "choices": [
+        {
+          "text": "3 Na⁺ para fora e 2 K⁺ para dentro",
+          "explanation": "A bomba utiliza ATP e mantém gradientes.",
+          "correct": true
+        },
+        {
+          "text": "2 Na⁺ para fora e 3 K⁺ para dentro",
+          "explanation": "A proporção característica foi invertida.",
+          "correct": false
+        },
+        {
+          "text": "3 Na⁺ para dentro e 2 K⁺ para fora",
+          "explanation": "Os sentidos foram invertidos.",
+          "correct": false
+        },
+        {
+          "text": "Somente água, sem gasto de energia",
+          "explanation": "Isso não descreve a bomba iônica.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "active",
+        "ions"
+      ]
+    },
+    {
+      "id": "bio-water-quiz-2",
+      "topic": "water",
+      "prompt": "No exemplo com soluto não penetrante mais concentrado de um lado, a osmose tende a mover:",
+      "choices": [
+        {
+          "text": "Água para esse lado",
+          "explanation": "A água tende ao lado com maior concentração de partículas efetivas no exemplo.",
+          "correct": true
+        },
+        {
+          "text": "Apenas o soluto através da barreira",
+          "explanation": "O exemplo impede sua passagem e estuda o fluxo de água.",
+          "correct": false
+        },
+        {
+          "text": "Na⁺ obrigatoriamente contra qualquer gradiente",
+          "explanation": "Osmose não é a bomba de Na⁺.",
+          "correct": false
+        },
+        {
+          "text": "Toda a actina para fora da célula",
+          "explanation": "Não é o processo descrito.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "passive"
+      ]
+    },
+    {
+      "id": "bio-water-quiz-3",
+      "topic": "water",
+      "prompt": "A entrada rápida de Na⁺ por canais pode contribuir para:",
+      "choices": [
+        {
+          "text": "Despolarização da membrana",
+          "explanation": "A entrada de carga positiva modifica o potencial.",
+          "correct": true
+        },
+        {
+          "text": "Síntese direta de glicogênio",
+          "explanation": "O fluxo não é a via de síntese da reserva.",
+          "correct": false
+        },
+        {
+          "text": "Transformação de Na⁺ em K⁺",
+          "explanation": "Um íon não é convertido no outro nesse processo.",
+          "correct": false
+        },
+        {
+          "text": "Beta-oxidação no espaço extracelular",
+          "explanation": "Não é o papel do canal descrito.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "potential",
+        "active"
+      ]
+    },
+    {
+      "id": "bio-water-quiz-4",
+      "topic": "water",
+      "prompt": "Na ativação do músculo esquelético estudado, Ca²⁺ sai principalmente do:",
+      "choices": [
+        {
+          "text": "Retículo sarcoplasmático para o sarcoplasma",
+          "explanation": "A liberação intracelular permite sua ligação à troponina.",
+          "correct": true
+        },
+        {
+          "text": "Glicogênio transformado em cálcio",
+          "explanation": "Glicogênio não vira um elemento químico.",
+          "correct": false
+        },
+        {
+          "text": "Complexo de cromossomos",
+          "explanation": "Não é o reservatório descrito de cálcio.",
+          "correct": false
+        },
+        {
+          "text": "Filamento de actina destruído a cada ciclo",
+          "explanation": "Actina não precisa ser destruída para liberar esse cálcio.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "muscle"
+      ]
+    },
+    {
+      "id": "bio-acidbase-quiz-1",
+      "topic": "acidbase",
+      "prompt": "Se o pH diminui uma unidade, a concentração de H⁺:",
+      "choices": [
+        {
+          "text": "Aumenta dez vezes",
+          "explanation": "pH é logarítmico e varia inversamente a H⁺.",
+          "correct": true
+        },
+        {
+          "text": "Aumenta apenas uma unidade linear",
+          "explanation": "A escala não é linear.",
+          "correct": false
+        },
+        {
+          "text": "Diminui dez vezes",
+          "explanation": "Esse sentido corresponde a aumento do pH.",
+          "correct": false
+        },
+        {
+          "text": "Não muda",
+          "explanation": "A concentração de H⁺ define o pH.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "water",
+        "acidbase"
+      ]
+    },
+    {
+      "id": "bio-acidbase-quiz-2",
+      "topic": "acidbase",
+      "prompt": "Qual afirmação sobre tampões é correta?",
+      "choices": [
+        {
+          "text": "Atenuam variações de pH",
+          "explanation": "Não eliminam todas as mudanças nem substituem a regulação fisiológica.",
+          "correct": true
+        },
+        {
+          "text": "Impedem qualquer variação para sempre",
+          "explanation": "Sua capacidade é limitada e depende do sistema.",
+          "correct": false
+        },
+        {
+          "text": "Sempre retiram todo CO₂ do corpo",
+          "explanation": "Ventilação participa da eliminação de CO₂.",
+          "correct": false
+        },
+        {
+          "text": "São necessariamente filamentos de actina",
+          "explanation": "Tampões são sistemas químicos; actina não define o sistema mostrado.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "acidbase"
+      ]
+    },
+    {
+      "id": "bio-acidbase-quiz-3",
+      "topic": "acidbase",
+      "prompt": "Qual relação de órgãos e funções está correta?",
+      "choices": [
+        {
+          "text": "Pulmões eliminam CO₂; rins manejam ácidos e bicarbonato",
+          "explanation": "Os mecanismos se complementam no equilíbrio ácido-base.",
+          "correct": true
+        },
+        {
+          "text": "Pulmões fabricam todos os cromossomos",
+          "explanation": "Não é a função relacionada ao equilíbrio ácido-base.",
+          "correct": false
+        },
+        {
+          "text": "Rins apenas transportam actina",
+          "explanation": "Rins participam da excreção e do manejo ácido-base.",
+          "correct": false
+        },
+        {
+          "text": "Nenhum órgão influencia o pH",
+          "explanation": "Ventilação e função renal são fundamentais.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "acidbase"
+      ]
+    },
+    {
+      "id": "bio-acidbase-quiz-4",
+      "topic": "acidbase",
+      "prompt": "Qual distinção é correta?",
+      "choices": [
+        {
+          "text": "Acidemia é pH baixo; acidose é um processo acidificante",
+          "explanation": "Compensação e processos mistos podem modificar o pH observado.",
+          "correct": true
+        },
+        {
+          "text": "Toda acidose sempre implica pH baixo sem exceção",
+          "explanation": "Outros processos e compensações podem influenciar o valor final.",
+          "correct": false
+        },
+        {
+          "text": "Alcalemia sempre significa pH baixo",
+          "explanation": "Alcalemia descreve pH acima da faixa habitual.",
+          "correct": false
+        },
+        {
+          "text": "Acidemia é uma ligação peptídica",
+          "explanation": "São conceitos de níveis diferentes.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "acidbase"
+      ]
+    },
+    {
+      "id": "bio-enzymes-quiz-1",
+      "topic": "enzymes",
+      "prompt": "Uma enzima acelera a reação principalmente por:",
+      "choices": [
+        {
+          "text": "Diminuir a energia de ativação",
+          "explanation": "A catálise facilita atingir o estado de transição.",
+          "correct": true
+        },
+        {
+          "text": "Mudar obrigatoriamente a posição de equilíbrio",
+          "explanation": "A enzima não muda por si a posição do equilíbrio.",
+          "correct": false
+        },
+        {
+          "text": "Aumentar sempre o ΔG",
+          "explanation": "ΔG não é alterado desse modo pela catálise.",
+          "correct": false
+        },
+        {
+          "text": "Ser destruída a cada molécula de produto",
+          "explanation": "A enzima pode participar de novos ciclos.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "enzymes"
+      ]
+    },
+    {
+      "id": "bio-enzymes-quiz-2",
+      "topic": "enzymes",
+      "prompt": "No modelo de Michaelis–Menten, quando [S]=Km, v é:",
+      "choices": [
+        {
+          "text": "Vmax/2",
+          "explanation": "Substituir [S] por Km resulta em Vmax·Km/(2Km).",
+          "correct": true
+        },
+        {
+          "text": "Vmax",
+          "explanation": "Isso é um limite de saturação, não o valor em [S]=Km.",
+          "correct": false
+        },
+        {
+          "text": "Zero",
+          "explanation": "Com substrato positivo e enzima funcional, a equação não fornece zero.",
+          "correct": false
+        },
+        {
+          "text": "Duas vezes Vmax",
+          "explanation": "A velocidade do modelo não ultrapassa Vmax.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "enzymes",
+        "kinetics"
+      ]
+    },
+    {
+      "id": "bio-enzymes-quiz-3",
+      "topic": "enzymes",
+      "prompt": "Ao aumentar muito [S] com a mesma enzima no modelo, a velocidade:",
+      "choices": [
+        {
+          "text": "Aproxima-se de Vmax",
+          "explanation": "A saturação dos sítios limita o aumento.",
+          "correct": true
+        },
+        {
+          "text": "Cresce linearmente sem limite",
+          "explanation": "Michaelis–Menten prevê uma curva de saturação.",
+          "correct": false
+        },
+        {
+          "text": "Necessariamente vira negativa",
+          "explanation": "A equação com valores positivos não produz velocidade negativa.",
+          "correct": false
+        },
+        {
+          "text": "Transforma o substrato em uma enzima nova",
+          "explanation": "A reação estudada gera produtos, não multiplica enzimas por esse mecanismo.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "enzymes",
+        "kinetics"
+      ]
+    },
+    {
+      "id": "bio-enzymes-quiz-4",
+      "topic": "enzymes",
+      "prompt": "Qual afirmação sobre temperatura e pH é adequada?",
+      "choices": [
+        {
+          "text": "Seus efeitos e ótimos variam conforme a enzima",
+          "explanation": "Alterações podem afetar velocidade, cargas e estabilidade; não há ótimo universal.",
+          "correct": true
+        },
+        {
+          "text": "Toda enzima funciona melhor a 70 °C e pH 7",
+          "explanation": "Não existe esse padrão universal.",
+          "correct": false
+        },
+        {
+          "text": "Frio sempre rompe todas as ligações peptídicas",
+          "explanation": "Redução de velocidade não equivale a essa ruptura.",
+          "correct": false
+        },
+        {
+          "text": "Uma curva isolada determina a temperatura segura de um tecido",
+          "explanation": "Resposta e segurança do tecido exigem informações adicionais.",
+          "correct": false
+        }
+      ],
+      "sources": [
+        "enzymes",
+        "proteins"
+      ]
+    }
+  ],
+  "sources": {
+    "carbs": {
+      "label": "Carboidratos — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+    },
+    "lipids": {
+      "label": "Lipídeos — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/3-3-lipids"
+    },
+    "proteins": {
+      "label": "Proteínas — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+    },
+    "muscle": {
+      "label": "Contração e relaxamento — OpenStax A&P 2e",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation"
+    },
+    "structure": {
+      "label": "Músculo esquelético — OpenStax A&P 2e",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle"
+    },
+    "metabolism": {
+      "label": "Energia e metabolismo — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
+    },
+    "atp": {
+      "label": "ATP — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
+    },
+    "glycolysis": {
+      "label": "Glicólise — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/7-2-glycolysis"
+    },
+    "krebs": {
+      "label": "Piruvato e ciclo de Krebs — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle"
+    },
+    "chain": {
+      "label": "Fosforilação oxidativa — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+    },
+    "fermentation": {
+      "label": "Fermentação — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen"
+    },
+    "carbmet": {
+      "label": "Metabolismo de carboidratos — OpenStax A&P 2e",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-2-carbohydrate-metabolism"
+    },
+    "fatmet": {
+      "label": "Metabolismo de lipídeos — OpenStax A&P 2e",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-3-lipid-metabolism"
+    },
+    "proteinmet": {
+      "label": "Metabolismo de proteínas — OpenStax A&P 2e",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-4-protein-metabolism"
+    },
+    "translation": {
+      "label": "Tradução — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    },
+    "water": {
+      "label": "Propriedades da água — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/2-2-water"
+    },
+    "passive": {
+      "label": "Transporte passivo — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+    },
+    "active": {
+      "label": "Transporte ativo — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+    },
+    "fluids": {
+      "label": "Compartimentos de fluidos — OpenStax A&P 2e",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-1-body-fluids-and-fluid-compartments"
+    },
+    "ions": {
+      "label": "Equilíbrio de eletrólitos — OpenStax A&P 2e",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-3-electrolyte-balance"
+    },
+    "potential": {
+      "label": "Potencial de ação — OpenStax A&P 2e",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+    },
+    "acidbase": {
+      "label": "Equilíbrio ácido-base — OpenStax A&P 2e",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-4-acid-base-balance"
+    },
+    "enzymes": {
+      "label": "Enzimas — OpenStax Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    "kinetics": {
+      "label": "Cinética enzimática — MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/5-07sc-biological-chemistry-i-fall-2013/b4fd2e5ca7f7bfcffd8f98ca6afff53d_MIT5_07SCF13_Lec7_8.pdf"
+    },
+    "lactate": {
+      "label": "Lactato no metabolismo — Hui et al., Nature (2017)",
+      "url": "https://www.nature.com/articles/nature24057"
+    },
+    "soreness": {
+      "label": "Lactato e dor muscular tardia — Schwane et al. (1983)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27409551/"
+    },
+    "bloodph": {
+      "label": "Gasometria arterial — MedlinePlus / NIH",
+      "url": "https://medlineplus.gov/lab-tests/arterial-blood-gas-abg-test/"
+    }
+  },
+  "note": "Modelos 3D esquemáticos, sem escala molecular ou previsão clínica. Conteúdo autoral de estudo, com referências para consulta e sem revisão profissional independente."
+}

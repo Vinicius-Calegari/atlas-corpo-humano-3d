@@ -30,6 +30,11 @@ const geneticsTemplate=await fs.readFile(path.join(root,'src/genetics.template.h
 await fs.writeFile(path.join(root,'dist/genetics.html'),geneticsTemplate.replace('__GENETICS_PAYLOAD__',JSON.stringify(genetics).replaceAll('<','\\u003c')));
 await fs.writeFile(path.join(root,'dist/data/genetics.json'),JSON.stringify(genetics));
 await build({entryPoints:[path.join(root,'src/genetics-viewer.js')],bundle:true,minify:true,format:'esm',target:['es2020'],outfile:path.join(root,'dist/genetics.js')});
+const biochemistry=await readJSON('biochemistry.json');
+const biochemistryTemplate=await fs.readFile(path.join(root,'src/biochemistry.template.html'),'utf8');
+await fs.writeFile(path.join(root,'dist/biochemistry.html'),biochemistryTemplate.replace('__BIOCHEMISTRY_PAYLOAD__',JSON.stringify(biochemistry).replaceAll('<','\\u003c')));
+await fs.writeFile(path.join(root,'dist/data/biochemistry.json'),JSON.stringify(biochemistry));
+await build({entryPoints:[path.join(root,'src/biochemistry-viewer.js')],bundle:true,minify:true,format:'esm',target:['es2020'],outfile:path.join(root,'dist/biochemistry.js')});
 for(const name of ['study','bone-repair'])await fs.copyFile(path.join(root,'src',name+'.template.html'),path.join(root,'dist',name+'.html'));
 await fs.cp(path.join(root,'src/assets'),path.join(root,'dist/assets'),{recursive:true});
 await fs.copyFile(path.join(root,'src/start-atlas.sh'),path.join(root,'dist/start-atlas.sh'));
