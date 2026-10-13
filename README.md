@@ -165,3 +165,7 @@ Verificação visual da Bioquímica publicada:
 ![Área de Bioquímica 3D](docs/biochemistry-preview.jpg)
 
 ![Explicações no teste de Bioquímica](docs/biochemistry-quiz.jpg)
+
+Controle contínuo de pH publicado (4.5.1): teclado e arraste conferidos. O exemplo abaixo foi ajustado por arraste para pH 8,9; ocupação de H+ no sítio ativo, barra de atividade e velocidade mudam junto com o controle.
+
+![Simulador de pH na enzima hipotética](docs/biochemistry-ph-preview.jpg)
