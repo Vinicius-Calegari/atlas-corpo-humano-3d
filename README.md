@@ -26,7 +26,7 @@ python -m http.server 8000 --directory dist
 ```
 
 Acesse `/`, `/female.html`, `/genetics.html`, `/biochemistry.html`, `/study.html` e `/bone-repair.html`.
-O visualizador anatômico requer WebGL e aceleração gráfica. As áreas de genética e bioquímica usam Canvas e continua disponível em navegadores sem WebGL.
+O visualizador anatômico requer WebGL e aceleração gráfica. As áreas de genética e bioquímica usam Canvas e continuam disponíveis em navegadores sem WebGL.
 Os modelos e o decodificador Draco são servidos localmente. As fichas são a mesma fonte de dados do atlas e da página de estudo.
 
 ## Compilar e verificar
@@ -159,3 +159,9 @@ A curva enzimática utiliza a equação de Michaelis–Menten, Km=2 mM e Vmax de
 Referências consultáveis por tema: OpenStax Biology 2e e Anatomy and Physiology 2e, MIT OpenCourseWare (cinética), MedlinePlus/NIH (pH arterial), Hui et al., Nature 2017 (lactato como substrato) e Schwane et al., 1983 (lactato e dor tardia). Textos, questões e geometrias desta seção são autorais; os links permitem conferir conceitos e não certificam revisão profissional independente.
 
 `tools/make-biochemistry-content.py` mantém e gera o banco em `src/biochemistry.json`. `src/biochemistry-models.js` contém cenas e balanços; `src/biochemistry-viewer.js`, os controles; `src/biochemistry.template.html`, a página. `tools/test-biochemistry.mjs` verifica fórmulas, constância dos filamentos, balanços de carbonos/ATP, íons, escala de pH, saturação, controles, seletores, links e revisão das questões usando o bundle publicado. As verificações gerais e de genética continuam no comando `npm test`.
+
+Verificação visual da Bioquímica publicada:
+
+![Área de Bioquímica 3D](docs/biochemistry-preview.jpg)
+
+![Explicações no teste de Bioquímica](docs/biochemistry-quiz.jpg)
