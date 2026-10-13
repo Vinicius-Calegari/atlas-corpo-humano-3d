@@ -1,6 +1,6 @@
 {
   "kind": "biochemistry",
-  "version": "4.5.0",
+  "version": "4.5.1",
   "title": "Bioquímica",
   "topics": [
     {
@@ -528,7 +528,7 @@
       "title": "Enzimas e cinética",
       "group": "Catálise e regulação",
       "subtitle": "Substrato, saturação, pH e temperatura",
-      "intro": "Explore enzima, substrato e produtos. Ajuste a concentração de substrato e compare condições numa enzima hipotética; o gráfico mostra uma curva de Michaelis–Menten.",
+      "intro": "Explore enzima, substrato e produtos. Mova o pH para ver a ocupação por H⁺ no sítio ativo e a atividade de uma enzima hipotética. Ajuste também substrato e temperatura; o gráfico mostra uma curva de Michaelis–Menten.",
       "points": [
         "Enzimas diminuem a energia de ativação e aceleram reações; não alteram, por si, o ΔG nem a posição final do equilíbrio.",
         "No modelo de Michaelis–Menten: v=Vmax·[S]/(Km+[S]). Em [S]=Km, v=Vmax/2. Mais substrato aproxima a velocidade do limite, sem crescimento indefinido.",

@@ -476,7 +476,7 @@ quiz("acidbase", "Qual distinção é correta?", [
     ("Acidemia é uma ligação peptídica", "São conceitos de níveis diferentes.")], ["acidbase"])
 
 topic("enzymes", "Enzimas e cinética", "Catálise e regulação", "Substrato, saturação, pH e temperatura",
-      "Explore enzima, substrato e produtos. Ajuste a concentração de substrato e compare condições numa enzima hipotética; o gráfico mostra uma curva de Michaelis–Menten.",
+      "Explore enzima, substrato e produtos. Mova o pH para ver a ocupação por H⁺ no sítio ativo e a atividade de uma enzima hipotética. Ajuste também substrato e temperatura; o gráfico mostra uma curva de Michaelis–Menten.",
       ["Enzimas diminuem a energia de ativação e aceleram reações; não alteram, por si, o ΔG nem a posição final do equilíbrio.",
        "No modelo de Michaelis–Menten: v=Vmax·[S]/(Km+[S]). Em [S]=Km, v=Vmax/2. Mais substrato aproxima a velocidade do limite, sem crescimento indefinido.",
        "pH pode mudar cargas e interação no sítio ativo; temperatura influencia velocidade e estabilidade. Ótimos e limites dependem da enzima. Nem todas seguem cinética de Michaelis–Menten."],
@@ -522,7 +522,7 @@ for t in topics:
 for q in questions:
     if q['topic']=='enzymes' and ('Michaelis' in q['prompt'] or 'aumentar' in q['prompt']): q['sources'].append('kinetics')
     if q['topic']=='glycolysis' and 'lactato' in q['prompt']: q['sources'] += ['lactate','soreness']
-data = dict(kind="biochemistry", version="4.5.0", title="Bioquímica", topics=topics, cards=cards, questions=questions,
+data = dict(kind="biochemistry", version="4.5.1", title="Bioquímica", topics=topics, cards=cards, questions=questions,
             sources={id:dict(label=label,url=url) for id,(label,url) in sources.items()},
             note="Modelos 3D esquemáticos, sem escala molecular ou previsão clínica. Conteúdo autoral de estudo, com referências para consulta e sem revisão profissional independente.")
 (root/"src/biochemistry.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")

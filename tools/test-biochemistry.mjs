@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 import {JSDOM} from 'jsdom';
-import {createBiochemistryScene,glycolysisBalance,krebsBalance,betaBalance,relativeHydrogen,enzymeKinetics} from '../src/biochemistry-models.js';
+import {createBiochemistryScene,glycolysisBalance,krebsBalance,betaBalance,relativeHydrogen,hydrogenNanomolar,enzymeIonization,enzymeKinetics} from '../src/biochemistry-models.js';
+import {GeneticsRenderer} from '../src/genetics-renderer.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const data=JSON.parse(await fs.readFile(path.join(root,'dist/data/biochemistry.json'),'utf8'));
 assert.equal(data.topics.length,12);assert.equal(data.cards.length,72);assert.equal(data.questions.length,48);
@@ -29,6 +30,15 @@ assert.deepEqual(createBiochemistryScene('water',{transport:'pump',step:2}).stat
 assert.deepEqual(createBiochemistryScene('oxidative',{step:1}).stats.protonPumpingComplexes,[1,3,4]);
 assert(Math.abs(relativeHydrogen(6.4)-10)<1e-10);assert(Math.abs(relativeHydrogen(7.1)-1.9952623)<1e-6);assert(relativeHydrogen(7.8)<1);
 assert.equal(enzymeKinetics(0).rate,0);assert.equal(enzymeKinetics(2).rate,50);assert(enzymeKinetics(20).rate<100);assert(enzymeKinetics(20).rate>enzymeKinetics(2).rate);assert(enzymeKinetics(2,'hot').rate<enzymeKinetics(2).rate);assert(enzymeKinetics(2,'cold').rate<enzymeKinetics(2).rate);
+assert(Math.abs(hydrogenNanomolar(7.4)-39.810717)<1e-6);assert(Math.abs(hydrogenNanomolar(6.4)/hydrogenNanomolar(7.4)-10)<1e-10);assert(Math.abs(hydrogenNanomolar(8.4)/hydrogenNanomolar(7.4)-.1)<1e-10);
+assert.equal(enzymeIonization(6).acidDeprotonated,.5);assert.equal(enzymeIonization(8).basicProtonated,.5);assert.equal(enzymeIonization(7).activityFactor,1);
+assert(Math.abs(enzymeKinetics(2,'reference',5).rate-enzymeKinetics(2,'reference',9).rate)<1e-10);
+assert(enzymeKinetics(2,'reference',3).rate<.1);assert(enzymeKinetics(2,'reference',11).rate<.1);
+for(let ph=3;ph<=11;ph+=.1){const k=enzymeKinetics(2,'reference',ph);assert(Number.isFinite(k.rate));assert(k.vmax<=100.000001);assert(k.vmax>0);}
+assert(enzymeKinetics(2,'reference',7.2).rate<enzymeKinetics(2,'reference',7.1).rate);
+const view={zoom:1.7,yaw:.9,pitch:.4,fitYaw:-.22,fitPitch:-.07,fit(){},request(){}};
+GeneticsRenderer.prototype.setScene.call(view,createBiochemistryScene('acidbase',{ph:6.4}),'acidbase',{preserveView:true});assert.equal(view.zoom,1.7);assert.equal(view.yaw,.9);assert.equal(view.pitch,.4);
+const acid=createBiochemistryScene('acidbase',{ph:6.4}),basic=createBiochemistryScene('acidbase',{ph:8.4});assert(acid.shapes.filter(s=>s.id==='hydrogen'&&s.alpha===1).length>basic.shapes.filter(s=>s.id==='hydrogen'&&s.alpha===1).length);assert.notDeepEqual(createBiochemistryScene('enzymes',{enzymePh:5}).shapes,createBiochemistryScene('enzymes',{enzymePh:9}).shapes);
 
 // Actual built page and bundle: all controls, link targets and interactive calculations.
 const html=await fs.readFile(path.join(root,'dist/biochemistry.html'),'utf8'),js=await fs.readFile(path.join(root,'dist/biochemistry.js'),'utf8');
@@ -46,8 +56,11 @@ clickTopic('krebs');change('turns','2');assert($('sceneControls').textContent.in
 clickTopic('beta');for(let i=0;i<7;i++)$('betaNext').click();assert($('betaNext').disabled);assert($('sceneControls').textContent.includes('última clivagem'));assert.equal($('sceneControls').querySelector('.balance strong').textContent,'8');change('carbons','8');assert(!$('betaNext').disabled);assert($('sceneControls').textContent.includes('Ciclo 0 de 3'));
 clickTopic('anabolism');change('synthesis','protein');assert($('sceneControls').textContent.includes('RNA mensageiro'));
 clickTopic('water');for(const transport of ['pump','depolarization','calcium','osmosis']){change('transport',transport);assert($('sceneControls').textContent.length>40);}
-clickTopic('acidbase');const slider=$('ph');input('ph','7.1');assert.strictEqual($('ph'),slider,'Slider must keep focus and identity while changing.');assert($('phReadout').textContent.includes('2,00×'));assert($('phReadout').textContent.includes('Acidemia'));
-clickTopic('enzymes');const substrate=$('substrate');input('substrate','4');assert.strictEqual($('substrate'),substrate);assert($('enzymeReadout').textContent.includes('66,7'));assert($('enzymePlot').querySelector('svg'));change('temperature','hot');assert($('enzymeReadout').textContent.includes('5,0'));change('enzymePh','acid');assert($('enzymeReadout').textContent.length>20);
+clickTopic('acidbase');const slider=$('ph');slider.focus();input('ph','7.1');assert.strictEqual($('ph'),slider,'Slider must keep focus and identity while changing.');assert.strictEqual(dom.window.document.activeElement,slider);assert($('phMetrics').textContent.includes('2,00×'));assert($('phReadout').textContent.includes('Acidemia'));assert(!$('phControls').hidden);assert($('phControls').compareDocumentPosition($('biochemistryCanvas'))&dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
+for(const ph of ['7.35','7.45']){input('ph',ph);assert($('phReadout').textContent.includes('Faixa arterial típica'));}
+dom.window.document.querySelector('[data-ph-preset="6.4"]').click();assert.equal(slider.value,'6.4');assert($('phMetrics').textContent.includes('10,00×'));assert($('phFeedback').textContent.includes('capta H⁺'));dom.window.document.querySelector('[data-ph-preset="8.4"]').click();assert($('phMetrics').textContent.includes('0,10×'));assert($('phReadout').textContent.includes('Alcalemia'));dom.window.document.querySelector('[data-ph-preset="7.4"]').click();assert($('phMetrics').textContent.includes('1,00×'));
+dom.window.document.querySelector('[data-ph-topic="enzymes"]').click();const enzymePh=$('enzymePh');enzymePh.focus();input('enzymePh','5');assert.strictEqual($('enzymePh'),enzymePh);assert.strictEqual(dom.window.document.activeElement,enzymePh);assert($('phFeedback').textContent.includes('AH'));assert($('phMetrics').textContent.includes('11,0%'));input('enzymePh','9');assert($('phFeedback').textContent.includes('predomina B'));dom.window.document.querySelector('[data-ph-preset="7"]').click();assert($('phMetrics').textContent.includes('100,0%'));
+const substrate=$('substrate');input('substrate','4');assert.strictEqual($('substrate'),substrate);assert($('enzymeReadout').textContent.includes('66,7'));assert($('enzymePlot').querySelector('svg'));change('temperature','hot');assert($('enzymeReadout').textContent.includes('5,0'));input('enzymePh','5');assert($('phFeedback').textContent.includes('condição térmica'));clickTopic('carbohydrates');assert($('phControls').hidden);$('openPh').click();assert.equal($('modelTitle').textContent,'Equilíbrio ácido-base');assert.equal($('ph').value,'7.4');clickTopic('enzymes');assert.equal($('enzymePh').value,'5');
 $('sideView').click();$('topView').click();$('zoomIn').click();$('zoomOut').click();$('resetView').click();$('spin').click();$('spin').click();await new Promise(r=>setTimeout(r,35));assert($('error').hidden);dom.window.close();
 
 // Study integration: a topic-specific session has four questions, explanations and correct review cards.

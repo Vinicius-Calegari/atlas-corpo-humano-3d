@@ -10,11 +10,12 @@ export class GeneticsRenderer{
   if(!this.ctx)throw new Error('O desenho 3D requer Canvas.');
   this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas);this.bind();this.resize();
  }
- setScene(scene,topic){
-  this.scene=scene;this.selected=null;this.zoom=1;this.yaw=scene.camera?.yaw??(topic==='karyotype'?.015:topic==='inheritance'?-.08:topic==='duchenne'?-.33:-.3);this.pitch=scene.camera?.pitch??(topic==='duchenne'?-.33:topic==='karyotype'||topic==='inheritance'?.015:-.06);
+ setScene(scene,topic,{preserveView=false}={}){
+  this.scene=scene;this.selected=null;
+  if(!preserveView){this.zoom=1;this.yaw=scene.camera?.yaw??(topic==='karyotype'?.015:topic==='inheritance'?-.08:topic==='duchenne'?-.33:-.3);this.pitch=scene.camera?.pitch??(topic==='duchenne'?-.33:topic==='karyotype'||topic==='inheritance'?.015:-.06);}
   const coords=scene.shapes.flatMap(s=>s.type==='sphere'?[s.p.map((v,i)=>v-(s.r)),s.p.map((v,i)=>v+s.r)]:s.type==='tube'?[s.a,s.b]:s.points).concat(scene.labels.map(s=>s.p));
   const min=[0,1,2].map(i=>Math.min(...coords.map(p=>p[i]))),max=[0,1,2].map(i=>Math.max(...coords.map(p=>p[i])));this.center=min.map((v,i)=>(v+max[i])/2);this.radius=Math.max(...max.map((v,i)=>v-min[i]))/2+1;this.distance=this.radius*4;
-  this.fitYaw=this.yaw;this.fitPitch=this.pitch;this.fit();this.request();
+  if(!preserveView){this.fitYaw=this.yaw;this.fitPitch=this.pitch;}this.fit();this.request();
  }
  fit(){
   if(!this.center)return;

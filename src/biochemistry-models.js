@@ -8,10 +8,18 @@ export function betaBalance(carbons=16,cycles=0){
  return {carbons,totalCycles,done,remainingCarbons:complete?0:carbons-done*2,acetylCoA:complete?carbons/2:done,nadh:done,fadh2:done,complete};
 }
 export function relativeHydrogen(pH,reference=7.4){return 10**(reference-pH);}
-export function enzymeKinetics(substrate=2,temperature='reference',ph='neutral'){
- const factors={cold:.5,reference:1,hot:.05},phFactors={acid:.35,neutral:1,basic:.3};
- const vmax=100*(factors[temperature]??1)*(phFactors[ph]??1),km=2,s=Math.max(0,Number(substrate)||0);
- return {substrate:s,vmax,km,rate:vmax*s/(km+s),fraction:s/(km+s),denatured:temperature==='hot'};
+export function hydrogenNanomolar(pH){return 10**(9-pH);}
+// Hypothetical enzyme: catalysis requires A− (pKa 6) AND BH+ (pKa 8).
+// Independent ionization equilibria; normalized to the maximum at pH 7.
+export function enzymeIonization(ph=7){
+ const pH=Number.isFinite(Number(ph))?Math.max(3,Math.min(11,Number(ph))):7;
+ const acidDeprotonated=1/(1+10**(6-pH)),basicProtonated=1/(1+10**(pH-8));
+ return {pH,acidDeprotonated,basicProtonated,activityFactor:acidDeprotonated*basicProtonated/(1/1.1)**2};
+}
+export function enzymeKinetics(substrate=2,temperature='reference',ph=7){
+ const factors={cold:.5,reference:1,hot:.05},ionization=enzymeIonization(ph);
+ const vmax=100*(factors[temperature]??1)*ionization.activityFactor,km=2,s=Math.max(0,Number(substrate)||0);
+ return {substrate:s,vmax,km,rate:vmax*s/(km+s),fraction:s/(km+s),denatured:temperature==='hot',...ionization};
 }
 export const krebsIntermediates=[['Citrato',6],['Isocitrato',6],['α-cetoglutarato',5],['Succinil-CoA',4],['Succinato',4],['Fumarato',4],['Malato',4],['Oxaloacetato',4]];
 function builder(){
@@ -175,9 +183,14 @@ function acidbase(b,s){
  // CO2 and water, carbonic acid, bicarbonate and H+: different chemical scales kept separate.
  const co=[-5,1.5,0];atom(b,'C',co,'co2');for(const dx of [-1.1,1.1]){const o=[co[0]+dx,co[1],0];atom(b,'O',o,'co2');bond(b,co,o,'co2',true);}water(b,[-5,-1.5,0]);b.label([-5,3,0],'CO₂ + H₂O',palette.blue,13);
  const addAcid=(center,id,acid)=>{atom(b,'C',center,id);for(let i=0;i<3;i++){const a=i*Math.PI*2/3,p=[center[0]+Math.cos(a)*1.2,center[1]+Math.sin(a)*1.2,0];atom(b,'O',p,id);bond(b,center,p,id,i===0);if(i===1||i===2&&acid){const h=[p[0]+Math.cos(a)*.7,p[1]+Math.sin(a)*.7,0];atom(b,'H',h,id);bond(b,p,h,id);}}};
- addAcid([0,0,0],'water',true);addAcid([5,1,0],'bicarbonate',false);b.label([0,2.6,0],'H₂CO₃',palette.mint,13);b.label([5,3,0],'HCO₃⁻',palette.mint,13);b.arrow([-3.1,.15,0],[-1.6,.15,0],palette.muted,'co2');b.arrow([-1.6,-.15,0],[-3.1,-.15,0],palette.muted,'co2');b.arrow([1.7,.15,0],[3.2,.15,0],palette.muted,'bicarbonate');b.arrow([3.2,-.15,0],[1.7,-.15,0],palette.muted,'bicarbonate');
- const ph=Number(s.ph)||7.4,count=Math.max(1,Math.min(12,Math.round(relativeHydrogen(ph)*3)));for(let i=0;i<count;i++)symbol(b,[3.8+(i%4)*.8,-1.65-Math.floor(i/4)*.7,.2],'H⁺',palette.pink,'hydrogen',.2);
- b.label([0,-4.5,0],'CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻',palette.mint,13);b.target('co2','CO₂');b.target('water','Água e ácido carbônico','H₂O participa do equilíbrio; H₂CO₃ é ácido carbônico. As formas são esquemáticas.');b.target('bicarbonate','Bicarbonato');b.target('hydrogen','H⁺');b.stats.relativeHydrogen=relativeHydrogen(ph);
+ const ph=Number.isFinite(Number(s.ph))?Number(s.ph):7.4,more=ph<7.4,less=ph>7.4,ratio=relativeHydrogen(ph);
+ addAcid([0,0,0],'water',true);addAcid([5,1,0],'bicarbonate',false);b.label([0,2.6,0],'H₂CO₃',palette.mint,13);b.label([5,3,0],'HCO₃⁻',palette.mint,13);b.arrow([-3.1,.15,0],[-1.6,.15,0],palette.muted,'co2');b.arrow([-1.6,-.15,0],[-3.1,-.15,0],palette.muted,'co2');b.arrow([1.7,.15,0],[3.2,.15,0],less?palette.blue:palette.muted,'bicarbonate');b.arrow([3.2,-.15,0],[1.7,-.15,0],more?palette.pink:palette.muted,'bicarbonate');
+ // Density is qualitative, compressed logarithmically; exact ratios appear in the readout.
+ const count=Math.max(1,Math.min(20,Math.round(10+(7.4-ph)*9)));
+ for(let i=0;i<20;i++){const p=[3.4+(i%5)*.7,-1.7-Math.floor(i/5)*.55,.2],visible=i<count;b.sphere(p,.2,visible?palette.pink:palette.muted,'hydrogen',{alpha:visible?1:.12});if(visible)b.label([p[0],p[1],p[2]+.3],'H⁺','#132528',10);}
+ b.label([0,4.2,0],'pH '+ph.toFixed(2).replace('.',',')+' · H⁺ '+ratio.toFixed(2).replace('.',',')+'×',more?palette.pink:less?palette.blue:palette.gold,14);
+ b.label([-2.2,-2.9,0],more?'ADIÇÃO DE H⁺: TAMPÃO CAPTA':less?'REMOÇÃO DE H⁺: TAMPÃO REPÕE':'TAMPÃO CAPTA OU LIBERA H⁺',more?palette.pink:palette.blue,10);
+ b.label([0,-4.5,0],'CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻',palette.mint,13);b.target('co2','CO₂');b.target('water','Água e ácido carbônico','H₂O participa do equilíbrio; H₂CO₃ é ácido carbônico. As formas são esquemáticas.');b.target('bicarbonate','Bicarbonato');b.target('hydrogen','H⁺','Menor pH corresponde a mais H⁺. A densidade de símbolos é qualitativa; confira a razão exata no controle acima.');b.stats.relativeHydrogen=ratio;b.stats.hydrogenNanomolar=hydrogenNanomolar(ph);
 }
 function enzymes(b,s){
  const step=s.step||0,k=enzymeKinetics(s.substrate,s.temperature,s.enzymePh),points=[];
@@ -185,11 +198,17 @@ function enzymes(b,s){
  else{
   for(let i=0;i<44;i++){const y=1-2*(i+.5)/44,r=Math.sqrt(1-y*y),a=i*2.399963,p=[Math.cos(a)*r*2.3,y*2.3,Math.sin(a)*r*2.3];if(p[0]>1.6&&Math.abs(p[1])<1.1)continue;b.sphere(p,.53,palette.mint,'enzyme');points.push(p);}
  }
- for(const y of [-.85,0,.85])b.sphere([1.5,y,1.1],.24,k.denatured?palette.muted:palette.gold,'active');
+ for(const [y,occupancy,text] of [[-.85,1-k.acidDeprotonated,k.acidDeprotonated>.5?'A⁻':'AH'],[.85,k.basicProtonated,k.basicProtonated>.5?'BH⁺':'B']]){
+  b.sphere([1.5,y,1.1],.3,k.denatured?palette.muted:palette.gold,'active');
+  b.sphere([2.12,y,1.3],.24,palette.pink,'active',{alpha:.08+.92*occupancy});
+  b.label([3.3,y*2.25,1.3],text+' · H⁺ '+Math.round(occupancy*100)+'%',palette.gold,12);
+ }
  const sx=step===0?4.5:1.8;
  if(step<2){symbol(b,[sx,0,1.2],'S',palette.purple,'substrate',.45);symbol(b,[sx,.65,1.2],'S',palette.purple,'substrate',.38);b.tube([sx,0,1.2],[sx,.65,1.2],.12,palette.purple,'substrate');b.target('substrate','Substrato');}
  else{symbol(b,[3.8,-1.4,1.1],'P1',palette.purple,'product',.4);symbol(b,[5,1.2,1.1],'P2',palette.purple,'product',.4);b.target('product','Produtos liberados');}
- b.label([0,3.5,0],k.denatured?'ESTRUTURA ALTERADA · MODELO HIPOTÉTICO':'ENZIMA HIPOTÉTICA · SÍTIO ATIVO',palette.mint,12);b.label([0,-3.4,0],'E + S ⇌ ES → E + P',palette.gold,13);b.target('enzyme','Enzima');b.target('active','Sítio ativo');b.stats.kinetics=k;
+ b.label([0,3.5,0],k.denatured?'ESTRUTURA ALTERADA · MODELO HIPOTÉTICO':'ENZIMA HIPOTÉTICA · pH '+k.pH.toFixed(1).replace('.',','),palette.mint,12);
+ const activity=k.vmax/100;b.tube([-2.4,-2.8,0],[2.4,-2.8,0],.16,palette.muted,'active');if(activity>0)b.tube([-2.4,-2.8,.1],[-2.4+4.8*activity,-2.8,.1],.16,activity>.65?palette.mint:palette.pink,'active');
+ b.label([0,-3.4,0],'ATIVIDADE RELATIVA · '+Math.round(activity*100)+'%',palette.gold,13);b.label([0,-4.1,0],'E + S ⇌ ES → E + P',palette.mint,12);b.target('enzyme','Enzima');b.target('active','Sítio ativo','Neste exemplo, a catálise requer A⁻ e BH⁺. O pH muda a proporção dessas formas. A esfera rosa representa a ocupação por H⁺ e a barra mostra a atividade relativa; os grupos e os valores são hipotéticos.');b.stats.kinetics=k;
 }
 const scenes={carbohydrates,lipids,proteins,muscle,glycolysis,krebs,oxidative,beta,anabolism,water:waterScene,acidbase,enzymes};
 export function createBiochemistryScene(topic,state={}){state={step:0,...state};const b=builder();(scenes[topic]||scenes.carbohydrates)(b,state);return {shapes:b.shapes,labels:b.labels,targets:b.targets,stats:b.stats,camera:{yaw:topic==='lipids'&&state.step===2?-.38:-.22,pitch:['muscle','oxidative','water'].includes(topic)?-.2:-.07}};}
