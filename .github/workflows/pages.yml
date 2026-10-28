@@ -23,7 +23,11 @@ jobs:
     steps:
       - name: Obter o atlas
         uses: actions/checkout@v4
-      - name: Verificar arquivos de publicação
+      - name: Instalar dependências
+        run: npm install --no-package-lock --no-audit --no-fund
+      - name: Construir atlas atualizado
+        run: npm run build
+      - name: Validar arquivos de publicação
         run: python3 tools/check-pages-paths.py
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
