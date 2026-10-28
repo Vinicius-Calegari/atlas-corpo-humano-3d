@@ -13,6 +13,8 @@ const DATA = JSON.parse(dataElement.textContent);
 const PARTS = DATA.parts;
 const byId = new Map(PARTS.map(p=>[p.id,p]));
 const byFDI = new Map(PARTS.filter(p=>p.fdi).map(p=>[p.fdi,p]));
+// Terceiros molares sem malha não devem ser representados por geometria inventada.
+const THIRD_MOLARS = new Map([[18,'Terceiro molar superior direito'],[28,'Terceiro molar superior esquerdo'],[38,'Terceiro molar inferior esquerdo'],[48,'Terceiro molar inferior direito']]);
 const categories = [
  ['face','Face e regiões externas','#cba486'],
  ['teeth','Dentes permanentes','#f2e4c8'],
@@ -29,6 +31,8 @@ const norm = s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').to
 const selectedCategories = new Set(['face','teeth']);
 const hidden = new Set();
 let selection = null;
+let unavailableFDI = null;
+let selectionAnchor = null;
 let isolated = null;
 let search = '';
 let listCategory = 'all';
@@ -74,7 +78,15 @@ function inspector(){
  const target=$('dentalInfo');
  if(!target)return;
  if(!selection){
-  target.innerHTML='<h3>Selecione uma estrutura</h3><p class="muted">Clique diretamente na cabeça 3D ou em uma estrutura da lista. É possível isolar, ocultar, alterar a transparência e explorar nervos, músculos, ossos e dentes.</p><p class="muted">Modelos macroscópicos reais de Z-Anatomy / BodyParts3D. Não são tomografias de pacientes.</p>';
+  if(THIRD_MOLARS.has(unavailableFDI)){
+   const name=THIRD_MOLARS.get(unavailableFDI);
+   target.innerHTML='<div class="eyebrow">Odontograma FDI · Ficha teórica</div>'+
+    '<h3>'+esc(name)+'</h3><p><strong>Dente '+unavailableFDI+'</strong> · Terceiro molar permanente (siso).</p>'+
+    '<p>Os terceiros molares apresentam grande variabilidade de coroas, raízes, canais e posição de erupção, podendo estar ausentes ou inclusos.</p>'+
+    '<p class="dental-no-model"><strong>Sem malha 3D nesta base:</strong> a ficha está disponível para estudo. Não foi colocado um modelo genérico no lugar de um dente real.</p>';
+  }else{
+   target.innerHTML='<h3>Selecione uma estrutura</h3><p class="muted">Clique diretamente na cabeça 3D ou em uma estrutura da lista. É possível isolar, ocultar, alterar a transparência e explorar nervos, músculos e dentes.</p><p class="muted">Modelos macroscópicos reais de Z-Anatomy / BodyParts3D. Não são tomografias de pacientes.</p>';
+  }
   return;
  }
  const p=byId.get(selection);
@@ -204,6 +216,36 @@ function applyVisibility(){
   materialVisibility(mesh,p,opacity,highlight);
  }
  updateList();
+ updateCallout();
+}
+// Nome flutuante posicionado sobre a peça 3D, acompanhando câmera e zoom.
+function clearCallout(){
+ selectionAnchor=null;
+ const el=$('dentalCallout');if(el)el.hidden=true;
+}
+function showCallout(p){
+ const box=bboxFor([p.id]);
+ if(box.isEmpty()){clearCallout();return;}
+ selectionAnchor=box.getCenter(new THREE.Vector3());
+ selectionAnchor.y=box.max.y;
+ $('dentalCalloutName').textContent=p.name;
+ $('dentalCalloutDetail').textContent=p.fdi?'FDI '+p.fdi:categoryByKey.get(p.category)?.label||'Anatomia';
+ $('dentalCallout').hidden=false;
+ updateCallout();
+}
+function updateCallout(){
+ const el=$('dentalCallout');
+ if(!el||!selectionAnchor||!selection||!camera){if(el)el.hidden=true;return;}
+ if(!(meshesById.get(selection)||[]).some(mesh=>mesh.visible)){el.hidden=true;return;}
+ const point=selectionAnchor.clone().project(camera);
+ if(point.z<-1||point.z>1||Math.abs(point.x)>1.06||Math.abs(point.y)>1.06){el.hidden=true;return;}
+ const r=canvas.getBoundingClientRect(),stage=$('dentalStage').getBoundingClientRect();
+ if(!r.width||!r.height){el.hidden=true;return;}
+ const x=r.left-stage.left+(point.x+1)*r.width/2;
+ const y=r.top-stage.top+(1-point.y)*r.height/2;
+ el.hidden=false;
+ el.style.left=THREE.MathUtils.clamp(x,Math.min(85,stage.width/2),Math.max(stage.width-85,stage.width/2))+'px';
+ el.style.top=THREE.MathUtils.clamp(y,Math.min(105,stage.height/2),Math.max(stage.height-40,stage.height/2))+'px';
 }
 function bboxFor(ids){
  const box=new THREE.Box3();
@@ -242,6 +284,7 @@ async function selectPart(id,move=true){
  try{await loadSource(p.sourceSystem);}catch{return;}
  if(ticket!==selectionTicket)return;
  selection=id;
+ unavailableFDI=null;
  hidden.delete(id);
  isolated=null;
  selectedCategories.add(p.category);
@@ -252,12 +295,15 @@ async function selectPart(id,move=true){
  }
  applyVisibility();renderCategories();
  if(landmarkLayer)landmarkLayer.setPart(p.category==='bones'?p:null,meshesById.get(id)||[]);
+ showCallout(p);
+ status('');
  inspector();
  if(move)focus(id);
  if(p.fdi)window.dispatchEvent(new CustomEvent('dental:select',{detail:{tooth:p.fdi}}));
 }
 function showPreset(key){
- isolated=null;selection=null;hidden.clear();
+ isolated=null;selection=null;unavailableFDI=null;hidden.clear();
+ clearCallout();
  landmarkLayer?.setPart(null,[]);
  selectedCategories.clear();
  const presets={
@@ -302,7 +348,7 @@ function initialize(){
   if(found)selectPart(found.object.userData.dentalId,false);
  });
  let renderCounter=0;
- function tick(){frameId=requestAnimationFrame(tick);controls.update();renderer.render(scene,camera);if(++renderCounter%3===0)landmarkLayer?.update(camera);}
+ function tick(){frameId=requestAnimationFrame(tick);controls.update();renderer.render(scene,camera);updateCallout();if(++renderCounter%3===0)landmarkLayer?.update(camera);}
  tick();
  renderCategories();updateList();inspector();
  $('dentalSearch').addEventListener('input',e=>{search=norm(e.target.value.trim());listLimit=55;updateList();});
@@ -318,13 +364,20 @@ function initialize(){
   fitBox(headBox(),new THREE.Vector3(...dirs[btn.dataset.dentalView]));
  }));
  $('dentalLandmarks').addEventListener('click',()=>{const enabled=!landmarkLayer.enabled;landmarkLayer.setEnabled(enabled);$('dentalLandmarks').setAttribute('aria-pressed',String(enabled));});
+ $('dentalCalloutClose').addEventListener('click',clearCallout);
  $('dentalFullscreen').addEventListener('click',async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await $('dentalStage').requestFullscreen();}catch(e){status('Tela cheia indisponível no navegador.',true);}
  });
  window.addEventListener('dental:focus',e=>{
-  const p=byFDI.get(Number(e.detail?.tooth));
-  if(!p){status('A malha 3D deste dente (FDI '+e.detail?.tooth+') não está disponível na base. Consulte o odontograma didático.',true);return;}
-  selectPart(p.id,true);
+  const fdi=Number(e.detail?.tooth);
+  const p=byFDI.get(fdi);
+  if(p){selectPart(p.id,true);return;}
+  if(THIRD_MOLARS.has(fdi)){
+   selectionTicket++;
+   selection=null;isolated=null;unavailableFDI=fdi;
+   clearCallout();landmarkLayer?.setPart(null,[]);
+   applyVisibility();inspector();status('');
+  }
  });
  window.addEventListener('pagehide',()=>{cancelAnimationFrame(frameId);draco.dispose();renderer.dispose();},{once:true});
  return true;
