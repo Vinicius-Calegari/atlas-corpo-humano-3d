@@ -29,6 +29,13 @@ for(const p of json.parts){
  categories.set(p.category,(categories.get(p.category)||0)+1);
 }
 for(const key of ['face','teeth','bones','atm','muscles','nerves','vessels','glands'])assert(categories.get(key)>0,'Categoria vazia: '+key);
+const faceParts=json.parts.filter(p=>p.category==='face');
+const approvedFacialRegions=/^(?:auricular region|buccal region|infra-orbital region|mental region|nasal region|oral region|orbital region|temporal region|zygomatic region|forehead|frontal region|hairs of head|hairs of eyebrow|labial commissure|philtrum|tubercle of upper lip)$/i;
+for(const p of faceParts)assert(approvedFacialRegions.test(p.base),'Região não pertencente à face: '+p.id);
+assert(!json.parts.some(p=>/pectoral region|pectoral muscle|breast|mammary|thoracic region/i.test(p.base)),
+  'Anatomia torácica não pode fazer parte do atlas odontológico');
+assert.equal(faceParts.filter(p=>p.base==='Pectoral region').length,0,'Região peitoral não pertence à face');
+assert(faceParts.some(p=>p.base==='Oral region'),'A região oral legítima deve permanecer no atlas');
 const teeth=json.parts.filter(p=>p.category==='teeth');
 assert.equal(teeth.length,28,'A fonte possui 28 dentes individualizados');
 assert.equal(new Set(teeth.map(p=>p.fdi)).size,28);
