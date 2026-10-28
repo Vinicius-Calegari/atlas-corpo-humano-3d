@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader.js';
 import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
+import {AnatomicalLandmarkLayer} from './anatomical-landmarks.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('dentalCanvas');
@@ -41,6 +42,7 @@ let controls;
 let camera;
 let renderer;
 let scene;
+let landmarkLayer=null;
 let frameId;
 let initialViewBox = new THREE.Box3(new THREE.Vector3(-.13,1.38,-.18),new THREE.Vector3(.13,1.8,.14));
 const sources = new Map();
@@ -243,12 +245,15 @@ async function selectPart(id,move=true){
  hidden.delete(id);
  isolated=null;
  selectedCategories.add(p.category);
- applyVisibility();renderCategories();inspector();
+ applyVisibility();renderCategories();
+ if(landmarkLayer)landmarkLayer.setPart(p.category==='bones'?p:null,meshesById.get(id)||[]);
+ inspector();
  if(move)focus(id);
  if(p.fdi)window.dispatchEvent(new CustomEvent('dental:select',{detail:{tooth:p.fdi}}));
 }
 function showPreset(key){
  isolated=null;selection=null;hidden.clear();
+ landmarkLayer?.setPart(null,[]);
  selectedCategories.clear();
  const presets={
   face:['face','teeth'],
@@ -268,6 +273,7 @@ function showPreset(key){
 function initialize(){
  try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}catch(e){status('WebGL indisponível. Habilite aceleração gráfica do navegador.',true);return false;}
  scene=new THREE.Scene();scene.background=new THREE.Color('#101719');
+ landmarkLayer=new AnatomicalLandmarkLayer($('dentalStage'),()=>{});
  camera=new THREE.PerspectiveCamera(39,1,.0001,50);camera.position.set(0,1.62,.65);
  controls=new OrbitControls(camera,canvas);controls.target.set(0,1.62,0);controls.enableDamping=true;controls.dampingFactor=.08;
  controls.minDistance=.008;controls.maxDistance=8;controls.enablePan=true;controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
@@ -290,7 +296,8 @@ function initialize(){
   const found=ray.intersectObjects(meshes.filter(m=>m.visible),false).find(h=>h.object.userData.dentalId);
   if(found)selectPart(found.object.userData.dentalId,false);
  });
- function tick(){frameId=requestAnimationFrame(tick);controls.update();renderer.render(scene,camera);}
+ let renderCounter=0;
+ function tick(){frameId=requestAnimationFrame(tick);controls.update();renderer.render(scene,camera);if(++renderCounter%3===0)landmarkLayer?.update(camera);}
  tick();
  renderCategories();updateList();inspector();
  $('dentalSearch').addEventListener('input',e=>{search=norm(e.target.value.trim());listLimit=55;updateList();});
@@ -305,6 +312,7 @@ function initialize(){
   const dirs={front:[0,0,1],back:[0,0,-1],left:[1,0,0],right:[-1,0,0],top:[0,1,.01]};
   fitBox(headBox(),new THREE.Vector3(...dirs[btn.dataset.dentalView]));
  }));
+ $('dentalLandmarks').addEventListener('click',()=>{const enabled=!landmarkLayer.enabled;landmarkLayer.setEnabled(enabled);$('dentalLandmarks').setAttribute('aria-pressed',String(enabled));});
  $('dentalFullscreen').addEventListener('click',async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await $('dentalStage').requestFullscreen();}catch(e){status('Tela cheia indisponível no navegador.',true);}
  });
