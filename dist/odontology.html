@@ -20,7 +20,7 @@
 <button type="button" data-dental-preset="face">Rosto</button><button type="button" data-dental-preset="bones">Ossos</button><button type="button" data-dental-preset="teeth">Dentição</button><button type="button" data-dental-preset="atm">ATM</button><button type="button" data-dental-preset="muscles">Músculos</button><button type="button" data-dental-preset="nerves">Nervos</button><button type="button" data-dental-preset="all">Todas</button>
 </div>
 <div class="dental-views" aria-label="Orientação da câmera">
-<button type="button" data-dental-view="front">Frente</button><button type="button" data-dental-view="back">Posterior</button><button type="button" data-dental-view="left">Esquerda</button><button type="button" data-dental-view="right">Direita</button><button type="button" data-dental-view="top">Superior</button><button type="button" id="dentalRestore">Restaurar</button><button type="button" id="dentalUnhide">Reexibir</button><button type="button" id="dentalFullscreen">⛶ Tela cheia</button>
+<button type="button" data-dental-view="front">Frente</button><button type="button" data-dental-view="back">Posterior</button><button type="button" data-dental-view="left">Esquerda</button><button type="button" data-dental-view="right">Direita</button><button type="button" data-dental-view="top">Superior</button><button type="button" id="dentalLandmarks" aria-pressed="true" title="Marcadores de acidentes anatômicos na estrutura óssea selecionada">Pontos anatômicos</button><button type="button" id="dentalRestore">Restaurar</button><button type="button" id="dentalUnhide">Reexibir</button><button type="button" id="dentalFullscreen">⛶ Tela cheia</button>
 </div>
 <canvas id="dentalCanvas" tabindex="0" aria-label="Atlas anatômico odontológico tridimensional interativo. Arraste para girar e toque em estruturas para selecionar."></canvas>
 <div id="dentalStatus" class="dental-status" role="status" aria-live="polite">Preparando o atlas...</div>
@@ -32,7 +32,7 @@
 <label for="dentalOpacity">Opacidade geral <output id="dentalOpacityLabel">100%</output></label><input id="dentalOpacity" type="range" min="10" max="100" value="100">
 <label for="dentalFaceOpacity">Opacidade da face <output id="dentalFaceOpacityLabel">95%</output></label><input id="dentalFaceOpacity" type="range" min="0" max="100" value="95">
 </div>
-<div class="dental-caveat">A anatomia externa e as malhas macroscópicas têm origem em modelos reais. Os terceiros molares, os canais radiculares e os tecidos microscópicos não estão segmentados individualmente neste conjunto.</div>
+<div class="dental-caveat">A anatomia externa e as malhas macroscópicas têm origem em modelos reais. Os terceiros molares, os canais radiculares e os tecidos microscópicos não estão segmentados individualmente neste conjunto. Os pontos anatômicos indicam regiões de referência das malhas e não foram certificados como coordenadas clínicas.</div>
 </aside>
 </div>
 <p class="dental-attribution">Malhas: <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener noreferrer">Z-Anatomy</a> / <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener noreferrer">BodyParts3D</a> (exportações de nqwrc/3d-anatomy). A distribuição dos ativos originais é atribuída aos autores e sujeita às suas licenças, incluindo restrições não comerciais; não há validação clínica independente desta adaptação.</p>
