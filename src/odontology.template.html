@@ -17,6 +17,37 @@
 .tooth.no-model.active{color:#17231d}
 .tooth.no-model.active::after{color:#315645}
 @media(max-width:700px){.dental-callout{max-width:min(225px,calc(100% - 22px));padding:8px 8px 8px 10px}.dental-callout-name{font-size:12px}}
+
+/* 7 fichas flutuantes do dente isolado: duas colunas, sem fingir segmentação histológica. */
+.dental-card-toggle{display:block;width:100%;margin:5px 0 12px;padding:10px;font-weight:650;border-color:#88c6a8;background:#274b3b;color:#e0f3e5}
+.tooth-float-layer{position:absolute;inset-inline:0;z-index:7;pointer-events:none;min-height:0}
+.tooth-float-layer[hidden]{display:none!important}
+.tooth-float-guides{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tooth-float-heading{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);display:flex;align-items:center;gap:6px;padding:4px 8px;background:#172a28f2;color:#c4e9d0;border:1px solid #497c67;border-radius:8px;pointer-events:auto;font-size:10px;line-height:1.3;z-index:2}
+.tooth-float-heading button{border:0;background:transparent;color:#d9f0e4;font-size:17px;padding:0 4px;line-height:1}
+.tooth-float-columns{position:absolute;inset:24px 6px 25px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.tooth-float-column{width:min(33%,180px);display:flex;flex-direction:column;justify-content:center;gap:6px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;pointer-events:auto}
+.tooth-float-card{margin:0;border:1px solid #466260;border-left:3px solid var(--tooth-card-color);background:#102023f2;color:#eaf0ea;border-radius:8px;box-shadow:0 5px 16px #0007;min-width:0;overflow-wrap:anywhere}
+.tooth-float-card summary{display:flex;flex-direction:column;gap:3px;padding:7px 8px;cursor:pointer;list-style:none;line-height:1.3}
+.tooth-float-card summary::-webkit-details-marker{display:none}
+.tooth-float-card summary strong{font-size:12px;color:var(--tooth-card-color)}
+.tooth-float-type{font-size:9px;color:#a6bbb8}
+.tooth-float-role{font-size:10px;color:#e0ebea}
+.tooth-float-expanded{padding:0 8px 8px;border-top:1px solid #3f5654;line-height:1.38}
+.tooth-float-expanded p{font-size:10px;margin:8px 0 0}
+.tooth-float-expanded strong{color:#c0e6d0}
+.tooth-float-disclaimer{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);padding:3px 8px;background:#131d20ec;border-radius:5px;color:#aabfba;text-align:center;line-height:1.2;font-size:9px}
+.tooth-float-card[open]{background:#152e2e}
+.tooth-float-card:focus-within{outline:1px solid #c6e4b8}
+@media(max-width:900px){
+ .tooth-float-guides{display:none}
+ .tooth-float-columns{top:auto;bottom:23px;left:0;right:0;height:160px;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;align-items:stretch;gap:8px;padding:6px;background:linear-gradient(0deg,#0c171ee8,#0c171eba);pointer-events:auto}
+ .tooth-float-column{width:max-content;max-height:none;flex-direction:row;justify-content:flex-start;gap:8px;overflow:visible;flex:none}
+ .tooth-float-card{width:185px;min-width:185px;height:100%;overflow-y:auto;flex:none}
+ .tooth-float-role{font-size:10px}
+ .tooth-float-expanded p{font-size:10px}
+ .tooth-float-disclaimer{bottom:2px;font-size:8px;width:calc(100% - 14px)}
+}
 </style></head><body>
 <header><nav aria-label="Áreas do Atlas"><a href="./odontology.html" aria-current="page" style="display:inline-flex;align-items:center;gap:6px;border:1px solid #9cd7b5;padding:6px 11px;border-radius:9px;background:#24473b;color:#d9ffeb;font-weight:700;text-decoration:none;white-space:nowrap">🦷 Odontologia 3D</a><a href="./">Base masculina</a><a href="./female.html">Base feminina</a><a href="./bone-repair.html">Calos ósseos</a><a href="./genetics.html">Genética 3D</a><a href="./biochemistry.html">Bioquímica 3D</a><a href="./study.html">Teste de conhecimento</a></nav><h1>Atlas de Odontologia</h1><p>Dentição, anatomia craniofacial, nervos, vasos, músculos e avaliação específica</p></header>
 <main><section class="card full dental-section">
@@ -40,6 +71,16 @@
 </div>
 <canvas id="dentalCanvas" tabindex="0" aria-label="Atlas anatômico odontológico tridimensional interativo. Arraste para girar e toque em estruturas para selecionar."></canvas>
 <div id="dentalCallout" class="dental-callout" role="status" aria-live="polite" hidden><span class="dental-callout-copy"><strong id="dentalCalloutName" class="dental-callout-name"></strong><small id="dentalCalloutDetail" class="dental-callout-detail"></small></span><button id="dentalCalloutClose" type="button" aria-label="Fechar nome da estrutura" title="Fechar etiqueta">×</button></div>
+
+<div id="dentalToothCards" class="tooth-float-layer" hidden aria-label="Fichas flutuantes de anatomia do dente isolado">
+ <svg id="dentalToothGuides" class="tooth-float-guides" aria-hidden="true"></svg>
+ <div class="tooth-float-heading"><span id="dentalToothCardHeading"></span><button type="button" id="dentalToothCardsClose" aria-label="Fechar fichas flutuantes" title="Fechar fichas">×</button></div>
+ <div class="tooth-float-columns">
+  <div id="dentalToothColumnLeft" class="tooth-float-column left"></div>
+  <div id="dentalToothColumnRight" class="tooth-float-column right"></div>
+ </div>
+ <div class="tooth-float-disclaimer">Referências didáticas aproximadas. Tecidos internos não segmentados no modelo 3D. Toque numa ficha para expandir.</div>
+</div>
 <div id="dentalStatus" class="dental-status" role="status" aria-live="polite">Preparando o atlas...</div>
 <div class="dental-canvas-hint">Arraste para girar · Roda ou pinça para zoom · Clique para selecionar · Os lados referem-se ao paciente</div>
 </div>
@@ -49,7 +90,7 @@
 <label for="dentalOpacity">Opacidade geral <output id="dentalOpacityLabel">100%</output></label><input id="dentalOpacity" type="range" min="10" max="100" value="100">
 <label for="dentalFaceOpacity">Opacidade da face <output id="dentalFaceOpacityLabel">95%</output></label><input id="dentalFaceOpacity" type="range" min="0" max="100" value="95">
 </div>
-<div class="dental-caveat">A anatomia externa e as malhas macroscópicas têm origem em modelos reais. Os terceiros molares, os canais radiculares e os tecidos microscópicos não estão segmentados individualmente neste conjunto. Os pontos anatômicos indicam regiões de referência das malhas e não foram certificados como coordenadas clínicas.</div>
+<div class="dental-caveat">Ao isolar um dente, sete fichas flutuantes mostram coroa, colo, raiz ou raízes, esmalte, dentina, cemento e polpa; os pontos ilustrativos não correspondem a malhas teciduais separadas. A anatomia externa e as malhas macroscópicas têm origem em modelos reais. Os terceiros molares, os canais radiculares e os tecidos microscópicos não estão segmentados individualmente neste conjunto. Os pontos anatômicos indicam regiões de referência das malhas e não foram certificados como coordenadas clínicas.</div>
 </aside>
 </div>
 <p class="dental-attribution">Malhas: <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener noreferrer">Z-Anatomy</a> / <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener noreferrer">BodyParts3D</a> (exportações de nqwrc/3d-anatomy). A distribuição dos ativos originais é atribuída aos autores e sujeita às suas licenças, incluindo restrições não comerciais; não há validação clínica independente desta adaptação.</p>

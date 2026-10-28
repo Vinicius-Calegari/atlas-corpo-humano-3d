@@ -22,6 +22,28 @@ assert(viewer.includes('dentalCalloutDetail'),'Visualizador não atualiza FDI/ca
 assert(!viewer.includes('A malha 3D deste dente'),'Mensagem de erro antiga dos terceiros molares permaneceu');
 assert(html.includes("no-model"),'Odontograma não identifica dentes sem malha');
 const viewerSource=(await read('src/odontology-viewer.js')).toString();
+const {TOOTH_TISSUE_CARDS,cardsForTooth,rootMorphologyNote}=await import('../src/dental-tissues.js');
+assert.equal(TOOTH_TISSUE_CARDS.length,7,'Isolamento deve exibir 7 fichas anatômicas');
+assert.deepEqual(TOOTH_TISSUE_CARDS.map(c=>c.id),['crown','neck','root','enamel','dentin','cementum','pulp']);
+for(const card of TOOTH_TISSUE_CARDS){
+ for(const field of ['title','role','location','detail','note','anchor','side']){
+  assert(typeof card[field]==='string'&&card[field].length>4,'Ficha incompleta: '+card.id+' · '+field);
+ }
+}
+assert(cardsForTooth({category:'teeth',fdi:16}).length===7);
+assert(cardsForTooth({category:'bones',fdi:null}).length===0);
+assert(rootMorphologyNote(16).includes('três raízes'));
+assert(rootMorphologyNote(36).includes('duas raízes'));
+assert(rootMorphologyNote(14).includes('duas raízes'));
+assert(html.includes('id="dentalToothCards"'),'Contêiner das fichas flutuantes ausente');
+assert(html.includes('id="dentalToothGuides"'),'Conectores didáticos das fichas ausentes');
+assert(html.includes('id="dentalToothColumnLeft"')&&html.includes('id="dentalToothColumnRight"'));
+assert(html.includes('id="dentalToothCardsClose"'));
+assert(html.includes('Tecidos internos não segmentados'),'Aviso de segmentação ausente');
+assert(viewerSource.includes('function syncToothCards()'));
+assert(viewerSource.includes("isolated===selection"),'Fichas devem aparecer apenas no isolamento');
+assert(viewerSource.includes('function updateToothGuides()'),'Conectores precisam acompanhar a câmera');
+assert(viewerSource.includes("toothCardClosed=!toothCardClosed"),'Botão de alternar fichas inoperante');
 for(const n of [18,28,38,48])assert(viewerSource.includes("["+n+",'Terceiro molar"),'Ficha teórica faltante para FDI '+n);
 assert(viewerSource.includes('selectionAnchor.y=box.max.y'),'Etiqueta não está sobre a estrutura');
 assert(viewerSource.includes('function updateCallout()'),'Etiqueta não acompanha câmera e zoom');

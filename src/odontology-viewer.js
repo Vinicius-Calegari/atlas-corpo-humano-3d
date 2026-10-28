@@ -4,6 +4,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader.js';
 import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
 import {AnatomicalLandmarkLayer} from './anatomical-landmarks.js';
+import {cardsForTooth} from './dental-tissues.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('dentalCanvas');
@@ -34,6 +35,9 @@ let selection = null;
 let unavailableFDI = null;
 let selectionAnchor = null;
 let isolated = null;
+let toothCardSelection = null;
+let toothCardClosed = false;
+let toothGuideElements = [];
 let search = '';
 let listCategory = 'all';
 let listLimit = 55;
@@ -97,10 +101,12 @@ function inspector(){
  (p.fdi?'<p><strong>Numeração FDI:</strong> '+p.fdi+'</p>':'')+
  '<div class="dental-actions"><button id="dentalIsolate" type="button">'+(isolated?'Sair do isolamento':'Isolar')+'</button>'+
  '<button id="dentalHide" type="button">'+(hidden.has(p.id)?'Mostrar':'Ocultar')+'</button>'+
- '<button id="dentalFocus" type="button">Aproximar</button></div>'+
+ '<button id="dentalFocus" type="button">Aproximar</button></div>'+ 
+ (p.category==='teeth'?'<button id="dentalCardToggle" type="button" class="dental-card-toggle">'+(isolated===p.id?(toothCardClosed?'Mostrar fichas flutuantes':'Ocultar fichas flutuantes'):'Isolar e abrir 7 fichas flutuantes')+'</button>':'')+
  (factRows.length?factRows.map(([k,v])=>'<div class="dental-fact"><strong>'+esc(k)+'</strong><p>'+esc(v)+'</p></div>').join(''):'<p class="muted">Sem ficha individual revisada nesta estrutura. Consulte as referências para aprofundamento.</p>')+
  '<p class="muted dental-source">Geometria: Z-Anatomy / BodyParts3D. Descrições didáticas; sem revisão odontológica independente.</p>';
- $('dentalIsolate').onclick=()=>{isolated=isolated===p.id?null:p.id;hidden.delete(p.id);applyVisibility();inspector();updateList();};
+ $('dentalIsolate').onclick=()=>{const entering=isolated!==p.id;isolated=entering?p.id:null;toothCardClosed=false;hidden.delete(p.id);applyVisibility();inspector();updateList();if(entering&&p.category==='teeth')focus(p.id);};
+ if(p.category==='teeth')$('dentalCardToggle').onclick=()=>{if(isolated!==p.id){isolated=p.id;toothCardClosed=false;hidden.delete(p.id);applyVisibility();focus(p.id);}else{toothCardClosed=!toothCardClosed;syncToothCards();}inspector();};
  $('dentalHide').onclick=()=>{if(hidden.has(p.id))hidden.delete(p.id);else hidden.add(p.id);if(isolated===p.id)isolated=null;applyVisibility();inspector();updateList();};
  $('dentalFocus').onclick=()=>focus(p.id);
 }
@@ -217,6 +223,7 @@ function applyVisibility(){
  }
  updateList();
  updateCallout();
+ syncToothCards();
 }
 // Nome flutuante posicionado sobre a peça 3D, acompanhando câmera e zoom.
 function clearCallout(){
@@ -247,6 +254,102 @@ function updateCallout(){
  el.style.left=THREE.MathUtils.clamp(x,Math.min(85,stage.width/2),Math.max(stage.width-85,stage.width/2))+'px';
  el.style.top=THREE.MathUtils.clamp(y,Math.min(105,stage.height/2),Math.max(stage.height-40,stage.height/2))+'px';
 }
+
+/* Fichas flutuantes somente quando um dente com malha real for isolado.
+ * Linhas e pontos são REFERÊNCIAS APROXIMADAS do volume da malha,
+ * não indicam segmentação de polpa, dentina, esmalte ou cemento.
+ */
+function toothCardsVisible(){
+ const p=byId.get(selection);
+ return !!p&&p.category==='teeth'&&isolated===selection&&!hidden.has(selection)&&
+ (meshesById.get(selection)||[]).some(m=>m.visible);
+}
+function buildToothCards(p){
+ const left=$('dentalToothColumnLeft'),right=$('dentalToothColumnRight'),svg=$('dentalToothGuides');
+ left.replaceChildren();right.replaceChildren();svg.replaceChildren();
+ toothGuideElements=[];
+ $('dentalToothCardHeading').textContent=p.name+' · FDI '+p.fdi;
+ for(const card of cardsForTooth(p)){
+  const details=document.createElement('details');
+  details.className='tooth-float-card';details.dataset.tissue=card.id;
+  details.style.setProperty('--tooth-card-color',card.color);
+  const summary=document.createElement('summary');
+  const title=document.createElement('strong');title.textContent=card.title;
+  const type=document.createElement('small');type.className='tooth-float-type';type.textContent=card.type;
+  const role=document.createElement('span');role.className='tooth-float-role';role.textContent='Função: '+card.role;
+  summary.append(title,type,role);details.append(summary);
+  const body=document.createElement('div');body.className='tooth-float-expanded';
+  for(const [key,text] of [['Localização',card.location],['Características',card.detail],['Observação',card.note]]){
+   const item=document.createElement('p'),heading=document.createElement('strong');
+   heading.textContent=key+': ';item.append(heading,document.createTextNode(text));body.append(item);
+  }
+  details.append(body);
+  details.addEventListener('toggle',()=>requestAnimationFrame(updateToothGuides));
+  (card.side==='left'?left:right).append(details);
+  const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+  line.setAttribute('fill','none');line.setAttribute('stroke',card.color);line.setAttribute('stroke-width','1.3');
+  line.setAttribute('stroke-dasharray','4 4');line.setAttribute('stroke-opacity','.72');
+  const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  dot.setAttribute('r','3');dot.setAttribute('fill',card.color);
+  svg.append(line,dot);
+  toothGuideElements.push({card,details,line,dot});
+ }
+}
+function syncToothCards(){
+ const layer=$('dentalToothCards');
+ if(!layer)return;
+ if(!toothCardsVisible()){
+  layer.hidden=true;toothCardSelection=null;return;
+ }
+ if(toothCardSelection!==selection){
+  buildToothCards(byId.get(selection));
+  toothCardSelection=selection;
+ }
+ layer.hidden=toothCardClosed;
+ if(!layer.hidden)updateToothGuides();
+}
+function dismissToothCards(){
+ toothCardClosed=true;syncToothCards();inspector();
+}
+function toothGuidePoint(box,card,upper,side){
+ // Normalized bounding-box proportions are approximate illustration anchors.
+ const size=box.getSize(new THREE.Vector3());
+ const t=card.anchor==='crown'?(upper?.18:.82):
+         card.anchor==='neck'?(upper?.44:.56):
+         card.anchor==='root'?(upper?.79:.21):.5;
+ const y=box.min.y+size.y*t;
+ const x=box.getCenter(new THREE.Vector3()).x+(side==='left'?-1:1)*size.x*.18;
+ return new THREE.Vector3(x,y,box.max.z+Math.max(size.z*.04,.0001));
+}
+function updateToothGuides(){
+ const layer=$('dentalToothCards');
+ if(!layer||layer.hidden||!toothCardsVisible()||!camera)return;
+ const c=canvas.getBoundingClientRect(),stage=$('dentalStage').getBoundingClientRect();
+ const box=bboxFor([selection]);
+ if(!c.width||!c.height||box.isEmpty())return;
+ layer.style.top=(c.top-stage.top)+'px';
+ layer.style.height=c.height+'px';
+ const svg=$('dentalToothGuides');
+ svg.setAttribute('viewBox','0 0 '+c.width+' '+c.height);
+ const upper=byId.get(selection).base.startsWith('Upper ');
+ const mobile=window.matchMedia('(max-width:900px)').matches;
+ for(const {card,details,line,dot} of toothGuideElements){
+  if(mobile){line.style.display='none';dot.style.display='none';continue;}
+  const v=toothGuidePoint(box,card,upper,card.side).project(camera);
+  if(v.z<-1||v.z>1||Math.abs(v.x)>1.15||Math.abs(v.y)>1.15){
+   line.style.display='none';dot.style.display='none';continue;
+  }
+  const r=details.getBoundingClientRect();
+  const startX=card.side==='left'?r.right-c.left:r.left-c.left;
+  const startY=r.top-c.top+r.height/2;
+  const endX=(v.x+1)*c.width/2,endY=(1-v.y)*c.height/2;
+  const bendX=(startX+endX)/2;
+  line.style.display='';dot.style.display='';
+  line.setAttribute('d', 'M '+startX+' '+startY+' C '+bendX+' '+startY+' '+bendX+' '+endY+' '+endX+' '+endY);
+  dot.setAttribute('cx',String(endX));dot.setAttribute('cy',String(endY));
+ }
+}
+
 function bboxFor(ids){
  const box=new THREE.Box3();
  for(const id of ids){
@@ -285,6 +388,7 @@ async function selectPart(id,move=true){
  if(ticket!==selectionTicket)return;
  selection=id;
  unavailableFDI=null;
+ toothCardClosed=false;
  hidden.delete(id);
  isolated=null;
  selectedCategories.add(p.category);
@@ -302,7 +406,7 @@ async function selectPart(id,move=true){
  if(p.fdi)window.dispatchEvent(new CustomEvent('dental:select',{detail:{tooth:p.fdi}}));
 }
 function showPreset(key){
- isolated=null;selection=null;unavailableFDI=null;hidden.clear();
+ isolated=null;selection=null;unavailableFDI=null;hidden.clear();toothCardClosed=false;
  clearCallout();
  landmarkLayer?.setPart(null,[]);
  selectedCategories.clear();
@@ -348,7 +452,7 @@ function initialize(){
   if(found)selectPart(found.object.userData.dentalId,false);
  });
  let renderCounter=0;
- function tick(){frameId=requestAnimationFrame(tick);controls.update();renderer.render(scene,camera);updateCallout();if(++renderCounter%3===0)landmarkLayer?.update(camera);}
+ function tick(){frameId=requestAnimationFrame(tick);controls.update();renderer.render(scene,camera);updateCallout();if(++renderCounter%3===0){landmarkLayer?.update(camera);updateToothGuides();}}
  tick();
  renderCategories();updateList();inspector();
  $('dentalSearch').addEventListener('input',e=>{search=norm(e.target.value.trim());listLimit=55;updateList();});
@@ -365,6 +469,7 @@ function initialize(){
  }));
  $('dentalLandmarks').addEventListener('click',()=>{const enabled=!landmarkLayer.enabled;landmarkLayer.setEnabled(enabled);$('dentalLandmarks').setAttribute('aria-pressed',String(enabled));});
  $('dentalCalloutClose').addEventListener('click',clearCallout);
+ $('dentalToothCardsClose').addEventListener('click',dismissToothCards);
  $('dentalFullscreen').addEventListener('click',async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await $('dentalStage').requestFullscreen();}catch(e){status('Tela cheia indisponível no navegador.',true);}
  });
@@ -374,7 +479,7 @@ function initialize(){
   if(p){selectPart(p.id,true);return;}
   if(THIRD_MOLARS.has(fdi)){
    selectionTicket++;
-   selection=null;isolated=null;unavailableFDI=fdi;
+   selection=null;isolated=null;unavailableFDI=fdi;toothCardClosed=false;
    clearCallout();landmarkLayer?.setPart(null,[]);
    applyVisibility();inspector();status('');
   }
