@@ -29,10 +29,15 @@ jobs:
         run: npm run build
       - name: Validar arquivos de publicação
         run: python3 tools/check-pages-paths.py
+      - name: Disponibilizar pacote compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-odontologia-dist
+          path: dist/
+          include-hidden-files: true
+          retention-days: 7
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Enviar o site estático
         uses: actions/upload-pages-artifact@v3
         with:
