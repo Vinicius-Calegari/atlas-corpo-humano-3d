@@ -26,9 +26,11 @@ const {TOOTH_TISSUE_CARDS,cardsForTooth,rootMorphologyNote}=await import('../src
 assert.equal(TOOTH_TISSUE_CARDS.length,7,'Isolamento deve exibir 7 fichas anatômicas');
 assert.deepEqual(TOOTH_TISSUE_CARDS.map(c=>c.id),['crown','neck','root','enamel','dentin','cementum','pulp']);
 for(const card of TOOTH_TISSUE_CARDS){
- for(const field of ['title','role','location','detail','note','anchor','side']){
+ for(const field of ['title','role','location','detail','note']){
   assert(typeof card[field]==='string'&&card[field].length>4,'Ficha incompleta: '+card.id+' · '+field);
  }
+ assert(['left','right'].includes(card.side),'Posição inválida da ficha: '+card.id);
+ assert(['crown','neck','root','center'].includes(card.anchor),'Região de referência inválida: '+card.id);
 }
 assert(cardsForTooth({category:'teeth',fdi:16}).length===7);
 assert(cardsForTooth({category:'bones',fdi:null}).length===0);
