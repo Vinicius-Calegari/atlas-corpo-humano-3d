@@ -1,53 +1,322 @@
 import * as THREE from 'three';
-const canvas=document.getElementById('dentalCanvas');
-if(canvas){
-const scene=new THREE.Scene();scene.background=new THREE.Color('#101719');
-const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,2.1,12);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
-scene.add(new THREE.HemisphereLight(0xe7f7ff,0x455065,2));
-const lamp=new THREE.DirectionalLight(0xffffff,3);lamp.position.set(4,8,10);scene.add(lamp);
-const root=new THREE.Group();scene.add(root);
-const mat=(color,opacity=1)=>new THREE.MeshStandardMaterial({color,roughness:.62,transparent:opacity<1,opacity,side:THREE.DoubleSide});
-const enamel=mat('#eee6cf'),dentin=mat('#e3c389'),bone=mat('#d2c5ab',.68),pulp=mat('#d26d75'),nerve=mat('#f3cb75'),selectedMat=mat('#8cecc6');
-const meshes=[],pickable=[];let active=null,layer='all',drag=false,px=0,py=0;
-function mesh(geometry,material,group,x=0,y=0,z=0,scale){const o=new THREE.Mesh(geometry,material);o.position.set(x,y,z);if(scale)o.scale.set(...scale);group.add(o);return o}
-const globe=new THREE.SphereGeometry(1,16,12);
-function tube(points,r,material,parent){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));return mesh(new THREE.TubeGeometry(curve,Math.max(12,points.length*7),r,7,false),material,parent)}
-function quadrant(n){return Math.floor(n/10)}
-function position(n){const q=quadrant(n),i=n%10;const right=q===1||q===4,upper=q<3;const s=right?-1:1;const theta=(i-1)*.17;const x=s*(.28+1.82*Math.sin(theta));const z=1.02-1.65*(1-Math.cos(theta*1.3));return {x,y:upper?.85:-.9,z,upper,s}}
-function makeTooth(n){const p=position(n),i=n%10,molar=i>=6,pre=i===4||i===5,canine=i===3;
-const group=new THREE.Group();root.add(group);group.position.set(p.x,p.y,p.z);group.userData.tooth=n;
-const h=molar?.50:pre?.59:canine?.75:.65, width=molar?.31:pre?.25:canine?.20:.22;
-const crown=mesh(globe,enamel,group,0,p.upper?-.17:.17,0,[width,h*.48,molar?.29:.2]);crown.userData.tooth=n;pickable.push(crown);
-const roots=molar?(p.upper?3:2):((i===4&&p.upper)?2:1);
-for(let k=0;k<roots;k++){const t=roots===1?0:(k-(roots-1)/2)*.2;const sign=p.upper?1:-1;tube([[t*.45,0,0],[t*.62,sign*.4,-.03],[t*.9,sign*(molar?.65:.85),-.05]],.066,dentin,group)}
-const inside=mesh(globe,pulp,group,0,p.upper?-.08:.08,0,[width*.34,.21,.10]);inside.visible=false;inside.userData.tooth=n;
-group.userData={tooth:n,crown,inside};meshes.push(group)}
-for(let q=1;q<=4;q++)for(let i=1;i<=8;i++)makeTooth(q*10+i);
-for(const upper of [true,false]){
- const points=[];for(let s of [-1,1])for(let i=8;i>=1;i--){const p=position((upper?(s===-1?1:2):(s===-1?4:3))*10+i);points.push([p.x,p.y+(upper?.34:-.30),p.z])}
- tube(points,.19,bone,root);
+import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader.js';
+import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
+
+const $ = id => document.getElementById(id);
+const canvas = $('dentalCanvas');
+const dataElement = $('dentalData');
+if (!canvas || !dataElement) throw Error('Elementos do Atlas Odontológico ausentes.');
+const DATA = JSON.parse(dataElement.textContent);
+const PARTS = DATA.parts;
+const byId = new Map(PARTS.map(p=>[p.id,p]));
+const byFDI = new Map(PARTS.filter(p=>p.fdi).map(p=>[p.fdi,p]));
+const categories = [
+ ['face','Face e regiões externas','#cba486'],
+ ['teeth','Dentes permanentes','#f2e4c8'],
+ ['bones','Ossos da face e crânio','#dad3c2'],
+ ['atm','Articulação temporomandibular','#75c6c8'],
+ ['muscles','Músculos craniofaciais','#d98e85'],
+ ['nerves','Nervos cranianos e odontológicos','#e7ca7d'],
+ ['vessels','Artérias e veias','#cf7891'],
+ ['glands','Glândulas e língua','#b8a4d3']
+];
+const categoryByKey = new Map(categories.map(([key,label,color])=>[key,{label,color}]));
+const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const selectedCategories = new Set(['face','teeth']);
+const hidden = new Set();
+let selection = null;
+let isolated = null;
+let search = '';
+let listCategory = 'all';
+let listLimit = 55;
+let globalOpacity = 1;
+let faceOpacity = .95;
+let selectionTicket = 0;
+let isPointerMove = false;
+let lastStatus = '';
+let controls;
+let camera;
+let renderer;
+let scene;
+let frameId;
+let initialViewBox = new THREE.Box3(new THREE.Vector3(-.13,1.38,-.18),new THREE.Vector3(.13,1.8,.14));
+const sources = new Map();
+const loadPromises = new Map();
+const meshes = [];
+const meshesById = new Map();
+const ray = new THREE.Raycaster();
+ray.firstHitOnly = true;
+THREE.Mesh.prototype.raycast = acceleratedRaycast;
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
+
+function status(message,error=false){
+ lastStatus=message;
+ const el=$('dentalStatus');
+ if(el){el.textContent=message;el.classList.toggle('error',error);el.hidden=!message;}
 }
-const cranial=new THREE.Group();root.add(cranial);
-mesh(globe,bone,cranial,0,2.05,-1.1,[2.24,1.72,.95]);
-mesh(globe,bone,cranial,0,1.2,-.82,[1.6,.62,.72]);
-tube([[-1.65,.6,-.6],[-2,1.1,-.7],[-1.85,1.8,-.9]],.12,bone,cranial);
-tube([[1.65,.6,-.6],[2,1.1,-.7],[1.85,1.8,-.9]],.12,bone,cranial);
-const nerves=new THREE.Group();root.add(nerves);
-for(const s of [-1,1]){
- tube([[s*.15,1.5,-.9],[s*.7,1.1,-.65],[s*1.1,.9,-.3],[s*1.8,.68,-.4]],.045,nerve,nerves);
- tube([[s*.25,.8,-1],[s*.65,-.25,-.8],[s*1.25,-.85,-.5],[s*1.65,-1.1,-.3]],.045,nerve,nerves);
+function safePartFact(p){
+ const f = p.fact||{};
+ const list=[
+  ['Função',f.function],['Localização',f.location],['Relações anatômicas',f.relations],
+  ['Origem',f.origin||f.neuralOrigin],['Inserção',f.insertion],
+  ['Trajeto',f.course],['Inervação',f.innervation],['Vascularização',f.bloodSupply],
+  ['Território',f.territory],['Componentes',f.components],
+  ['Drenagem',f.drainage],['Fixações',f.attachments]
+ ];
+ return list.filter(([,v])=>typeof v==='string'&&v.trim()&&v.length<2400);
 }
-function setLayers(){cranial.visible=layer==='all'||layer==='bones';nerves.visible=layer==='all'||layer==='nerves';root.children.filter(c=>c.userData.tooth).forEach(g=>{g.visible=layer!=='bones'&&layer!=='nerves';g.userData.inside.visible=layer==='pulp';g.userData.crown.material=(g.userData.tooth===active?selectedMat:enamel);g.userData.crown.material.opacity=layer==='pulp'?.34:1;g.userData.crown.material.transparent=layer==='pulp'});}
-function select(n){active=n;setLayers();window.dispatchEvent(new CustomEvent('dental:select',{detail:{tooth:n}}));}
-document.getElementById('dentalLayers')?.addEventListener('change',e=>{layer=e.target.value;setLayers()});
-window.addEventListener('dental:focus',e=>{select(e.detail.tooth);});
-const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
-canvas.addEventListener('pointerdown',e=>{drag=false;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!canvas.hasPointerCapture(e.pointerId))return;const dx=e.clientX-px,dy=e.clientY-py;if(Math.abs(dx)+Math.abs(dy)>2)drag=true;root.rotation.y+=dx*.007;root.rotation.x=Math.max(-.6,Math.min(.6,root.rotation.x+dy*.005));px=e.clientX;py=e.clientY});
-canvas.addEventListener('pointerup',e=>{if(drag)return;const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(pickable,false).find(h=>h.object.parent.visible);if(hit)select(hit.object.userData.tooth)});
-canvas.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max(5,Math.min(21,camera.position.z+Math.sign(e.deltaY)*.65))},{passive:false});
-let frame;const observer=new ResizeObserver(()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()});observer.observe(canvas);
-function animate(){frame=requestAnimationFrame(animate);renderer.render(scene,camera)}animate();setLayers();select(11);
-window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);observer.disconnect();renderer.dispose()},{once:true});
+function inspector(){
+ const target=$('dentalInfo');
+ if(!target)return;
+ if(!selection){
+  target.innerHTML='<h3>Selecione uma estrutura</h3><p class="muted">Clique diretamente na cabeça 3D ou em uma estrutura da lista. É possível isolar, ocultar, alterar a transparência e explorar nervos, músculos, ossos e dentes.</p><p class="muted">Modelos macroscópicos reais de Z-Anatomy / BodyParts3D. Não são tomografias de pacientes.</p>';
+  return;
+ }
+ const p=byId.get(selection);
+ if(!p)return;
+ const factRows=safePartFact(p);
+ target.innerHTML='<div class="eyebrow">Ficha anatômica · '+esc(categoryByKey.get(p.category)?.label||'')+'</div>'+
+ '<h3>'+esc(p.name)+'</h3><p class="muted">'+esc(p.latin||p.base)+'</p>'+
+ (p.fdi?'<p><strong>Numeração FDI:</strong> '+p.fdi+'</p>':'')+
+ '<div class="dental-actions"><button id="dentalIsolate" type="button">'+(isolated?'Sair do isolamento':'Isolar')+'</button>'+
+ '<button id="dentalHide" type="button">'+(hidden.has(p.id)?'Mostrar':'Ocultar')+'</button>'+
+ '<button id="dentalFocus" type="button">Aproximar</button></div>'+
+ (factRows.length?factRows.map(([k,v])=>'<div class="dental-fact"><strong>'+esc(k)+'</strong><p>'+esc(v)+'</p></div>').join(''):'<p class="muted">Sem ficha individual revisada nesta estrutura. Consulte as referências para aprofundamento.</p>')+
+ '<p class="muted dental-source">Geometria: Z-Anatomy / BodyParts3D. Descrições didáticas; sem revisão odontológica independente.</p>';
+ $('dentalIsolate').onclick=()=>{isolated=isolated===p.id?null:p.id;hidden.delete(p.id);applyVisibility();inspector();updateList();};
+ $('dentalHide').onclick=()=>{if(hidden.has(p.id))hidden.delete(p.id);else hidden.add(p.id);if(isolated===p.id)isolated=null;applyVisibility();inspector();updateList();};
+ $('dentalFocus').onclick=()=>focus(p.id);
+}
+function renderCategories(){
+ const target=$('dentalCategoryChecks');
+ target.replaceChildren();
+ for (const [key,name,color] of categories){
+  const row=document.createElement('label');row.className='dental-category';
+  const check=document.createElement('input');check.type='checkbox';check.checked=selectedCategories.has(key);check.dataset.category=key;
+  check.addEventListener('change',async()=>{
+   if(check.checked)selectedCategories.add(key);else selectedCategories.delete(key);
+   isolated=null;applyVisibility();try{await ensureVisibleSources();}catch(e){status('Uma camada não pôde ser carregada: '+e.message,true);}
+   applyVisibility();renderCategories();updateList();inspector();
+  });
+  const dot=document.createElement('span');dot.className='dental-dot';dot.style.background=color;
+  const label=document.createElement('span');label.textContent=name;
+  const count=document.createElement('small');count.textContent=PARTS.filter(p=>p.category===key).length;
+  row.append(check,dot,label,count);target.append(row);
+ }
+}
+function updateList(){
+ const el=$('dentalStructureList');
+ if(!el)return;
+ const filtered=PARTS.filter(p=>(listCategory==='all'||listCategory===p.category)&&
+  (!search||norm(p.name+' '+p.id+' '+(p.fdi||'')).includes(search)));
+ const count=$('dentalResultCount');if(count)count.textContent=filtered.length+' estruturas encontradas';
+ el.replaceChildren();
+ for(const p of filtered.slice(0,listLimit)){
+  const b=document.createElement('button');b.type='button';b.className='dental-structure'+(selection===p.id?' selected':'')+(hidden.has(p.id)?' hidden-part':'');
+  const title=document.createElement('span');title.textContent=p.name;
+  const meta=document.createElement('small');meta.textContent=(p.fdi?'FDI '+p.fdi+' · ':'')+categoryByKey.get(p.category).label+(hidden.has(p.id)?' · Oculta':'');
+  b.append(title,meta);b.onclick=()=>selectPart(p.id,true);el.append(b);
+ }
+ const more=$('dentalMore');more.hidden=filtered.length<=listLimit;
+}
+function sourceFor(p){return p.sourceSystem;}
+const draco=new DRACOLoader();draco.setWorkerLimit(2);
+draco.setDecoderPath(new URL('draco/',document.baseURI).href);
+const loader=new GLTFLoader();loader.setDRACOLoader(draco);
+async function loadSource(name){
+ if(sources.has(name))return sources.get(name);
+ if(loadPromises.has(name))return loadPromises.get(name);
+ const task=(async()=>{
+  status('Carregando malha anatômica real: '+name+'…');
+  let timeout;
+  try{
+   const model=await Promise.race([
+    loader.loadAsync(new URL('models/'+name+'.glb',document.baseURI).href),
+    new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Tempo de carregamento excedido para '+name)),55000);})
+   ]);
+   const root=model.scene;
+   root.updateMatrixWorld(true);
+   const known = new WeakMap();
+   root.traverse(node=>{
+    const id=node.userData?.za_name||node.userData?.name||node.name;
+    if(byId.has(id))known.set(node,id);
+   });
+   let matches=0;
+   root.traverse(node=>{
+    if(!node.isMesh)return;
+    let parent=node;
+    let id=null;
+    while(parent&&!id){id=known.get(parent)||null;parent=parent.parent;}
+    if(!id){node.visible=false;return;}
+    node.userData.dentalId=id;
+    const p=byId.get(id);
+    if(!p)return;
+    const materials=Array.isArray(node.material)?node.material:[node.material];
+    node.userData.dentalBaseMaterials=materials;
+    node.material=Array.isArray(node.material)?materials.map(m=>m.clone()):materials[0].clone();
+    node.userData.dentalMaterials=Array.isArray(node.material)?node.material:[node.material];
+    if(node.geometry&&!node.geometry.boundsTree&&node.geometry.getAttribute('position'))node.geometry.computeBoundsTree({maxLeafSize:16});
+    meshes.push(node);
+    if(!meshesById.has(id))meshesById.set(id,[]);
+    meshesById.get(id).push(node);
+    matches++;
+   });
+   scene.add(root);sources.set(name,root);
+   status('');
+   return root;
+  }finally{clearTimeout(timeout);}
+ })().catch(e=>{console.error(e);status('Falha em '+name+': '+e.message,true);throw e;}).finally(()=>loadPromises.delete(name));
+ loadPromises.set(name,task);return task;
+}
+async function ensureVisibleSources(){
+ const needed = new Set(PARTS.filter(p=>selectedCategories.has(p.category)).map(sourceFor));
+ // Load progressively: always render whenever a mesh finishes loading.
+ const results=await Promise.allSettled([...needed].map(async name=>{await loadSource(name);applyVisibility();}));
+ const err=results.find(r=>r.status==='rejected');
+ if(err)throw err.reason;
+}
+function materialVisibility(mesh,p,opacity,highlight){
+ const copy=mesh.userData.dentalMaterials;
+ const original=mesh.userData.dentalBaseMaterials;
+ for(let k=0;k<copy.length;k++){
+  const m=copy[k],src=original[k];
+  const o=opacity*(src.opacity??1);
+  m.opacity=o;m.transparent=o<.995||src.transparent;
+  m.depthWrite=o>.75;
+  if(m.color&&src.color)m.color.copy(src.color);
+  if(m.emissive){if(highlight){m.emissive.setHex(0x397c54);m.emissiveIntensity=.9;}else if(src.emissive){m.emissive.copy(src.emissive);m.emissiveIntensity=src.emissiveIntensity??1;}}
+  if(p.category==='face'&&m.color)m.color.lerp(new THREE.Color('#cda583'),.2);
+ }
+}
+function applyVisibility(){
+ for(const mesh of meshes){
+  const id=mesh.userData.dentalId,p=byId.get(id);
+  const enabled = isolated?isolated===id:selectedCategories.has(p.category);
+  mesh.visible=enabled&&!hidden.has(id);
+  let opacity = globalOpacity*(p.category==='face'?faceOpacity:1);
+  const highlight=selection===id;
+  if(highlight)opacity=Math.max(opacity,.65);
+  materialVisibility(mesh,p,opacity,highlight);
+ }
+ updateList();
+}
+function bboxFor(ids){
+ const box=new THREE.Box3();
+ for(const id of ids){
+  for(const mesh of meshesById.get(id)||[]){
+   mesh.updateWorldMatrix(true,false);
+   if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
+   box.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld));
+  }
+ }
+ return box;
+}
+function headBox(){
+ const base=PARTS.filter(p=>['bones','teeth','face'].includes(p.category));
+ let box=bboxFor(base.map(x=>x.id));
+ return box.isEmpty()?initialViewBox:box;
+}
+function fitBox(box,dir=new THREE.Vector3(0,0,1)){
+ if(!camera||box.isEmpty())return;
+ const size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+ const maxSize=Math.max(size.y,size.x/Math.max(camera.aspect,.35),size.z,.02);
+ const distance=Math.max(.08,maxSize/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2))*1.5);
+ const position=center.clone().addScaledVector(dir.normalize(),distance);
+ controls.target.copy(center);camera.position.copy(position);
+ controls.minDistance=.008;controls.maxDistance=8;
+ camera.near=Math.max(.0001,distance/800);camera.far=50;camera.updateProjectionMatrix();controls.update();
+}
+function focus(id){
+ const box=bboxFor([id]);if(box.isEmpty())return;
+ fitBox(box,camera.position.clone().sub(controls.target).normalize());
+}
+async function selectPart(id,move=true){
+ const p=byId.get(id);
+ if(!p)return;
+ const ticket=++selectionTicket;
+ try{await loadSource(p.sourceSystem);}catch{return;}
+ if(ticket!==selectionTicket)return;
+ selection=id;
+ hidden.delete(id);
+ isolated=null;
+ selectedCategories.add(p.category);
+ applyVisibility();renderCategories();inspector();
+ if(move)focus(id);
+ if(p.fdi)window.dispatchEvent(new CustomEvent('dental:select',{detail:{tooth:p.fdi}}));
+}
+function showPreset(key){
+ isolated=null;selection=null;hidden.clear();
+ selectedCategories.clear();
+ const presets={
+  face:['face','teeth'],
+  bones:['bones','teeth'],
+  teeth:['teeth','bones'],
+  nerves:['nerves','bones'],
+  muscles:['muscles','bones'],
+  atm:['atm','bones','muscles'],
+  all:['face','teeth','bones','atm','muscles','nerves','vessels','glands']
+ };
+ for(const k of presets[key]||presets.face)selectedCategories.add(k);
+ faceOpacity=key==='face'?.95:.22;
+ if($('dentalFaceOpacity'))$('dentalFaceOpacity').value=String(Math.round(faceOpacity*100));
+ applyVisibility();renderCategories();inspector();
+ ensureVisibleSources().then(()=>{applyVisibility();fitBox(headBox());}).catch(e=>status(e.message,true));
+}
+function initialize(){
+ try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}catch(e){status('WebGL indisponível. Habilite aceleração gráfica do navegador.',true);return false;}
+ scene=new THREE.Scene();scene.background=new THREE.Color('#101719');
+ camera=new THREE.PerspectiveCamera(39,1,.0001,50);camera.position.set(0,1.62,.65);
+ controls=new OrbitControls(camera,canvas);controls.target.set(0,1.62,0);controls.enableDamping=true;controls.dampingFactor=.08;
+ controls.minDistance=.008;controls.maxDistance=8;controls.enablePan=true;controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
+ renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ scene.add(new THREE.HemisphereLight(0xe4effa,0x5c5449,2.2));
+ const key=new THREE.DirectionalLight(0xffeedf,2.3);key.position.set(2,3,4);scene.add(key);
+ const fill=new THREE.DirectionalLight(0xd6ecff,1.25);fill.position.set(-3,2,1);scene.add(fill);
+ const resize=()=>{
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(w<2||h<2)return;
+  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(w,h,false);
+ };
+ new ResizeObserver(resize).observe(canvas);resize();
+ let x=0,y=0;
+ canvas.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY;isPointerMove=false;});
+ canvas.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x)+Math.abs(e.clientY-y)>5)isPointerMove=true;});
+ canvas.addEventListener('pointerup',e=>{
+  if(isPointerMove)return;
+  const rect=canvas.getBoundingClientRect(),vec=new THREE.Vector2((e.clientX-rect.left)*2/rect.width-1,-(e.clientY-rect.top)*2/rect.height+1);
+  ray.setFromCamera(vec,camera);
+  const found=ray.intersectObjects(meshes.filter(m=>m.visible),false).find(h=>h.object.userData.dentalId);
+  if(found)selectPart(found.object.userData.dentalId,false);
+ });
+ function tick(){frameId=requestAnimationFrame(tick);controls.update();renderer.render(scene,camera);}
+ tick();
+ renderCategories();updateList();inspector();
+ $('dentalSearch').addEventListener('input',e=>{search=norm(e.target.value.trim());listLimit=55;updateList();});
+ $('dentalFilter').addEventListener('change',e=>{listCategory=e.target.value;listLimit=55;updateList();});
+ $('dentalMore').addEventListener('click',()=>{listLimit+=75;updateList();});
+ $('dentalRestore').addEventListener('click',()=>showPreset('face'));
+ $('dentalUnhide').addEventListener('click',()=>{hidden.clear();isolated=null;applyVisibility();inspector();});
+ $('dentalOpacity').addEventListener('input',e=>{globalOpacity=Number(e.target.value)/100;$('dentalOpacityLabel').textContent=e.target.value+'%';applyVisibility();});
+ $('dentalFaceOpacity').addEventListener('input',e=>{faceOpacity=Number(e.target.value)/100;$('dentalFaceOpacityLabel').textContent=e.target.value+'%';applyVisibility();});
+ document.querySelectorAll('[data-dental-preset]').forEach(btn=>btn.addEventListener('click',()=>showPreset(btn.dataset.dentalPreset)));
+ document.querySelectorAll('[data-dental-view]').forEach(btn=>btn.addEventListener('click',()=>{
+  const dirs={front:[0,0,1],back:[0,0,-1],left:[1,0,0],right:[-1,0,0],top:[0,1,.01]};
+  fitBox(headBox(),new THREE.Vector3(...dirs[btn.dataset.dentalView]));
+ }));
+ $('dentalFullscreen').addEventListener('click',async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await $('dentalStage').requestFullscreen();}catch(e){status('Tela cheia indisponível no navegador.',true);}
+ });
+ window.addEventListener('dental:focus',e=>{
+  const p=byFDI.get(Number(e.detail?.tooth));
+  if(!p){status('A malha 3D deste dente (FDI '+e.detail?.tooth+') não está disponível na base. Consulte o odontograma didático.',true);return;}
+  selectPart(p.id,true);
+ });
+ window.addEventListener('pagehide',()=>{cancelAnimationFrame(frameId);draco.dispose();renderer.dispose();},{once:true});
+ return true;
+}
+if(initialize()){
+ status('Preparando cabeça e dentição anatômica…');
+ ensureVisibleSources().then(()=>{applyVisibility();fitBox(headBox());status('');}).catch(e=>status('Não foi possível carregar todos os modelos: '+e.message,true));
 }
