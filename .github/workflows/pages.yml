@@ -27,6 +27,8 @@ jobs:
         run: npm install --no-package-lock --no-audit --no-fund
       - name: Construir atlas atualizado
         run: npm run build
+      - name: Validar atlas odontológico e correspondência das malhas GLB
+        run: node tools/test-odontology.mjs
       - name: Validar arquivos de publicação
         run: python3 tools/check-pages-paths.py
       - name: Sincronizar pasta dist com o repositório para o Railway
