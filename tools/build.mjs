@@ -46,7 +46,7 @@ const dentalRules=[
  ['nerves','nervous',/(?:trigeminal nerve|mandibular nerve|maxillary nerve|ophthalmic nerve|inferior alveolar nerve|lingual nerve|mental nerve|infraorbital nerve|superior alveolar|buccal nerve|auriculotemporal nerve|greater palatine nerve|nasopalatine nerve|mylohyoid nerve|facial nerve \(VII\)|chorda tympani|hypoglossal nerve|glossopharyngeal nerve|masseteric nerve)/i],
  ['vessels','cardiovascular',/(?:maxillary artery|inferior alveolar artery|posterior superior alveolar artery|facial artery|facial vein|lingual artery|sphenopalatine artery|greater palatine artery|superficial temporal artery|deep temporal artery|retromandibular vein|mental branch of inferior alveolar artery|transverse facial artery)/i],
  ['glands','visceral',/(?:parotid|submandibular|sublingual|tongue)/i],
- ['face','regional',/(?:auricular region|buccal region|infra-orbital region|mental region|nasal region|oral region|orbital region|temporal region|zygomatic region|forehead|frontal region|hairs of head|hairs of eyebrow|labial commissure|philtrum|tubercle of upper lip)/i]
+ ['face','regional',/^(?:auricular region|buccal region|infra-orbital region|mental region|nasal region|oral region|orbital region|temporal region|zygomatic region|forehead|frontal region|hairs of head|hairs of eyebrow|labial commissure|philtrum|tubercle of upper lip)$/i]
 ];
 const dentalToothPosition=[
  ['medial incisor',1],['lateral incisor',2],['canine',3],
