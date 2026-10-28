@@ -31,6 +31,8 @@ jobs:
         run: python3 tools/check-pages-paths.py
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Enviar o site estático
         uses: actions/upload-pages-artifact@v3
         with:
