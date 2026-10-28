@@ -245,6 +245,11 @@ async function selectPart(id,move=true){
  hidden.delete(id);
  isolated=null;
  selectedCategories.add(p.category);
+ // Reduzir automaticamente a face superficial quando uma peça interna é escolhida.
+ if(p.category!=='face'&&selectedCategories.has('face')){
+  faceOpacity=.12;
+  $('dentalFaceOpacity').value='12';$('dentalFaceOpacityLabel').textContent='12%';
+ }
  applyVisibility();renderCategories();
  if(landmarkLayer)landmarkLayer.setPart(p.category==='bones'?p:null,meshesById.get(id)||[]);
  inspector();
