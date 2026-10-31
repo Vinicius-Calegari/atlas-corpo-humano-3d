@@ -16,7 +16,7 @@ localizeAnatomicalParts(female);
 
 assert.equal(male.length, 3083, 'Inventário masculino alterado');
 assert.equal(female.length, 267, 'Inventário feminino alterado');
-assert.equal(Object.keys(nomesCorrigidosPtBr).length, 78, 'Mapa de revisão mudou sem atualizar o teste');
+assert.equal(Object.keys(nomesCorrigidosPtBr).length, 87, 'Mapa de revisão mudou sem atualizar o teste');
 const norm = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const forbidden = /\b(?:investiente|del abdomen|gauche|brevis|longus|digitorum|hallucis|pollicis|minimi|carpi|supinator|rotatores|thalami|cerebelli|cerebri|fibularis|dorsalis|lienales|postcavales|praecaecales|nodi|perionyx|muscle|adductor|opponens|interspinales|ductus|testis|glans penis|atrium|labrum|bucinator)\b/i;
 let corrected = 0;
@@ -30,12 +30,14 @@ for (const [source, translated] of [[sourceMale, male], [femaleSource, female]])
     if (shown.name !== original.name) corrected++;
   }
 }
-assert(corrected >= 160, 'Dezenas de nomes não foram revisados; conferir o dicionário');
+assert(corrected >= 170, 'Dezenas de nomes não foram revisados; conferir o dicionário');
 const byId = new Map(male.map(part => [part.id, part]));
 assert.equal(byId.get('Investing abdominal fascia.l')?.name, 'Fáscia de revestimento do abdome — lado esquerdo');
 assert.equal(byId.get('Investing abdominal fascia.r')?.name, 'Fáscia de revestimento do abdome — lado direito');
 assert.equal(byId.get('Chorda tympani.l')?.name, 'Corda do tímpano — lado esquerdo');
 assert.equal(byId.get('Incus.l')?.name, 'Bigorna — lado esquerdo');
+assert.equal(byId.get('Precuneus.l')?.name, 'Pré-cúneo — lado esquerdo');
+assert.equal(byId.get('Vertebra T10')?.name, 'Vértebra T10');
 assert.equal(byId.get('Testis.l')?.name, 'Testículo — lado esquerdo');
 const search = createAnatomySearch(male);
 const result = search('fascia revestimento abdome');
