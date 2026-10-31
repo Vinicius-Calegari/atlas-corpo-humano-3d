@@ -78,7 +78,16 @@ const nomesPorBase = Object.freeze({
   "Intertragic incisure": "Incisura intertrágica",
   "Perionyx": "Perioníquio",
   "Perionyx (foot)": "Perioníquio do pé",
-  "Bursa of piriformis muscle": "Bolsa do músculo piriforme"
+  "Bursa of piriformis muscle": "Bolsa do músculo piriforme",
+  "Linea alba": "Linha alba",
+  "Culmen": "Cúlmen",
+  "Habenula": "Habênula",
+  "Precuneus": "Pré-cúneo",
+  "Putamen": "Putâmen",
+  "Antitragus": "Antítrago",
+  "Tragus": "Trago",
+  "Vertebra T10": "Vértebra T10",
+  "Vertebra T11": "Vértebra T11"
 });
 
 const normalizeDisplayName = name => String(name)
