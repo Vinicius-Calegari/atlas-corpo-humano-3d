@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
+import {localizeAnatomicalParts} from '../src/anatomical-names-ptbr.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const readJSON=async name=>JSON.parse(await fs.readFile(path.join(root,'src',name),'utf8'));
 const male={sex:'male',parts:await readJSON('parts.json'),facts:await readJSON('facts.json'),counts:await readJSON('counts.json'),credits:await fs.readFile(path.join(root,'src/credits.txt'),'utf8')};
@@ -16,6 +17,10 @@ for(const p of male.parts){
  if(names[p.id])p.name=names[p.id];
 }
 for(const p of female.parts){if(p.id==='VH_F_external_cervical_os')p.name='Orifício externo do colo do útero';if(p.id==='VH_F_internal_cervical_os')p.name='Orifício interno do colo do útero';}
+// Traduza os títulos de anatomia ANTES de gerar o Atlas, o estudo e a odontologia.
+// Os campos id, base e latin permanecem intactos para preservar busca técnica e IDs das malhas.
+localizeAnatomicalParts(male.parts);
+localizeAnatomicalParts(female.parts);
 await fs.mkdir(path.join(root,'dist/data'),{recursive:true});
 for(const [sex,name,data] of [['male','index',male],['female','female',female]]){
  const template=await fs.readFile(path.join(root,'src',sex+'.template.html'),'utf8');
