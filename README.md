@@ -1,5 +1,7 @@
 # Atlas do corpo humano 3D — português
 
+**Demo em produção:** [Abrir Atlas 3D no Render](https://atlas-corpo-humano-3d.onrender.com/)
+
 Atlas estático com duas bases anatômicas independentes, fichas em português, genética e bioquímica em 3D e estudo ativo. Anatomia usa WebGL; genética e bioquímica usam geometria tridimensional com projeção em Canvas, sem exigir WebGL.
 
 ## Esta atualização
@@ -68,19 +70,19 @@ A ativação inicial fica em **Settings → Pages → Build and deployment → S
 
 Em repositórios privados, a disponibilidade do Pages depende do plano GitHub. No plano gratuito, Pages exige repositório público. A preparação do fluxo não altera a visibilidade do repositório.
 
-## Hospedagem no Railway
+## Hospedagem atual: Render
 
-`Dockerfile`, `Caddyfile` e `railway.json` publicam os arquivos prontos de `dist/` com Caddy. O servidor escuta a porta fornecida pelo Railway e oferece `/health` para a verificação de disponibilidade. O domínio HTTPS é gerenciado pelo Railway.
+**Aplicação publicada:** https://atlas-corpo-humano-3d.onrender.com/
 
-Endereço público: https://atlas-corpo-humano-3d-production.up.railway.app/
+O Atlas usa um serviço **Render Static Site**, conectado à branch `main` deste repositório. A compilação é feita com `npm ci && npm run build`, e a pasta publicada é `dist/`. O serviço não necessita de banco de dados ou volume. Alterações nessa branch acionam o deploy automático no Render.
 
-O código está no repositório `Vinicius-Calegari/atlas-corpo-humano-3d`, branch `main`. A publicação inicial utilizou o Railway CLI; as atualizações atuais são enviadas pelo conector Railway autenticado. A atualização automática pelo GitHub depende de autorizar esse repositório no Railway. Não precisa de banco de dados ou volume. Execute `npm run build` e as verificações antes de enviar mudanças em `src/`, para atualizar o conteúdo servido de `dist/`.
+A publicação anterior no Railway usava `Dockerfile`, `Caddyfile` e `railway.json`. Esses arquivos permanecem no histórico para referência; não representam a hospedagem atual. O GitHub Pages possui um fluxo de publicação separado, documentado acima.
 
 ## Ícone e marca do atlas
 
 `src/assets/atlas-icon.svg` é a marca vetorial original usada no cabeçalho e na aba do navegador. Há versões ICO de 16 e 32 pixels e PNG de 180 pixels para os ícones de navegador e tela inicial. O build copia os arquivos para `dist/assets/` e disponibiliza também `dist/favicon.ico`.
 
-O contêiner inicia com `src/start-atlas.sh`. Ele preserva os ativos incluídos na imagem e insere a marca apenas se ela ainda não estiver presente. A atualização visual da imagem já publicada pode ser aplicada pelo conector Railway com as variáveis `ATLAS_BRAND_BOOTSTRAP_B64`, `ATLAS_ICON_SVG_B64`, `ATLAS_ICON_ICO_B64` e `ATLAS_ICON_APPLE_B64`; seus valores são o script e os ícones codificados em base64, sem credenciais. As páginas mantêm os ativos e o código do visualizador.
+No deploy anterior no Railway, o contêiner iniciava com `src/start-atlas.sh`, preservando os ativos. Essa estratégia é legada; no Render, alterações visuais são publicadas pela build da branch `main`. A antiga atualização visual via conector Railway utilizava com as variáveis `ATLAS_BRAND_BOOTSTRAP_B64`, `ATLAS_ICON_SVG_B64`, `ATLAS_ICON_ICO_B64` e `ATLAS_ICON_APPLE_B64`; seus valores são o script e os ícones codificados em base64, sem credenciais. As páginas mantêm os ativos e o código do visualizador.
 
 ## Busca por proximidade (4.2)
 
@@ -88,7 +90,7 @@ As bases masculina e feminina aceitam fragmentos, acentos opcionais, erros de di
 
 O campo mostra até seis sugestões enquanto a pessoa digita. As setas selecionam uma sugestão, Enter abre a estrutura e Escape fecha a lista. O índice continua mostrando os demais resultados, com paginação. `src/anatomy-search.js` contém a classificação e `src/search-suggestions.js` implementa o combobox acessível. `tools/test-search.mjs` testa o inventário real, transposições, filtros, nomes alternativos e seleção; o teste do bundle verifica a interface nas duas bases e em URLs de projeto.
 
-Para atualizar uma imagem existente pelo conector Railway, execute `tools/prepare-railway-patch.py` com o caminho do JSON temporário. O pacote cumulativo contém `index.html`, `female.html`, `viewer.js`, `study.html`, `study.js`, `bone-repair.html`, `genetics.html`, `genetics.js`, `data/genetics.json`, `biochemistry.html`, `biochemistry.js` e `data/biochemistry.json`, comprimidos, divididos em variáveis `ATLAS_STATIC_PATCH_XX` e conferidos por SHA-256 na inicialização. `ATLAS_BRAND_BOOTSTRAP_B64` leva o script atualizado. Defina as variáveis apenas no serviço do atlas e deixe a atualização de variáveis iniciar o novo deployment; redeploy de um deployment antigo reutiliza sua configuração anterior. Imagens reconstruídas têm um marcador de build e usam seus próprios arquivos, sem aplicar esse pacote de uma imagem anterior.
+**Procedimento legado (Railway, não usado no Render):** para atualizar uma imagem antiga pelo conector Railway, execute `tools/prepare-railway-patch.py` com o caminho do JSON temporário. O pacote cumulativo contém `index.html`, `female.html`, `viewer.js`, `study.html`, `study.js`, `bone-repair.html`, `genetics.html`, `genetics.js`, `data/genetics.json`, `biochemistry.html`, `biochemistry.js` e `data/biochemistry.json`, comprimidos, divididos em variáveis `ATLAS_STATIC_PATCH_XX` e conferidos por SHA-256 na inicialização. `ATLAS_BRAND_BOOTSTRAP_B64` leva o script atualizado. Defina as variáveis apenas no serviço do atlas e deixe a atualização de variáveis iniciar o novo deployment; redeploy de um deployment antigo reutiliza sua configuração anterior. Imagens reconstruídas têm um marcador de build e usam seus próprios arquivos, sem aplicar esse pacote de uma imagem anterior.
 
 ## Explicação das questões (4.3)
 
