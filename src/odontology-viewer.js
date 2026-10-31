@@ -97,7 +97,7 @@ function inspector(){
  if(!p)return;
  const factRows=safePartFact(p);
  target.innerHTML='<div class="eyebrow">Ficha anatômica · '+esc(categoryByKey.get(p.category)?.label||'')+'</div>'+
- '<h3>'+esc(p.name)+'</h3><p class="muted">'+esc(p.latin||p.base)+'</p>'+
+ '<h3>'+esc(p.name)+'</h3>'+(p.latin?'<p class="muted"><strong>Nome científico (latim):</strong> '+esc(p.latin)+'</p>':'')+
  (p.fdi?'<p><strong>Numeração FDI:</strong> '+p.fdi+'</p>':'')+
  '<div class="dental-actions"><button id="dentalIsolate" type="button">'+(isolated?'Sair do isolamento':'Isolar')+'</button>'+
  '<button id="dentalHide" type="button">'+(hidden.has(p.id)?'Mostrar':'Ocultar')+'</button>'+
