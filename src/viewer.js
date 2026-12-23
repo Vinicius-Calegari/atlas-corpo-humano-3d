@@ -6,6 +6,8 @@ import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
 import {createAnatomySearch} from './anatomy-search.js';
 import {createSearchSuggestions} from './search-suggestions.js';
 import {AnatomicalLandmarkLayer,landmarkViewDirection} from './anatomical-landmarks.js';
+import {tissueOf,tissueMaterial,cloneTissue,addFibreAxis,lightStudio,groundShadow,HIGHLIGHT,TISSUES} from './tissues.js';
+import {createRefiner} from './refine.js';
 
 window.__atlasBootStarted=true;clearTimeout(window.__atlasStartupTimer);
 const A=JSON.parse(document.getElementById('payload').textContent);
@@ -24,14 +26,13 @@ function setBodyOpacity(value){bodyOpacity=value;if(female){$('bodyOpacity').val
 let limit=45, selectionTicket=0, animation=null, ready=false;
 const structures=new Map(), roots=new Map(), pending=new Map(), meshes=[];
 const refinedMaterials=new WeakMap();
-function refineMaterial(material,system){
- const key=material;
- if(refinedMaterials.has(key))return refinedMaterials.get(key);
- const mat=material.clone();
- if(mat.isMeshStandardMaterial){mat.metalness=0;mat.roughness={skeletal:.68,muscular:.63,cardiovascular:.46,integumentary:.7}[system]??.58;mat.flatShading=false;mat.envMapIntensity=.35;}
- refinedMaterials.set(key,mat);return mat;
+function refineMaterial(material,system,name){
+ const key=tissueOf(material,system,name);
+ let variants=refinedMaterials.get(material);if(!variants)refinedMaterials.set(material,variants=new Map());
+ if(!variants.has(key))variants.set(key,tissueMaterial(material,key));
+ return variants.get(key);
 }
-let scene,camera,renderer,controls,needRender=true,settle=0;
+let scene,camera,renderer,controls,needRender=true,settle=0,refiner=null,floor=null,restTimer=0;
 const landmarkLayer=new AnatomicalLandmarkLayer($('viewport'),anchor=>{
  const chooser=$('landmarkChooser');if(chooser)chooser.value=anchor?.id||'';
  if(anchor)$('callout').hidden=true;
@@ -103,7 +104,8 @@ async function loadSource(sys){
   for(const n of nodes)root.attach(n);
   const own=[];root.traverse(m=>{if(!m.isMesh)return;let n=m;while(n&&!n.userData.partId)n=n.parent;const id=n?.userData.partId;if(!id)return;
    m.userData.owner=id;if(sys==='regional')m.material=new THREE.MeshStandardMaterial({color:0xc59d7d,roughness:.7,side:THREE.DoubleSide});
-   const system=byId.get(id).system;m.material=Array.isArray(m.material)?m.material.map(mat=>refineMaterial(mat,system)):refineMaterial(m.material,system);
+   const {system,base}=byId.get(id),refine=mat=>refineMaterial(mat,system,id+' '+base);m.material=Array.isArray(m.material)?m.material.map(refine):refine(m.material);
+   if((Array.isArray(m.material)?m.material:[m.material]).some(mat=>TISSUES[mat.userData.tissue]?.fibre))addFibreAxis(m.geometry);
    m.userData.originalMaterial=m.material;m.frustumCulled=true;m.castShadow=true;m.receiveShadow=true;structures.get(id).meshes.push(m);own.push(m);meshes.push(m);
   });
   for(let i=0;i<own.length;i++){const m=own[i];if(m.geometry&&!m.geometry.boundsTree)m.geometry.computeBoundsTree({maxLeafSize:12});if(i%40===0)await yieldFrame();}
@@ -121,10 +123,13 @@ function updateVisibility(){
   if(female&&p.id==='VH_F_skin')opacity*=bodyOpacity;
   // Clone only modified materials; other structures share their source material.
   const modify=isSelected||opacity<1;
+  m.castShadow=opacity>.5;
   if(!modify){if(m.userData.modified){const old=m.material;(Array.isArray(old)?old:[old]).forEach(x=>x.dispose());m.userData.modified=false;}m.material=m.userData.originalMaterial;}
   else{
-   if(!m.userData.modified){const base=m.userData.originalMaterial;m.material=Array.isArray(base)?base.map(x=>x.clone()):base.clone();m.userData.modified=true;}
-   (Array.isArray(m.material)?m.material:[m.material]).forEach((mat,i)=>{const base=Array.isArray(m.userData.originalMaterial)?m.userData.originalMaterial[i]:m.userData.originalMaterial;mat.opacity=opacity*(base.opacity??1);mat.transparent=mat.opacity<1||base.transparent;mat.depthWrite=mat.opacity>.8;if(isSelected&&mat.emissive){mat.emissive.setHex(0x527b37);mat.emissiveIntensity=.65;}else if(mat.emissive){mat.emissive.copy(base.emissive);mat.emissiveIntensity=base.emissiveIntensity??1;}mat.needsUpdate=true;});
+   if(!m.userData.modified){const base=m.userData.originalMaterial;m.material=Array.isArray(base)?base.map(cloneTissue):cloneTissue(base);m.userData.modified=true;}
+   (Array.isArray(m.material)?m.material:[m.material]).forEach((mat,i)=>{const base=Array.isArray(m.userData.originalMaterial)?m.userData.originalMaterial[i]:m.userData.originalMaterial;mat.opacity=opacity*(isSelected?1:base.opacity??1);mat.transparent=mat.opacity<1;mat.depthWrite=mat.opacity>.8;
+     // Camada de contexto transparente: sem brilho, para não cobrir o que está por trás.
+     if(mat.isMeshPhysicalMaterial){const veil=!isSelected&&opacity<1;mat.clearcoat=veil?0:base.clearcoat;mat.specularIntensity=veil?.1:1;}if(isSelected&&mat.emissive){mat.emissive.setHex(HIGHLIGHT);mat.emissiveIntensity=.42;}else if(mat.emissive){mat.emissive.copy(base.emissive);mat.emissiveIntensity=base.emissiveIntensity??1;}mat.needsUpdate=true;});
   }
  }
  if(!selected&&landmarkLayer.anchors.length)landmarkLayer.setPart(null,[]);
@@ -245,20 +250,27 @@ $('full').onclick=()=>full();$('restore').onclick=()=>{if(female){switchSet(['in
 $('landmarkToggle').onclick=()=>{const enabled=$('landmarkToggle').getAttribute('aria-pressed')!=='true';landmarkLayer.setEnabled(enabled);$('landmarkToggle').setAttribute('aria-pressed',String(enabled));invalidate();};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('viewport').requestFullscreen();}catch{setStatus('Tela cheia não disponível neste navegador. Use a rotação horizontal do aparelho.',true);}};
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const dirs={front:new THREE.Vector3(0,0,1),back:new THREE.Vector3(0,0,-1),left:new THREE.Vector3(1,0,0),right:new THREE.Vector3(-1,0,0)};fitBox(selected?boxOf(descendants(selected)):wholeBox,dirs[b.dataset.view]);$('orient').textContent={front:'VISTA ANTERIOR',back:'VISTA POSTERIOR',left:'LADO ESQUERDO DO CORPO',right:'LADO DIREITO DO CORPO'}[b.dataset.view];});
-function resize(){if(!renderer)return;const r=$('viewport').getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(r.width,r.height,false);invalidate();}
+function resize(){if(!renderer)return;const r=$('viewport').getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(r.width,r.height,false);refiner?.setSize(r.width,r.height);invalidate();}
 function tick(t){requestAnimationFrame(tick);if(!renderer)return;
  if(animation){const k=Math.min(1,(t-animation.start)/350),smooth=k*k*(3-2*k);camera.position.lerpVectors(animation.from,animation.to,smooth);controls.target.lerpVectors(animation.targetFrom,animation.targetTo,smooth);needRender=true;if(k===1)animation=null;}
  if(controls.update())invalidate(3);
- if(needRender||settle>0){renderer.render(scene,camera);needRender=false;settle=Math.max(0,settle-1);updateCallout();landmarkLayer.update(camera);}
+ if(needRender||settle>0){
+  floor.position.y=wholeBox.min.y+.001;floor.visible=atlasSpace==='body'&&!isolated&&camera.position.y>floor.position.y&&(female?active.has('integumentary')&&bodyOpacity>=.95:['muscular','skeletal','integumentary'].some(s=>active.has(s)));
+  renderer.render(scene,camera);needRender=false;settle=Math.max(0,settle-1);updateCallout();landmarkLayer.update(camera);restTimer=t+180;
+ }
+ // Com a câmera parada, um quadro extra sombreia as reentrâncias (só com sombras ligadas).
+ else if(restTimer&&t>restTimer){restTimer=0;if(refiner&&renderer.shadowMap.enabled)refiner.render();}
 }
 function updateCallout(){if(!selected||$('callout').hidden)return;const b=boxOf(descendants(selected));if(b.isEmpty())return;const v=b.getCenter(new THREE.Vector3()).project(camera);const r=$('viewport').getBoundingClientRect();$('callout').style.left=THREE.MathUtils.clamp((v.x+1)*r.width/2,110,r.width-110)+'px';$('callout').style.top=THREE.MathUtils.clamp((1-v.y)*r.height/2-22,90,r.height-55)+'px';$('callout').style.visibility=Math.abs(v.x)>1.3||Math.abs(v.y)>1.3||v.z>1?'hidden':'visible';}
 async function boot(){
  try{renderer=new THREE.WebGLRenderer({canvas:$('canvas'),antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){setStatus('',true);const div=document.createElement('div');div.className='screenError';div.textContent='Não foi possível criar o contexto WebGL necessário para o 3D. Ative a aceleração gráfica nas configurações do navegador e reinicie-o.';$('viewport').append(div);return;}
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(40,1,.001,50);camera.position.set(0,.9,3);controls=new OrbitControls(camera,$('canvas'));controls.enableDamping=true;controls.dampingFactor=.09;controls.minDistance=.015;controls.maxDistance=12;controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};controls.target.set(0,.88,0);
- renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
- renderer.shadowMap.enabled=!matchMedia('(pointer: coarse)').matches;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- scene.add(new THREE.HemisphereLight(0xe6eff5,0x594634,1.05));const key=new THREE.DirectionalLight(0xfff1e4,2.65);key.position.set(2,3.8,3);key.target.position.set(0,.9,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-1;key.shadow.camera.right=1;key.shadow.camera.top=1.9;key.shadow.camera.bottom=-1;key.shadow.camera.near=.1;key.shadow.camera.far=10;key.shadow.bias=-.0002;key.shadow.normalBias=.002;scene.add(key,key.target);const fill=new THREE.DirectionalLight(0xb7d2e6,.7);fill.position.set(-3,1.5,2);scene.add(fill);const rim=new THREE.DirectionalLight(0xe7f4ec,1.3);rim.position.set(-1,2,-3);scene.add(rim);
- const quality=document.createElement('button');quality.id='quality';quality.textContent=renderer.shadowMap.enabled?'Sombras: ligadas':'Sombras: desligadas';quality.onclick=()=>{renderer.shadowMap.enabled=!renderer.shadowMap.enabled;quality.textContent=renderer.shadowMap.enabled?'Sombras: ligadas':'Sombras: desligadas';invalidate();};document.querySelector('.headerRight').append(quality);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.shadowMap.enabled=!matchMedia('(pointer: coarse)').matches;renderer.shadowMap.type=THREE.PCFShadowMap;
+ const key=lightStudio(renderer,scene);key.target.position.set(0,.9,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-1;key.shadow.camera.right=1;key.shadow.camera.top=1.9;key.shadow.camera.bottom=-1;key.shadow.camera.near=.1;key.shadow.camera.far=10;key.shadow.bias=-.0002;key.shadow.normalBias=.002;scene.add(key.target);
+ floor=groundShadow();scene.add(floor);
+ if(renderer.shadowMap.enabled)refiner=createRefiner(renderer,scene,camera);
+ const quality=document.createElement('button');quality.id='quality';quality.textContent=renderer.shadowMap.enabled?'Sombras: ligadas':'Sombras: desligadas';quality.onclick=()=>{renderer.shadowMap.enabled=!renderer.shadowMap.enabled;if(renderer.shadowMap.enabled&&!refiner)refiner=createRefiner(renderer,scene,camera);quality.textContent=renderer.shadowMap.enabled?'Sombras: ligadas':'Sombras: desligadas';invalidate();};document.querySelector('.headerRight').append(quality);
  controls.addEventListener('change',()=>invalidate(5));controls.addEventListener('start',()=>{animation=null;});
  new ResizeObserver(resize).observe($('viewport'));window.addEventListener('resize',resize);resize();requestAnimationFrame(tick);
  let pointer=null;const pointers=new Set();let multiTouch=false;

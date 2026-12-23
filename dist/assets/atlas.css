@@ -1,0 +1,87 @@
+/* Acabamento comum das páginas do Atlas. Carregado depois do estilo de cada uma:
+   muda cor, tipografia e forma, sem esconder nem trocar controles. */
+:root{color-scheme:dark;--bg:#111314;--panel:#17191b;--raised:#202326;--line:#2c3033;--line-strong:#454b4f;--text:#eceae5;--muted:#a3a7a9;--accent:#e9dfc8;--accent-ink:#1d1a13;--teal:#4fc0bd;--gold:#e9c176;--serif:Cambria,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;--stage:radial-gradient(ellipse 85% 75% at 50% 42%,#32373b 0%,#1d2023 55%,#101213 100%)}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI Variable Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,.partTitle,.infoempty h2,.dental-heading h2,#dentalInfo h3,dialog h2,.lesson h2,.modelHead h2,.card h2{font-family:var(--serif);font-weight:600;letter-spacing:-.005em}
+.eyebrow,.topicGroup,.exam strong,.partPanel label,.dental-sidebar h3,.dental-inspector>h3,h3{text-transform:none;letter-spacing:0}
+.eyebrow{color:var(--muted);font-size:12px;font-weight:500}
+button,select,input[type=search]{border-radius:7px}
+button,select{background-color:var(--raised);border-color:var(--line);transition:border-color .15s,filter .15s}
+button:hover:not(:disabled){border-color:var(--line-strong);filter:brightness(1.16)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button.primary,.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+
+/* Navegação entre áreas */
+nav[aria-label]{display:flex;flex-wrap:wrap;gap:0 4px;padding:0 14px;background:#0c0d0e;border-bottom:1px solid var(--line)}
+nav[aria-label] a{color:var(--muted);text-decoration:none;font-size:13px;line-height:1.4;padding:10px 10px 8px;border-bottom:2px solid transparent;white-space:nowrap}
+nav[aria-label] a:hover{color:var(--text)}
+nav[aria-label] a[aria-current=page]{color:var(--text);border-bottom-color:var(--accent)}
+header nav[aria-label],main>nav[aria-label]{background:none;padding:0}
+header nav[aria-label]{border-bottom:0;margin:-6px -10px 10px}
+main>nav[aria-label]{margin:0 -10px 28px}
+
+/* Base masculina e feminina */
+body>header{height:auto;min-height:0;padding:10px 20px;background:var(--panel)}
+.atlasMark{width:36px;height:36px}
+.atlasBrand .eyebrow{display:none}
+.atlasBrand h1{font-size:19px;line-height:1.3}
+.atlasBrand p{margin:0}
+.badge{border:0;padding:0;font-size:12px}
+@media(min-width:781px){
+ body:has(>main>.sidebar){height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ body>main:has(>.sidebar){flex:1;height:auto;min-height:0;grid-template-rows:minmax(0,1fr)}
+ .sidebar,.inspector{min-height:0}
+}
+.sidebar h2{font-size:15px}
+.sidebar h3,.inspector h3{color:var(--text);font-size:13px;font-weight:600}
+.field h3{color:var(--muted);font-size:12px}
+.search,.indexControl select{background-color:#0e1011;border-color:var(--line)}
+.search:focus{border-color:var(--teal)}
+.systemrow{border-bottom:1px solid #22262800}
+.systemrow .count,.result small,.searchHelp{color:var(--muted)}
+.only{border-color:transparent}
+.viewport,.dental-stage{background:var(--stage)}
+.toolbar,.dental-presets,.dental-views{gap:2px;padding:4px;background:#0f1112e6;border:1px solid var(--line);border-radius:10px}
+.toolbar{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px)}
+.toolbar button,.dental-presets button,.dental-views button{background:transparent;border-color:transparent;backdrop-filter:none;padding:6px 10px;font-size:12px}
+.toolbar button[aria-pressed=true],.dental-presets button.active,.dental-presets button[aria-pressed=true],.dental-views button[aria-pressed=true]{background:var(--raised);border-color:var(--line-strong);color:var(--accent)}
+.legend,.orient{color:#b9bcbd}
+.legend strong{color:var(--text)}
+.callout,.dental-callout{border-color:var(--teal)}
+.result.selected,.dental-structure.selected,.searchSuggestions button:hover,.searchSuggestions [aria-selected="true"]{background:#16393a;border-color:var(--teal);color:var(--text)}
+.partTitle{font-size:23px}
+.latin{font-family:var(--serif);font-size:14px}
+.infoempty .symbol{display:none}
+.note{border-radius:0 7px 7px 0;border-left:2px solid var(--line-strong);background:var(--raised)}
+.note.warning{border-left-color:var(--gold)}
+dialog{border-radius:12px;background:var(--panel)}
+
+/* Odontologia */
+body>header h1{font-size:22px}
+body>header h1+p{font-size:13px}
+.dental-section{background:var(--panel)}
+.dental-workspace{border-radius:10px;background:var(--panel)}
+.dental-presets,.dental-views{align-self:center;max-width:calc(100% - 16px);margin-top:8px}
+.dental-views{margin-top:6px}
+.dental-verified{border:0;padding:0;text-align:right;color:var(--muted)}
+.dental-sidebar h3,.dental-inspector>h3{font-size:13px;color:var(--text)}
+
+/* Genética, bioquímica, estudo e calos ósseos */
+.modelPanel,.lesson,aside:has(#base),.workspace,article{border-radius:12px}
+.modelPanel{background:var(--panel)}
+.modelBadge{border:0;color:var(--muted);letter-spacing:0;font-size:11px}
+.modelHead .eyebrow{font-size:11px}
+.topicBtn{background:transparent}
+.topicBtn[aria-pressed=true]{background:var(--raised);border-color:var(--line-strong);color:var(--text)}
+.topicBtn[aria-pressed=true] .num{color:var(--accent)}
+.card{background:var(--raised);border-color:var(--line)}
+.options button.correct{border-color:#74ad88}
+
+@media(max-width:780px){
+ body>header{padding:10px 12px}
+ nav[aria-label]{padding:0 6px}
+ nav[aria-label] a{font-size:12px;padding:8px 7px 6px}
+ .toolbar button{font-size:11px;padding:6px 7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

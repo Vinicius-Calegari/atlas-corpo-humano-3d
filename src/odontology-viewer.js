@@ -5,6 +5,7 @@ import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader.js';
 import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
 import {AnatomicalLandmarkLayer} from './anatomical-landmarks.js';
 import {cardsForTooth} from './dental-tissues.js';
+import {tissueOf,tissueMaterial,cloneTissue,addFibreAxis,lightStudio,TISSUES,HIGHLIGHT} from './tissues.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('dentalCanvas');
@@ -146,6 +147,13 @@ function sourceFor(p){return p.sourceSystem;}
 const draco=new DRACOLoader();draco.setWorkerLimit(2);
 draco.setDecoderPath(new URL('draco/',document.baseURI).href);
 const loader=new GLTFLoader();loader.setDRACOLoader(draco);
+const refined=new WeakMap();
+function dentalTissue(material,p){
+ const key=tissueOf(material,p.sourceSystem,p.id+' '+p.base);
+ let variants=refined.get(material);if(!variants)refined.set(material,variants=new Map());
+ if(!variants.has(key))variants.set(key,tissueMaterial(material,key));
+ return variants.get(key);
+}
 async function loadSource(name){
  if(sources.has(name))return sources.get(name);
  if(loadPromises.has(name))return loadPromises.get(name);
@@ -174,9 +182,10 @@ async function loadSource(name){
     node.userData.dentalId=id;
     const p=byId.get(id);
     if(!p)return;
-    const materials=Array.isArray(node.material)?node.material:[node.material];
+    const materials=(Array.isArray(node.material)?node.material:[node.material]).map(m=>dentalTissue(m,p));
+    if(materials.some(m=>TISSUES[m.userData.tissue]?.fibre))addFibreAxis(node.geometry);
     node.userData.dentalBaseMaterials=materials;
-    node.material=Array.isArray(node.material)?materials.map(m=>m.clone()):materials[0].clone();
+    node.material=Array.isArray(node.material)?materials.map(cloneTissue):cloneTissue(materials[0]);
     node.userData.dentalMaterials=Array.isArray(node.material)?node.material:[node.material];
     if(node.geometry&&!node.geometry.boundsTree&&node.geometry.getAttribute('position'))node.geometry.computeBoundsTree({maxLeafSize:16});
     meshes.push(node);
@@ -206,8 +215,9 @@ function materialVisibility(mesh,p,opacity,highlight){
   const o=opacity*(src.opacity??1);
   m.opacity=o;m.transparent=o<.995||src.transparent;
   m.depthWrite=o>.75;
+  if(m.isMeshPhysicalMaterial){const veil=!highlight&&o<.9;m.clearcoat=veil?0:src.clearcoat;m.specularIntensity=veil?.1:1;}
   if(m.color&&src.color)m.color.copy(src.color);
-  if(m.emissive){if(highlight){m.emissive.setHex(0x397c54);m.emissiveIntensity=.9;}else if(src.emissive){m.emissive.copy(src.emissive);m.emissiveIntensity=src.emissiveIntensity??1;}}
+  if(m.emissive){if(highlight){m.emissive.setHex(HIGHLIGHT);m.emissiveIntensity=.55;}else if(src.emissive){m.emissive.copy(src.emissive);m.emissiveIntensity=src.emissiveIntensity??1;}}
   if(p.category==='face'&&m.color)m.color.lerp(new THREE.Color('#cda583'),.2);
  }
 }
@@ -426,16 +436,14 @@ function showPreset(key){
  ensureVisibleSources().then(()=>{applyVisibility();fitBox(headBox());}).catch(e=>status(e.message,true));
 }
 function initialize(){
- try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}catch(e){status('WebGL indisponível. Habilite aceleração gráfica do navegador.',true);return false;}
- scene=new THREE.Scene();scene.background=new THREE.Color('#101719');
+ try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){status('WebGL indisponível. Habilite aceleração gráfica do navegador.',true);return false;}
+ scene=new THREE.Scene();
  landmarkLayer=new AnatomicalLandmarkLayer($('dentalStage'),()=>{});
  camera=new THREE.PerspectiveCamera(39,1,.0001,50);camera.position.set(0,1.62,.65);
  controls=new OrbitControls(camera,canvas);controls.target.set(0,1.62,0);controls.enableDamping=true;controls.dampingFactor=.08;
  controls.minDistance=.008;controls.maxDistance=8;controls.enablePan=true;controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
- renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
- scene.add(new THREE.HemisphereLight(0xe4effa,0x5c5449,2.2));
- const key=new THREE.DirectionalLight(0xffeedf,2.3);key.position.set(2,3,4);scene.add(key);
- const fill=new THREE.DirectionalLight(0xd6ecff,1.25);fill.position.set(-3,2,1);scene.add(fill);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ lightStudio(renderer,scene);
  const resize=()=>{
   const w=canvas.clientWidth,h=canvas.clientHeight;if(w<2||h<2)return;
   camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(w,h,false);
